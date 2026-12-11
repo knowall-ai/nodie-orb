@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodie Clock-Orb — 3D preview</title>
+<style>
+  :root{ --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --mut:#8b949e; --accent:#F7931A; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;left:16px;top:16px;z-index:10;max-width:280px}
+  .hud h1{font-size:15px;margin:0 0 2px;letter-spacing:.2px}
+  .hud h1 b{color:var(--accent)}
+  .hud p{margin:0 0 12px;color:var(--mut);font-size:12px}
+  .bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;
+    display:flex;gap:8px;background:rgba(22,27,34,.82);backdrop-filter:blur(8px);
+    border:1px solid #2b333d;border-radius:12px;padding:8px}
+  button{all:unset;cursor:pointer;color:var(--ink);background:#20262e;border:1px solid #30373f;
+    padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:600;transition:.15s}
+  button:hover{background:#2a313a;border-color:#3b434d}
+  button.on{background:var(--accent);color:#1a1205;border-color:var(--accent)}
+  .spec{position:fixed;right:16px;top:16px;z-index:10;background:rgba(22,27,34,.82);
+    border:1px solid #2b333d;border-radius:10px;padding:12px 14px;font-size:11.5px;color:var(--mut);max-width:220px}
+  .spec b{color:var(--ink)} .spec code{color:var(--accent)}
+  .hint{position:fixed;left:50%;top:14px;transform:translateX(-50%);color:var(--mut);font-size:11px;z-index:10}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <h1><b>Nodie</b> Clock-Orb</h1>
+  <p>Desk enclosure concept · Raspberry&nbsp;Pi&nbsp;4 + Waveshare 4″ DSI Round (720×720). Idles as a clock, blooms into Nodie when called.</p>
+</div>
+<div class="spec">
+  <b>Approx. dimensions</b><br>
+  Outer Ø <code>117 mm</code><br>
+  Depth <code>41 mm</code><br>
+  Screen Ø <code>90 mm</code> lit<br>
+  Tilt <code>13°</code> back<br>
+  <span style="opacity:.7">Confirm panel dims vs datasheet before printing.</span>
+</div>
+<div class="hint">drag to orbit · scroll to zoom</div>
+<div class="bar">
+  <button id="mode" class="on">◴ Clock</button>
+  <button id="wire">Wireframe</button>
+  <button id="reset">Reset view</button>
+  <button id="stl">⭳ Export STL</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const MM = 1;                       // work in millimetres
+const BODY_D = 117, BODY_H = 41, GLASS_D = 103, VIS_D = 90, TILT = 13*Math.PI/180;
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1116);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 1, 2000);
+let camR = 250, camAz = 0.5, camEl = 0.18;
+function placeCam(){
+  camera.position.set(
+    camR*Math.cos(camEl)*Math.sin(camAz),
+    camR*Math.sin(camEl)+6,
+    camR*Math.cos(camEl)*Math.cos(camAz));
+  camera.lookAt(0,0,0);
+}
+placeCam();
+
+// ---- lighting ----
+scene.add(new THREE.HemisphereLight(0xcfe4ff, 0x20242b, 0.65));
+const key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(-120,160,140); scene.add(key);
+const fill = new THREE.DirectionalLight(0x9fb4ff, 0.35); fill.position.set(140,40,80); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffd9a0, 0.5); rim.position.set(60,-40,-160); scene.add(rim);
+
+// ---- materials ----
+const matBody = new THREE.MeshStandardMaterial({color:0x2b333c, metalness:0.25, roughness:0.55});
+const matBezel= new THREE.MeshStandardMaterial({color:0x14181d, metalness:0.3, roughness:0.4});
+const matCap  = new THREE.MeshStandardMaterial({color:0x242b32, metalness:0.3, roughness:0.6});
+const matFoot = new THREE.MeshStandardMaterial({color:0x3a434d, metalness:0.2, roughness:0.7});
+const matDark = new THREE.MeshStandardMaterial({color:0x0b0d10, metalness:0.1, roughness:0.8});
+
+// ---- screen canvas texture (clock / nodie) ----
+const scv = document.createElement('canvas'); scv.width=scv.height=512;
+const sx = scv.getContext('2d');
+const screenTex = new THREE.CanvasTexture(scv);
+screenTex.anisotropy = 8;
+let mode = 'clock';
+
+function drawClock(){
+  const w=512,c=256; sx.clearRect(0,0,w,w);
+  sx.fillStyle='#07090c'; sx.beginPath(); sx.arc(c,c,250,0,7); sx.fill();
+  // ticks
+  for(let i=0;i<60;i++){
+    const a=i/60*Math.PI*2, big=i%5===0;
+    const r1=big?202:212, r2=228;
+    sx.strokeStyle=big?'#cdd6df':'#4a545e'; sx.lineWidth=big?5:2;
+    sx.beginPath();
+    sx.moveTo(c+Math.sin(a)*r1, c-Math.cos(a)*r1);
+    sx.lineTo(c+Math.sin(a)*r2, c-Math.cos(a)*r2); sx.stroke();
+  }
+  const now=new Date();
+  const s=now.getSeconds()+now.getMilliseconds()/1000;
+  const m=now.getMinutes()+s/60, h=(now.getHours()%12)+m/60;
+  function hand(ang,len,wdt,col){ sx.strokeStyle=col; sx.lineWidth=wdt; sx.lineCap='round';
+    sx.beginPath(); sx.moveTo(c,c);
+    sx.lineTo(c+Math.sin(ang)*len, c-Math.cos(ang)*len); sx.stroke(); }
+  hand(h/12*Math.PI*2,120,12,'#e6edf3');
+  hand(m/60*Math.PI*2,172,8,'#e6edf3');
+  hand(s/60*Math.PI*2,190,3,'#F7931A');
+  sx.fillStyle='#F7931A'; sx.beginPath(); sx.arc(c,c,9,0,7); sx.fill();
+  // wordmark
+  sx.fillStyle='#5b6670'; sx.font='600 20px sans-serif'; sx.textAlign='center';
+  sx.fillText('nod.ie', c, c+64);
+  screenTex.needsUpdate=true;
+}
+let t0=performance.now();
+function drawNodie(){
+  const w=512,c=256; sx.clearRect(0,0,w,w);
+  sx.fillStyle='#07090c'; sx.beginPath(); sx.arc(c,c,250,0,7); sx.fill();
+  const t=(performance.now()-t0)/1000;
+  // glowing voice ring with gentle waveform deformation
+  const base=150, N=160;
+  sx.save();
+  for(let pass=0;pass<2;pass++){
+    sx.beginPath();
+    for(let i=0;i<=N;i++){
+      const a=i/N*Math.PI*2;
+      const wob=Math.sin(a*6+t*2.2)*6 + Math.sin(a*11-t*1.7)*4 + Math.sin(t*3)*3;
+      const r=base+wob+(pass?22:0);
+      const x=c+Math.cos(a)*r, y=c+Math.sin(a)*r;
+      i?sx.lineTo(x,y):sx.moveTo(x,y);
+    }
+    sx.closePath();
+    sx.strokeStyle = pass? 'rgba(247,147,26,0.18)' : '#F7931A';
+    sx.lineWidth = pass? 26 : 10;
+    sx.shadowColor='#F7931A'; sx.shadowBlur = pass?40:22; sx.stroke();
+  }
+  sx.restore();
+  sx.shadowBlur=0;
+  sx.fillStyle='#F7931A'; sx.font='600 30px sans-serif'; sx.textAlign='center';
+  sx.fillText('Nodie', c, c+12);
+  screenTex.needsUpdate=true;
+}
+
+// ---- build the orb (axis along +Z = screen faces viewer) ----
+const orb = new THREE.Group();
+function zcyl(d,h,mat,seg=96){
+  const g=new THREE.CylinderGeometry(d/2,d/2,h,seg);
+  g.rotateX(Math.PI/2);                       // axis -> Z
+  return new THREE.Mesh(g,mat);
+}
+// barrel
+const barrel = zcyl(BODY_D, BODY_H, matBody); barrel.position.z=-BODY_H/2; orb.add(barrel);
+// bezel face (ring glass->outer) at front
+const bezel = new THREE.Mesh(new THREE.RingGeometry(GLASS_D/2, BODY_D/2, 96), matBezel);
+bezel.position.z=0.2; orb.add(bezel);
+// recessed black glass disc
+const glass = new THREE.Mesh(new THREE.CircleGeometry(GLASS_D/2, 96), matDark);
+glass.position.z=-1.0; orb.add(glass);
+// the lit screen
+const screen = new THREE.Mesh(new THREE.CircleGeometry(VIS_D/2, 96),
+   new THREE.MeshBasicMaterial({map:screenTex}));
+screen.position.z=-0.6; orb.add(screen);
+// speaker crescent (vent dots low on the face)
+for(let i=0;i<9;i++){
+  const a=(-55+i*(110/8))*Math.PI/180, r=VIS_D/2+6;
+  const dot=new THREE.Mesh(new THREE.CircleGeometry(1.6,16), matDark);
+  dot.position.set(Math.sin(a)*r, -Math.abs(Math.cos(a))*r*0.0 - r, 0.3);  // placeholder
+  // place along a low arc:
+  dot.position.set(Math.sin(a)*r, -Math.cos(a)*r, 0.3);
+  orb.add(dot);
+}
+// rear cap
+const cap = zcyl(BODY_D, 3, matCap); cap.position.z=-BODY_H-1.5; orb.add(cap);
+const capRim = new THREE.Mesh(new THREE.RingGeometry(BODY_D/2-7, BODY_D/2, 96), matCap);
+capRim.position.z=-BODY_H-3; orb.add(capRim);
+
+// tilt the orb back
+orb.rotation.x = -TILT;
+orb.position.y = 6;
+scene.add(orb);
+
+// ---- foot / cradle ----
+const foot = new THREE.Group();
+const base = new THREE.Mesh(new THREE.BoxGeometry(BODY_D*1.05, 10, 60), matFoot);
+base.position.y = -BODY_D/2 - 2; base.geometry.translate(0,0,-6);
+foot.add(base);
+// two cradle arms
+for(const s of [-1,1]){
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(6, 54, 30), matFoot);
+  arm.position.set(s*(BODY_D/2-4), -BODY_D/2+22, -8); arm.rotation.x=-TILT;
+  foot.add(arm);
+}
+scene.add(foot);
+
+// soft contact shadow
+const shTex = (()=>{const cv=document.createElement('canvas');cv.width=cv.height=256;
+  const g=cv.getContext('2d');const rg=g.createRadialGradient(128,128,10,128,128,128);
+  rg.addColorStop(0,'rgba(0,0,0,.45)');rg.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=rg;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(cv);})();
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(220,160),
+  new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2; shadow.position.y=-BODY_D/2-7; scene.add(shadow);
+
+// ---- interaction ----
+let drag=false,px=0,py=0;
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;py=e.clientY;});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{ if(!drag)return;
+  camAz -= (e.clientX-px)*0.008; camEl += (e.clientY-py)*0.006;
+  camEl=Math.max(-0.7,Math.min(1.2,camEl)); px=e.clientX;py=e.clientY; placeCam();});
+addEventListener('wheel',e=>{camR=Math.max(150,Math.min(520,camR+e.deltaY*0.3));placeCam();},{passive:true});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);});
+
+// ---- buttons ----
+const bMode=document.getElementById('mode'), bWire=document.getElementById('wire');
+bMode.onclick=()=>{ mode = mode==='clock'?'nodie':'clock';
+  bMode.textContent = mode==='clock'?'◴ Clock':'◉ Nodie';
+  bMode.classList.toggle('on', true); t0=performance.now(); };
+let wire=false;
+bWire.onclick=()=>{ wire=!wire; bWire.classList.toggle('on',wire);
+  [matBody,matBezel,matCap,matFoot,matDark].forEach(m=>m.wireframe=wire); };
+document.getElementById('reset').onclick=()=>{camR=250;camAz=0.5;camEl=0.18;placeCam();};
+
+// ---- ASCII STL export (body+cap+foot, world-space) ----
+document.getElementById('stl').onclick=()=>{
+  const meshes=[]; [orb,foot].forEach(grp=>grp.traverse(o=>{ if(o.isMesh && o.geometry.attributes.position) meshes.push(o);}));
+  let s='solid nodie_orb\n'; const v=new THREE.Vector3(),a=new THREE.Vector3(),b=new THREE.Vector3(),cc=new THREE.Vector3(),n=new THREE.Vector3();
+  for(const mesh of meshes){
+    if(mesh===screen||mesh===glass) continue;
+    mesh.updateWorldMatrix(true,false);
+    const g=mesh.geometry, pos=g.attributes.position, idx=g.index;
+    const tri=(i0,i1,i2)=>{
+      a.fromBufferAttribute(pos,i0).applyMatrix4(mesh.matrixWorld);
+      b.fromBufferAttribute(pos,i1).applyMatrix4(mesh.matrixWorld);
+      cc.fromBufferAttribute(pos,i2).applyMatrix4(mesh.matrixWorld);
+      n.subVectors(cc,b).cross(v.subVectors(a,b)).normalize();
+      s+=`facet normal ${n.x} ${n.y} ${n.z}\nouter loop\n`;
+      s+=`vertex ${a.x} ${a.y} ${a.z}\nvertex ${b.x} ${b.y} ${b.z}\nvertex ${cc.x} ${cc.y} ${cc.z}\n`;
+      s+=`endloop\nendfacet\n`;
+    };
+    if(idx){ for(let i=0;i<idx.count;i+=3) tri(idx.getX(i),idx.getX(i+1),idx.getX(i+2)); }
+    else   { for(let i=0;i<pos.count;i+=3) tri(i,i+1,i+2); }
+  }
+  s+='endsolid nodie_orb\n';
+  const blob=new Blob([s],{type:'model/stl'}); const url=URL.createObjectURL(blob);
+  const a2=document.createElement('a'); a2.href=url; a2.download='nodie_orb_preview.stl'; a2.click();
+  URL.revokeObjectURL(url);
+};
+
+// ---- loop ----
+function tick(){ (mode==='clock'?drawClock:drawNodie)(); renderer.render(scene,camera); requestAnimationFrame(tick); }
+tick();
+</script>
+</body>
+</html>
