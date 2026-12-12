@@ -98,7 +98,7 @@ ax.plot([6, 25.7], [6, 6], lw=1, color=teal)
 for x, y, tx, ty, label in [
     (27, 22, 1, 22, "USB-C socket"),
     (26, 35, -3, 43, "90° plug" if preview else "Plug body"),
-    (44, 32 if preview else 58, 54, 49, "Ø5 mm lead"),
+    (44, 32 if preview else 58, 48, 49, "Ø5 mm lead"),
     (88, 4, 70, 21, "Panel socket"),
     (101, 12, 103, 36, "Rear hatch"),
 ]:

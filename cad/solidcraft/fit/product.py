@@ -40,12 +40,16 @@ options = [
     ("cooler", "Active Cooler"),
     ("mounted", "Active Cooler on the Pi"),
     ("uncovered", "USB and Ethernet bank"),
+    ("ramps", "Rear opening with the three self-supporting ramps highlighted"),
     ("exploded", "Exploded assembly"),
 ]
 for flag, description in options:
     views.add_argument("--" + flag, action="store_true", help=description)
+views.add_argument("--plate", choices=["A", "B"], help="Flat MK3S+ project from the print guide")
 args = parser.parse_args()
 mode = next((key for key, _ in options if getattr(args, key)), "front")
+if args.plate and (args.studio or args.angle is not None):
+    parser.error("The two plate views use the same fixed camera and lighting")
 if args.hat and not ((args.exploded and args.studio) or args.cutaway):
     parser.error("--hat requires --exploded --studio or --cutaway")
 if args.studio and mode not in ("front", "exploded"):
@@ -64,6 +68,7 @@ name, yaw, aspect = {
         0.465,
     ),
     "uncovered": ("Nodie-access-B-uncovered", -66, 0.91),
+    "ramps": ("Nodie-sleeve-ramps", 141, 0.91),
     "rear": ("Nodie-access-B-rear", 118, 0.91),
     "underside": ("Nodie-access-B-underside", -151, 0.91),
     "carrier": ("Nodie-access-B-carrier", -34, 0.91),
@@ -74,6 +79,8 @@ name, yaw, aspect = {
     "cooler": ("SC1148-reference", -24, 0.67),
     "mounted": ("Nodie-Pi5-cooler", -24, 0.67),
 }[mode]
+if args.plate:
+    name, aspect = "Nodie-plate-" + args.plate, 0.8
 args.socket = args.socket or args.slots
 args.rear = args.rear or args.socket or args.underside
 args.cooler = args.cooler or args.mounted
@@ -308,12 +315,28 @@ def reflection_card(offset):
     mat.cycles.emission_sampling = "NONE"
 
 
-reflection_card(0)
-setup(args, obj, assign, material, shell, inside, metal, lip, rubber)
+if args.ramps:
+    from service.render import sleeve_ramps
+
+    sleeve_ramps(args, obj, shell, material)
+elif args.plate:
+    from service.plate_view import add_plate
+
+    project = HERE.parents[2] / "print/MK3S/compact" / f"Nodie-Two-Plates-{args.plate}.3mf"
+    add_plate(project, obj, shell, material, grain)
+else:
+    reflection_card(0)
+    setup(args, obj, assign, material, shell, inside, metal, lip, rubber)
 
 # Read the desk plane directly from the assembled foot mesh.
 floor_z = -0.76005
-if not (args.exploded or args.carrier or args.underside or args.cooler):
+if args.plate:
+    floor_z = -0.021
+elif args.ramps:
+    bpy.context.view_layer.update()
+    sleeve = bpy.data.objects["Sleeve"]
+    floor_z = min((sleeve.matrix_world @ v.co).z for v in sleeve.data.vertices) - 0.00005
+elif not (args.exploded or args.carrier or args.underside or args.cooler):
     foot = bpy.data.objects["Foot FL"]
     bpy.context.view_layer.update()
     floor_z = min((foot.matrix_world @ v.co).z for v in foot.data.vertices) - 0.00005
@@ -379,7 +402,15 @@ camera.data.type = "ORTHO"
 camera.data.ortho_scale = 2.17
 camera.location = (0, -24, 0.68) if args.rear else (0, -9, 1.16)
 point_to(camera, (0, 0, -0.055))
-if not (args.carrier or args.underside or args.exploded):
+if args.plate:
+    camera.data.ortho_scale = 2.86
+    camera.location = (0, -4, 10)
+    point_to(camera, (0, 0, 0))
+    softbox("Raking light", (-2.2, 1.6, 1.2), (0, 0, 0), (1, 2), 95, (0.78, 0.89, 1))
+elif args.ramps:
+    camera.data.ortho_scale = 2.02
+    softbox("Interior fill", (0, -3, 0.15), (0, 0, 0), (1.5, 1.5), 145, (1, 0.98, 0.91))
+elif not (args.carrier or args.underside or args.exploded):
     camera.location = (0, -9, 2.95)
     point_to(camera, (0, 0, -0.04))
     softbox("Ports", (0.4, -3, 0.5), (0, 0, 0), (1.2, 0.82), 70, (0.94, 0.97, 1))

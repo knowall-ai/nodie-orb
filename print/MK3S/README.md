@@ -8,6 +8,12 @@ Print all eleven parts on **two plates** in Prusament PETG Carbon Fiber. The sam
 
 Open each 3MF **as a project** to preserve the positions and individual support settings. Keep the saved arrangement and print by layer. The two large rings lie flat on the bed.
 
+| Plate A · Sleeve and clamp | Plate B · Fascia, hatch and small parts |
+|---|---|
+| [![Clamp flat beside the sleeve on its rear rim](../../renders/Nodie-plate-A.png)](../../renders/Nodie-plate-A.png) | [![Hatch nested in the flat fascia with the feet and other parts around it](../../renders/Nodie-plate-B.png)](../../renders/Nodie-plate-B.png) |
+
+These renders show the parts in their saved 3MF positions on a 10 mm grid. Use PrusaSlicer’s sliced preview to see the temporary supports, brim and skirt.
+
 | Plate | PrusaSlicer project | Normal time | PETG-CF |
 |---|---|---:|---:|
 | A | [Sleeve and clamp](compact/Nodie-Two-Plates-A.3mf) | 13 h 59 m | 192.54 g |
@@ -15,6 +21,10 @@ Open each 3MF **as a project** to preserve the positions and individual support 
 | **Total** | **11 parts** | **23 h 12 m** | **318.36 g** |
 
 **Plate A** places the clamp and sleeve diagonally. The sleeve rests on its rear rim with a 3 mm brim. This layout omits the skirt to keep the toolpaths inside the bed. Only the sleeve needs supports. Its eight blockers keep the duct and small holes clear. Inspect the [internal ramps and bores](../../cad/solidcraft/fit/service/PRINTING.md#sleeve-supports) after printing.
+
+<a href="../../renders/Nodie-sleeve-ramps.png"><img src="../../renders/Nodie-sleeve-ramps.png" width="440" alt="Looking through the rear opening at the microphone ramp above and the two port-cover ramps on the left"></a>
+
+Green highlights the three 60° ramps printed as part of the sleeve. Leave them in place when removing supports. The upper ramp carries the mic inlet and the two on the left carry the port-cover inserts.
 
 **Plate B** nests the audio hatch inside the fascia. Both sit directly on the sheet. No supports are needed. If you kept the chamber and mic saddle from plate 00, you can remove those two objects before slicing.
 

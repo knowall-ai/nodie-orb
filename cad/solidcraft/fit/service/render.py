@@ -306,3 +306,26 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
                     (474 + 491 * x + 77 * z) / 1024,
                     1 - (407 - 519 * z) / 1024,
                 )
+
+
+def sleeve_ramps(args, obj, shell, material):
+    """View the three 60° slopes through the open rear of the uncut sleeve."""
+    assembly = json.loads((args.snapshots / "assembly.json").read_text())
+    _, points, faces = assembly["objects"]["Sleeve"]
+    body = obj("Sleeve", [(x / 100, (y - 54) / 100, z / 100) for x, y, z in points], faces, shell)
+    body.data.shade_smooth()
+    body.data.set_sharp_from_angle(angle=math.radians(32))
+    body.data.materials.append(material("Ramp highlight", (0.42, 0.85, 0.055), 0.48))
+    # The rear-to-front print direction is -Y in the assembly coordinate frame.
+    slope = math.sin(math.radians(60))
+    targets = (Vector((-slope, 0.5, 0)), Vector((0, 0.5, -slope)))
+    areas = [0, 0, 0]
+    for face in body.data.polygons:
+        for i, target in enumerate(targets):
+            if (face.normal - target).length < 0.0001:
+                face.material_index = 1
+                areas[2 if i else int(face.center.z > 0)] += face.area * 10000
+    if min(areas) < 100:
+        raise ValueError(f"Missing ramp surface, areas in mm² {areas}")
+    body.rotation_euler.x = math.radians(15)
+    body.rotation_euler.z = math.radians(args.angle)

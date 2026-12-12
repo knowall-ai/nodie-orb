@@ -44,7 +44,7 @@ The pale edges show where the cut passes through solid plastic. Orange marks the
 
 ## Ports and power
 
-A curved panel on the right hides four USB-A sockets and an Ethernet port. Undo two M2 × 6 screws and lift the panel straight out. Leave it off while cables are connected. Install the microSD card before closing the case. The power button and both micro-HDMI sockets are inside.
+A curved panel on the right hides four USB-A sockets and an Ethernet port. Undo two M2 × 6 screws and lift the panel straight out. The screws thread into brass inserts on [two sloping mounts inside the sleeve](renders/Nodie-sleeve-ramps.png). Leave the panel off while cables are connected. Install the microSD card before closing the case. The power button and both micro-HDMI sockets are inside.
 
 | Cover fitted | Cover removed | Rear hatch | Grille and feet |
 |---|---|---|---|
@@ -86,7 +86,7 @@ The Adafruit 6049 microphone and the amplifier share the Pi’s I²S clock lines
 
 1. Choose your [parts and mounting hardware](BOM.md). Check the display cable pack and measure the speaker depth.
 2. [Set up the Pi](INSTALLATION.md) and test the display, microphone and speaker while the boards are accessible.
-3. Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the USB-C socket, speaker and inserts before printing the large parts.
+3. Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the USB-C socket, speaker and inserts before printing [plate A](renders/Nodie-plate-A.png) and [plate B](renders/Nodie-plate-B.png).
 4. Follow the [assembly guide](BUILD.md). Check cable slack, cooling, audio and [desk stability](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable) with the case closed.
 
 [Design checks](cad/solidcraft/fit/service/README.md#what-was-checked) cover CAD clearances and sliced print files. Physical assembly and performance remain unverified.
