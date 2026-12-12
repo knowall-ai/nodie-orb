@@ -1,0 +1,57 @@
+{
+  "selected_pitch_mm": 17.1,
+  "shroud_mm": [
+    14.0,
+    8
+  ],
+  "head_diameter_mm": 6.0,
+  "head_included_angle_deg": 90,
+  "access_depth_mm": 4.0,
+  "nominal_shank_reach_in_flange_mm": 3.0,
+  "opening_mm": [
+    16,
+    10
+  ],
+  "trials": [
+    {
+      "pitch_mm": 17.0,
+      "head_gap_mm": 11.0,
+      "shroud_overlap_per_side_mm": 1.5,
+      "shroud_overlap_total_mm3": 6.117,
+      "screw_to_hatch_overlap_mm3": 0
+    },
+    {
+      "pitch_mm": 17.1,
+      "head_gap_mm": 11.1,
+      "shroud_overlap_per_side_mm": 1.45,
+      "shroud_overlap_total_mm3": 5.697,
+      "screw_to_hatch_overlap_mm3": 0
+    },
+    {
+      "pitch_mm": 18.0,
+      "head_gap_mm": 12.0,
+      "shroud_overlap_per_side_mm": 1.0,
+      "shroud_overlap_total_mm3": 2.384,
+      "screw_to_hatch_overlap_mm3": 0
+    },
+    {
+      "pitch_mm": 19.0,
+      "head_gap_mm": 13.0,
+      "shroud_overlap_per_side_mm": 0.5,
+      "shroud_overlap_total_mm3": 0.442,
+      "screw_to_hatch_overlap_mm3": 0
+    }
+  ],
+  "hypothetical_stepped_plug": {
+    "nose_mm": [
+      10,
+      6,
+      4.5
+    ],
+    "minimum_gap_to_screws_mm": 0.5
+  },
+  "verdict": "Blocked with a 14 x 8 mm shoulder. The assumed narrow nose clears the screws. Seat strength not verified.",
+  "checked_pairs_without_external_plug": 48,
+  "socket_to_chamber_mm": 5.026,
+  "step_solids": 6
+}
