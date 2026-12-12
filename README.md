@@ -71,7 +71,7 @@ The cutaway keeps the rear hatch in place so you can see how the socket mounts. 
 
 ### Speaker and microphone
 
-The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve. A [foam duct seal](BOM.md#speaker-duct-seal) closes the gap between the speaker shelf and the passage to keep sound directed towards the grille. [Pre-cut foam and a four-ring trial](BOM.md#four-ring-trial).
+The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve. A [foam duct seal](BOM.md#speaker-duct-seal) closes the gap between the speaker shelf and the passage to keep sound directed towards the grille. [Foam templates and a four-ring trial](BOM.md#four-ring-trial).
 
 [![Speaker section and circular grille](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
 

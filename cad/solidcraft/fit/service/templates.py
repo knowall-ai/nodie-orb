@@ -92,3 +92,53 @@ if __name__ == "__main__":
     )
     svg.extend(f'<text x="{x}" y="{y}">{s}</text>' for x, y, s in labels)
     Path("gaskets.svg").write_text("\n".join(svg + ["</g></svg>"]) + "\n")
+    # Trial pattern derived from the same dimensions as the trial CSV.
+    # Keep the 100 mm calibration line and use independent centres for each
+    # seal since the required stock thickness varies.
+    trial_svg = [svg[0], '<rect width="210" height="297" fill="white"/>', svg[1]]
+    trial_labels = []
+    for row, (x, y) in zip(
+        trial[1:-1], [(78, 78), (104, 182), (169, 182), (38, 182)], strict=True
+    ):
+        title, _, od, inner, gap, _ = row
+        for dia in (od, inner):
+            trial_svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
+        tx, ty = (150, 78) if title == "Display" else (x - 18, 211)
+        trial_labels.append((tx, ty, title))
+        if title == "Driver and chamber":
+            trial_labels.extend(
+                [(tx, ty + 6, "Driver 1.0 mm"), (tx, ty + 12, "Cup 0.8 mm")]
+            )
+        else:
+            trial_labels.append((tx, ty + 6, f"{gap} mm installed"))
+    trial_svg.extend(
+        [
+            '<rect x="20" y="232" width="14" height="6"/>',
+            '<path d="M20 255v5m0 -2.5h100m0 -2.5v5"/></g>',
+            '<g font-family="sans-serif" font-size="3.4">',
+        ]
+    )
+    trial_labels.extend(
+        [
+            (144, 23, "Nodie Orb"),
+            (144, 30, "Four-ring trial"),
+            (
+                39,
+                236,
+                "Magnet pad 14 x 6 mm. Measure the gap before choosing pad stock.",
+            ),
+            (20, 266, "A4 at 100%. Check 100 mm between ticks."),
+            (
+                20,
+                274,
+                "Ring labels give compressed gaps. Use separate foam grades as required.",
+            ),
+            (
+                20,
+                282,
+                "Test both speaker seals and check the bare case seam for rattles.",
+            ),
+        ]
+    )
+    trial_svg.extend(f'<text x="{x}" y="{y}">{s}</text>' for x, y, s in trial_labels)
+    Path("gaskets-trial.svg").write_text("\n".join(trial_svg + ["</g></svg>"]) + "\n")
