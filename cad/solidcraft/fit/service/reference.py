@@ -20,6 +20,10 @@ if __name__ == "__main__":
     board = microphone()
     print("6049", len(board.Solids()), flush=True)
     assembly.add(pitch(board), name="6049")
+    from cooler import load
+
+    for name, shape in load().items():
+        assembly.add(pitch(shape), name=f"SC1148 reference {name}")
     with zipfile.ZipFile(CACHE / "pi.zip") as z:
         (d / "Raspberry-Pi-license.txt").write_bytes(z.read("LICENSE.txt"))
     name = "B-access-with-references.step"

@@ -49,6 +49,7 @@ def check(edition):
 
     issues = []
     tests = 0
+    entry = []
     for k, s in parts.items():
         if not k.startswith("Screw "):
             continue
@@ -61,6 +62,32 @@ def check(edition):
             [a, b], key=lambda v: (v - (p + q) * 0.5).Length, reverse=True
         )
         axis = (head - seat).normalized()
+        if family == "entry":
+            # Measure both recesses and the surrounding web on re-imported STEP.
+            hatch = parts["Audio hatch"]
+            outer = hatch.BoundingBox().ymax
+            radii = {
+                round(radius, 2): sorted((a.y, b.y))
+                for radius, a, b in cylinders(hatch)
+                if abs(a.x - seat.x) < 1e-3
+                and abs(a.z - seat.z) < 1e-3
+                and abs(a.y - b.y) > 0.1
+            }
+            lower, ledge = radii[1.65]
+            start, end = radii[3.3]
+            assert abs(ledge - seat.y) < 0.001 and abs(ledge - start) < 0.001
+            assert abs(end - outer) < 0.001 and ledge - lower >= 1.399
+            assert 0.18 < outer - head.y < 0.21 and 3.3 - r >= 0.30
+            assert common(s, hatch) < 1e-5
+            entry.append(
+                {
+                    "x_mm": round(seat.x, 2),
+                    "recess_mm": round(outer - start, 3),
+                    "head_below_surface_mm": round(outer - head.y, 4),
+                    "web_mm": round(ledge - lower, 3),
+                    "radial_clearance_mm": round(3.3 - r, 4),
+                }
+            )
         # Allow for the head entering its counterbore and a slim straight driver.
         tool = tube((seat + axis * 0.01).toTuple(), max(r, 1.75), 80, axis.toTuple())
         hits = clashes(tool, stages[family])
@@ -69,18 +96,20 @@ def check(edition):
         tests += 1
     # Centre the external plug shroud on the socket and approach from the back.
     plug = block(-31, 94.51, -8, 14, 30, 8)
-    for k in parts:
-        if k.startswith("Screw entry") and common(plug, parts[k]) > 1e-4:
+    for k, part in parts.items():
+        if k.startswith("Screw entry") and common(plug, part) > 1e-4:
             issues.append(["plug", k])
     path = block(-42.5, 42, -10, 37, 50.3, 12)
     hits = clashes(path, rear + ("MEMS saddle",))
     if hits:
         issues.append(["socket approach", hits])
-    print(edition, tests, issues, flush=True)
+    assert len(entry) == 2
+    print(edition, tests, issues, entry, flush=True)
     return {
         "screw_approaches": tests,
         "conflicts_in_staged_order": issues,
         "socket_envelope_only": True,
+        "socket_head_checks": entry,
     }
 
 

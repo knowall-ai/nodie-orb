@@ -18,7 +18,7 @@ Use local supports around the port window and interior ledges. The main areas to
 | Part | Bed face and support plan |
 |---|---|
 | Sleeve-access | Rear annulus down. Use [snug supports](supports.ini) and 3 mm brim. Check the front internal pads, both sides of the duct and the long USB/Ethernet opening. Avoid trapped material in the grille and screw holes. |
-| Audio hatch | Flat exterior down on a clean plate with the desired texture. Use snug supports under the projecting features, especially the horizontal speaker posts. Check the vent slots, shelf and microphone cradle. A side-on test produced poor adhesion and collapsing overhang warnings. |
+| Audio hatch | Flat exterior down on a clean plate with the desired texture. Use snug supports under the projecting features, especially the horizontal speaker posts. Check the vent slots, shelf and microphone cradle. Inspect the Ø6.6 mm screw recesses for first-layer spread or sag. Test the 0.8 mm depth on the socket sample first. A side-on test produced poor adhesion and collapsing overhang warnings. |
 | Fascia and clamp | Flat front faces down. Start without supports. Inspect the small reliefs and horizontal insert pilots. Keep the gasket lands flat. |
 | Speaker chamber | Place the cup roof on the bed with the opening facing up. |
 | MEMS saddle | Rest on its broad back. Check the small horizontal holes. |

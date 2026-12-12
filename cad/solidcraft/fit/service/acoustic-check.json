@@ -1,6 +1,10 @@
 {
   "access": {
     "through_bores": 61,
+    "bore_axis_length_range_mm": [
+      12.279,
+      25.701
+    ],
     "hole_diameter_mm": 2.2,
     "open_area_mm2": 231.88,
     "screen_back_tilt_deg": 5.0,

@@ -1,0 +1,29 @@
+{
+  "source": "Drawing-based approximation, not manufacturer CAD",
+  "size_xyz_mm": [
+    63.5,
+    13.7,
+    42.5
+  ],
+  "mounting_xz_mm": [
+    [
+      -35,
+      15.5
+    ],
+    [
+      23,
+      -21.5
+    ]
+  ],
+  "pi_hole_diameter_mm": 3.1,
+  "assumed_shaft_diameter_mm": 2.84,
+  "pi_solids": 2689,
+  "candidate_intersection_tests": 79,
+  "conflicts": [],
+  "excluded": [
+    "clip barbs",
+    "thermal pads and preload",
+    "fan harness",
+    "assembly motion"
+  ]
+}

@@ -22,7 +22,7 @@ Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexibl
 
 | Trial | Parts | Acceptance check |
 |---|---|---|
-| Rear USB-C | [Power sample](print/Power-test.stl) | Fit the panel socket from inside. Test screw retention, full plug travel and unplugging before printing the hatch. |
+| Rear USB-C | [Power sample](print/Power-test.stl) | Measure the 25 mm centres and fit the panel socket from inside. Check both low-profile heads seat below the surface. Test screw retention, full plug travel and unplugging before printing the hatch. |
 | Speaker | [Speaker sample](print/Speaker-test.stl), [chamber](print/Speaker-chamber.stl), [gasket pattern](gaskets.svg) | Install two M2.5 inserts. Lay the driver on its 1 mm gasket. Measure the gap to the chamber roof, then fit a compliant pad with light preload and two M2.5 × 8 screws. The cone must move freely and the rim must stay seated. Check terminal and solder clearance. |
 
 The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. Both samples are disposable. Do not count them as final assembly parts.

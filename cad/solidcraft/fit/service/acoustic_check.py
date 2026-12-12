@@ -11,6 +11,8 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 from check import common
 from enclosure import (
     DESK_Z,
+    DOME_R,
+    DOME_Y,
     FLAT_R,
     OUTLET,
     GRILLE_ANGLE,
@@ -52,9 +54,18 @@ def verify(edition):
         for r, a, b in cylinders(sleeve)
         if abs(r - GRILLE_RADIUS) < 0.001 and abs((a - b).dot(axis)) > 2
     ]
+    lengths = []
     for x, y in centres:
         c = cq.Vector(x, y, THROAT_Z)
         assert min((c - a).cross(axis).Length for a in axes) < 0.01
+        # Exit is on the spherical rear wall. Measure along each bore axis
+        # from the floor of the common sound passage to the outer skin.
+        radial = c - cq.Vector(0, DOME_Y, 0)
+        d = radial.dot(axis)
+        length = math.sqrt(d**2 + DOME_R**2 - radial.dot(radial)) - d
+        exit_point = c + axis * length
+        assert 41 < exit_point.y < 94
+        lengths.append(length)
     web = (
         min(
             math.hypot(x - u, (y - v) * math.cos(GRILLE_ANGLE))
@@ -159,6 +170,7 @@ def verify(edition):
         assert common(wire, cup) < 1e-5
     return {
         "through_bores": len(centres),
+        "bore_axis_length_range_mm": [round(f(lengths), 3) for f in (min, max)],
         "hole_diameter_mm": GRILLE_RADIUS * 2,
         "open_area_mm2": round(len(centres) * math.pi * GRILLE_RADIUS**2, 2),
         "screen_back_tilt_deg": round(angle, 3),

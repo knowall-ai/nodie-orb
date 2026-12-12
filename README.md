@@ -1,19 +1,15 @@
 ```
- ███╗   ██╗ ██████╗ ██████╗    ██╗███████╗     ██████╗ ██████╗ ██████╗
- ████╗  ██║██╔═══██╗██╔══██╗   ██║██╔════╝    ██╔═══██╗██╔══██╗██╔══██╗
- ██╔██╗ ██║██║   ██║██║  ██║   ██║█████╗      ██║   ██║██████╔╝██████╔╝
- ██║╚██╗██║██║   ██║██║  ██║   ██║██╔══╝      ██║   ██║██╔══██╗██╔══██╗
- ██║ ╚████║╚██████╔╝██████╔╝██╗██║███████╗    ╚██████╔╝██║  ██║██████╔╝
- ╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═╝╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝╚═════╝
+ ███╗   ██╗ ██████╗ ██████╗ ██╗███████╗     ██████╗ ██████╗ ██████╗
+ ████╗  ██║██╔═══██╗██╔══██╗██║██╔════╝    ██╔═══██╗██╔══██╗██╔══██╗
+ ██╔██╗ ██║██║   ██║██║  ██║██║█████╗      ██║   ██║██████╔╝██████╔╝
+ ██║╚██╗██║██║   ██║██║  ██║██║██╔══╝      ██║   ██║██╔══██╗██╔══██╗
+ ██║ ╚████║╚██████╔╝██████╔╝██║███████╗    ╚██████╔╝██║  ██║██████╔╝
+ ╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝╚═════╝
 ```
 
 # Nodie Clock-Orb
 
-A round, 3D-printed desktop companion for **[Nodie](https://github.com/knowall-ai/nodie)** —
-KnowAll's voice assistant. It sits on your desk as a **clock**, and when you call her it blooms
-into **Nodie**: her orange voice-ring, her face, and hands-free conversation. The backend voice
-services run elsewhere (on the host *Black Panther*); the orb just runs the Nodie web client
-full-screen on a **Raspberry Pi 5** behind a **4″ round touchscreen**.
+A 3D-printed desk clock for **[Nodie](https://github.com/knowall-ai/nodie)**, KnowAll’s voice assistant. A Raspberry Pi 5 runs the web client on a 4″ round touchscreen. When you call Nodie, the clock gives way to her portrait and orange voice ring.
 
 ## Current prototype · Design B
 
@@ -29,7 +25,9 @@ The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at th
 
 [![Exploded view with two front feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
 
-The grey block beside the green Pi board marks the space for the [Raspberry Pi 5 Active Cooler](https://www.raspberrypi.com/products/active-cooler/). Fit the cooler to the Pi. The block is excluded from the print files.
+[![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
+
+The pale faces show solid plastic exposed by the section cut. The orange line shows the proposed USB-C extension. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
 
 [Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
 
@@ -43,7 +41,7 @@ Undo two M2 × 6 screws and lift the curved panel straight out to use Ethernet o
 
 ### How the USB-C power lead connects
 
-Plug the power supply into the **rear USB-C socket**. Two screws from the outside hold the socket against the inside of the hatch. A short extension stays connected to the Pi. Shut down before removing power. See the [adapter and fit checks](BOM.md#rear-usb-c-power) before ordering. The connector shapes and internal cable path are provisional.
+Plug the power supply into the **rear USB-C socket**. Two recessed #4-40 screws hold the socket against the inside of the hatch. [See the screw seats up close](renders/Nodie-USB-C-detail.png). A short extension stays connected to the Pi. Shut down before removing power. See the [adapter and fit checks](BOM.md#rear-usb-c-power) before ordering. The connector shapes and internal cable path are provisional.
 
 [![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
 
@@ -51,59 +49,29 @@ Plug the power supply into the **rear USB-C socket**. Two screws from the outsid
 
 ### Speaker and microphone
 
-The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. The cone faces a Ø32 mm duct with 61 downward-facing openings.
+The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. A short Ø32 mm passage feeds 61 angled channels through the underside. The circular grille is part of the sleeve.
 
 [![Speaker section and circular grille](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
 
-## What it is
-- **Idles as a clock** — a clean round clock face, always-on.
-- **Wakes to Nodie** — say her name and the clock gives way to her voice-ring / face.
-- **Hands-free** — speaker + microphone for natural conversation.
-- **Camera** — the earlier camera concept would require a different case. Design B uses the top inlet for audio.
-
-<details>
-<summary><strong>Archive · AI concept art</strong></summary>
-
-These early illustrations predate the mechanical design. Use the CAD views above for part shapes, port locations and assembly.
-
-| Clock idle | Exploded | Section |
-|---|---|---|
-| ![clock](renders/render_ai-1.png) | ![exploded](renders/render_exploded_speaker-1.png) | ![section](renders/render_section-2.png) |
-
-</details>
-
 ## How it works
-```
-[ You ] --voice--> [ Orb: Pi 5 + mic ] --ws--> [ Black Panther: Unmute / STT / LLM / TTS ]
-                        |  ^                                   |
-                   Chromium kiosk  <----- Nodie web client ---+
-                   (clock / Nodie on the round screen)
-```
-The Pi runs **only** the Nodie web client in a Chromium kiosk; all heavy voice/AI work stays on
-Black Panther. No Alexa, no rooting, no cloud account.
+
+The Pi runs Chromium in kiosk mode. The microphone and amplifier share the I²S clock lines. The web client connects to the voice services on a separate host for speech recognition and synthesis. The top inlet feeds the microphone. There is no camera.
 
 ## Build it
-| Doc | What's in it |
+
+1. Check the [parts list and sourcing notes](BOM.md). Confirm the display cable bundle and measure the USB-C adapter.
+2. [Bench-test the display and audio](INSTALLATION.md) before closing the case.
+3. [Print the fit samples](print/MK3S/README.md) and follow the [build sequence](BUILD.md).
+
+## Design files
+
+| Folder | Contents |
 |---|---|
-| **[BOM.md](BOM.md)** | Design B quantities, supplier links and STEP evidence |
-| **[BUILD.md](BUILD.md)** | Assembly and print sequence |
-| **[INSTALLATION.md](INSTALLATION.md)** | Software: OS, display and audio drivers, Nodie client, kiosk |
-
-**Before buying**, confirm the Pi 5 ribbon and power harness in the [display bundle](BOM.md). The top inlet in Design B serves the microphone.
-
-## CAD
-Use the [assembly and print files](cad/solidcraft/fit/service/ACCESS.md). Dimensions are editable in [CadQuery](cad/solidcraft/fit/service/enclosure.py) with the [cover and insert seats](cad/solidcraft/fit/service/panel.py) defined separately. The SolidCraft file imports the same STEP assembly.
-
-## Repository layout
-```
-.
-├── README.md  BOM.md  BUILD.md  INSTALLATION.md
-├── LICENSE  CONTRIBUTING.md  SECURITY.md
-├── cad/        SolidCraft assemblies and OpenSCAD studies
-├── renders/    CAD renders and earlier concepts
-├── viewer/     three.js web preview
-└── scripts/    image/render helper scripts
-```
+| [CAD and assembly](cad/solidcraft/fit/service/README.md) | CadQuery sources, STEP, SolidCraft imports, fit checks and assembly instructions |
+| [Print meshes](cad/solidcraft/fit/service/print) | Seven rigid parts, two flexible feet and three test pieces |
+| [Prusa MK3S+](print/MK3S/README.md) | Six PrusaSlicer projects and the PETG-CF SD-card bundle |
+| [Renders](renders/README.md) | Assembly, cutaways, part details and rendering instructions |
+| [Audio check](scripts/audio_check.py) | Playback and microphone test |
 
 ## Contributing & security
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[SECURITY.md](SECURITY.md)**.
@@ -112,5 +80,4 @@ See **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[SECURITY.md](SECURITY.md)**.
 **[MIT](LICENSE)** © 2026 Ben Weeks.
 
 ## Credits
-Part of the KnowAll **Nodie** project. Concept renders generated with OpenAI `gpt-image-2.5`;
-CAD drafted with the OpenAI Codex CLI and reviewed by hand. Nodie's likeness © KnowAll AI.
+Part of the KnowAll **Nodie** project. The screen portrait comes from concept artwork. The enclosure views are rendered from CAD. Nodie's likeness © KnowAll AI.

@@ -2,6 +2,22 @@
   "access": {
     "screw_approaches": 32,
     "conflicts_in_staged_order": [],
-    "socket_envelope_only": true
+    "socket_envelope_only": true,
+    "socket_head_checks": [
+      {
+        "x_mm": -36.5,
+        "recess_mm": 0.8,
+        "head_below_surface_mm": 0.1904,
+        "web_mm": 1.4,
+        "radial_clearance_mm": 0.3028
+      },
+      {
+        "x_mm": -11.5,
+        "recess_mm": 0.8,
+        "head_below_surface_mm": 0.1904,
+        "web_mm": 1.4,
+        "radial_clearance_mm": 0.3028
+      }
+    ]
   }
 }

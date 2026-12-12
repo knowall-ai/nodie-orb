@@ -2,8 +2,7 @@
 
 This repository contains **hardware design files and documentation** (CAD, a bill of materials,
 build/installation guides) for a 3D-printed Nodie desk device. It ships no server and stores no
-credentials. Most "security" here is really **build and deployment hygiene** — plus a note on the
-camera, since this device can see and hear a room.
+credentials. The current enclosure has a microphone and no camera.
 
 ## Reporting a vulnerability
 - **This repo (docs/CAD):** if a build step, link, or configuration here could lead someone into an
@@ -23,11 +22,8 @@ This device runs a kiosk web client that connects to backend voice/AI services o
   `.env.example` with placeholders.
 - **Keep the Pi updated** (`apt full-upgrade`) and change default passwords.
 
-## 👁️ Camera & microphone (privacy)
-The optional camera and the microphone make this an always-present sensor on your desk:
-- The camera is **optional** — omit it entirely if you don't want it.
-- Prefer **on-device** face recognition / wake handling over sending raw audio/video off your
-  network. Be clear with anyone in the room that the device can see and hear.
-- Consider a **physical shutter/blanking** over the camera aperture and a hardware mic mute when the
-  device is idle. Don't point it where people have an expectation of privacy.
-- Follow local law on recording people (e.g. consent, GDPR) before enabling recognition features.
+## Microphone privacy
+
+Tell people nearby when the microphone is active and where the audio goes. The kiosk can send audio to the configured voice backend. Check the backend’s retention settings and limit access to recordings. Consider a hardware mute if you need a physical way to disconnect the microphone.
+
+The [audio bench check](INSTALLATION.md#3-design-b-audio-bench-test) records locally in memory for three seconds and saves no audio file.

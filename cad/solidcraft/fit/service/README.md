@@ -6,7 +6,7 @@
 
 [![Exploded enclosure with front assembly, Pi, shell and removable audio module](../../../../renders/Nodie-access-B-studio-exploded.png)](../../../../renders/Nodie-access-B-studio-exploded.png)
 
-The grey block beside the green Pi board marks the space for the [Raspberry Pi 5 Active Cooler](https://www.raspberrypi.com/products/active-cooler/). Fit the cooler to the Pi. The block is excluded from the print files.
+The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
 The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more screws release the rear audio module. The case measures 96.3 mm front to back along its axis, including the lip and hatch. The screen leans back 5°. Two TPU feet at (−36, 20) and (36, 20) mm share a desk plane with the small flat on the sleeve at (0, 45) mm. The Ø16 mm flat removes 0.44 mm at the low point of the round shell. It sits 25 mm behind the front feet and ahead of the grille.
 
@@ -14,7 +14,7 @@ The 140 mm fascia holds the display. Four side screws join its clamp to the curv
 
 ## Before printing the shell
 
-Read the [print orientation and support guide](PRINTING.md) before slicing. The sleeve needs local supports. The 140 mm measurement is the fascia diameter. Allow about 143 mm for the widest part of the sleeve, plus brim and printer clearance.
+Read the [print orientation and support guide](PRINTING.md) before slicing. The sleeve needs local supports. The 140 mm measurement is the fascia diameter. Allow about 146 mm for the widest part of the sleeve, plus brim and printer clearance.
 
 1. Check the display post depths and the Pi 5 ribbon and power bundle against the [BOM](../../../../BOM.md). Measure the speaker, microphone, cable jacket and moulded connectors. Keep the display film on during dry fitting.
 2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The thin end has a Ø6.5 hole for a flexible foot stem. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
@@ -46,9 +46,9 @@ After exporting the STEP assembly, run `python fasteners.py` in the CAD environm
 
 [![Section through the 40 mm driver, sealing cup and grille](../../../../renders/Nodie-B-speaker-section.png)](../../../../renders/Nodie-B-speaker-section.png)
 
-The front of the cone faces the desk. A gasket on the driver rim directs sound through a 34 mm opening into a 32 mm duct. The circular grille has one centre hole and four full rings of holes. Leave the rear flat bare. With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
+The front of the cone faces the desk. A gasket on the driver rim directs sound through a 34 mm opening into a 32 mm duct. The shared passage ends 2.25 mm below the sleeve inlet. It splits into 61 parallel Ø2.2 mm bores through the solid base. Their [centreline lengths](acoustic-check.json) range from 12.3 to 25.7 mm because the outside is curved. The [cutaway](../../../../renders/Nodie-B-cutaway.png) shows a slice through several bores. The grille is integral to the sleeve. Leave the rear flat bare. With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
 
-**Use the updated [hatch](print/Audio-hatch.stl), [cup](print/Speaker-chamber.stl) and [speaker test piece](print/Speaker-test.stl) together.** The post spacing changed from 47.8 to 51.8 mm. The old flat bridge will not fit. Replace the sleeve too for the new grille. Use the new shorter feet, matching curved cover and sleeve as a set.
+**Use the updated [hatch](print/Audio-hatch.stl), [cup](print/Speaker-chamber.stl) and [speaker test piece](print/Speaker-test.stl) together.** The chamber mounting posts are 51.8 mm apart. Use the matching sleeve, feet and curved cover.
 
 1. Print the cup with the flat roof on the bed and the opening up. Use continuous solid perimeters across the 1.6 mm wall. Dry-fit the assembly on the sample first. Fit two M2.5 brass inserts into the posts. Measure the driver including its solder tabs and check that the insulated leads and joints fit within the Ø41.2 cup. The nominal Ø40 flange has only 0.6 mm radial clearance. Do not trap a wire under either gasket.
 2. Seat the driver face down on the 1 mm rim gasket, clear of the cone. Set the outer closed-cell gasket (Ø44.4 outside, Ø41.2 inside, 0.8 installed) on the cup lip. Use the [cutting sheet](gaskets.svg). The cup roof sits 27 mm above the seated driver rim. Choose a foam pad that applies light pressure to the magnet with both ears seated. Allow about 2 mm installed for the 25 mm driver or 6 mm for the 21 mm version. Verify the actual gap.
@@ -58,7 +58,7 @@ The front of the cone faces the desk. A gasket on the driver rim directs sound t
 
 ### Power and mic holder
 
-1. Try the [socket coupon](print/Power-test.stl) with the [specified adapter candidate](../../../../BOM.md#rear-usb-c-power). With power disconnected, seat the female end against the inside of the hatch, facing out. Centre it and use both supplied #4-40 screws from the outside into the socket nuts. Check both screw heads span the slots and the socket stays still when unplugging. The 25 mm pitch and screw lengths shown are assumptions.
+1. Try the [socket coupon](print/Power-test.stl) with the [specified adapter candidate](../../../../BOM.md#rear-usb-c-power). With power disconnected, seat the female end against the inside of the hatch, facing out. Check the fixed 25 mm hole spacing against the socket. Fit two NBK SETS-#4-40-1/4 screws from outside into the metal nuts. Each screw extends 4.95 mm past the plastic. Check for bottoming, then verify the [heads sit below the surface](../../../../renders/Nodie-USB-C-detail.png) and the socket stays still when unplugging. Stop if either hole or thread depth does not match.
 2. Attach the microphone board to the loose [6049 saddle](MEMS-saddle.step) with two M2 × 6 screws. Secure the saddle to the cradle with two M2 × 8 screws. Align the acoustic port under the inlet and fit the MEMS seal. Test shared I²S playback and recording on the bench.
 
 ## Close and service
@@ -75,12 +75,25 @@ The front of the cone faces the desk. A gasket on the driver rim directs sound t
 
 | Check | Result and limits |
 |---|---|
-| [STEP and hardware](validation.json) | The mechanical STEP re-imported as 80 valid solids, including assumed socket components. The check uses supplier references. The cooler stays a space allowance. |
-| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 32 screw approaches, including two recessed cover screws and two estimated #4-40 socket screws. |
+| [STEP and hardware](validation.json) | The mechanical STEP re-imported as 80 valid solids, including assumed socket components. The check uses supplier references. A clearance block protects space for the cooler. The [separate cooler check](cooler-check.json) tests the shaped reference against the board and enclosure. |
+| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 32 screw approaches, including two recessed cover screws and two NBK #4-40 socket screws. Both heads sit 0.19 mm below the hatch surface in the model. |
 | [Speaker and desk](acoustic-check.json) | 61 clear Ø2.2 bores angle 31° back from vertical. Minimum sampled desk gap 1.22 mm before compression. Two 15 mm soles and the integral Ø16 mm rear flat are coplanar. Physical stability and sound need testing. |
 | [Withdrawal](access-sweep-check.json) and [ports](port-check.json) | Check the real USB plug housings and Ethernet latch. Route the audio harness away from the opening and fan. |
 | [Cable route](access-lead-check.json) | Sampled Ø5 mm lead with assumed bends. Check real strain relief and slack. |
 | [Print meshes](print-checks.json) | Seven rigid parts and two flexible feet, each one closed solid. Use [these STLs](print) for printing. |
+
+## Active Cooler reference
+
+[![SC1148 reference mounted on the supplier Pi 5 board](../../../../renders/Nodie-Pi5-cooler.png)](../../../../renders/Nodie-Pi5-cooler.png)
+
+[Cooler detail](../../../../renders/SC1148-reference.png) · [STEP](SC1148-reference.step) · [SolidCraft import](SC1148-reference.sc) · [CadQuery source](cooler.py) · [Fit report](cooler-check.json)
+
+Buy the [SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5). This reference models a purchased part and stays out of the print files. Raspberry Pi’s [mechanical drawing RP-008187-DS-1](https://pip-assets.raspberrypi.com/categories/993-raspberry-pi-active-cooler/documents/RP-008187-DS-1-raspberry-pi-active-cooler-mechanical-drawing.pdf) gives approximate reference dimensions. We built the model from that drawing and checked the orientation against the [installed cooler photo](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/). Raspberry Pi did not supply this cooler STEP.
+
+- The 63.5 × 42.5 × 13.7 mm envelope and 30 mm blower follow the drawing. The base height, fin and blade geometry, screws, springs and guide pins are approximations.
+- Both guide pins align with Ø3.1 mm holes measured in the Raspberry Pi 5 STEP, at X/Z (−35, 15.5) and (23, −21.5) mm in the screen frame. The reference STEP uses this frame. The local assembly applies the same 5° tilt as the board.
+- The static check found no overlapping volume with the Pi, enclosure or other modelled components. The installed height, clip barbs, pad compression and fan harness need a physical check. Check space for the display ribbon, airflow and service access on the bench.
+- The mechanical enclosure STEP and its SolidCraft import exclude purchased electronics. Run the commands below for a local combined assembly. The general clearance tests retain the rectangular allowance above the PCB. The visible cooler in the interior renders comes from the separate STEP.
 
 ## Rebuild and inspect
 
@@ -91,6 +104,8 @@ python -m pip install cadquery==2.8.0 trimesh==5.2.4 matplotlib shapely rtree
 python vendor.py
 python scene.py
 python export.py
+python cooler.py
+solidcraft-cli run --in SC1148-reference.step --save SC1148-reference.sc
 solidcraft-cli run --in Nodie-B-access.step --save Nodie-B-access.sc
 python check.py
 python port_check.py

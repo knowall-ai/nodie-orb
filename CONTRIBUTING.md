@@ -6,20 +6,17 @@ fix to the wiring notes, a better speaker mount, or just a photo of yours on a s
 
 ## Ways to help
 - **Print it and report back** — tell us what fit, what didn't, your printer/material/settings.
-- **CAD** — improve the OpenSCAD model (`cad/nodie_orb_v2.scad`) or add parts/variants.
+- **CAD** — edit the [CadQuery source](cad/solidcraft/fit/service/enclosure.py) and follow the [rebuild and inspection guide](cad/solidcraft/fit/service/README.md#rebuild-and-inspect).
 - **Docs** — tighten BUILD.md / INSTALLATION.md, fix part links in BOM.md, add gotchas.
 - **Software** — the clock-idle → wake-to-Nodie front-end lives in the main
   [`nodie`](https://github.com/knowall-ai/nodie) repo; open issues/PRs there for the client itself.
 
 ## Ground rules
-- **Keep it parametric.** Don't hard-code a dimension inline — add a named parameter at the top of
-  the `.scad` with a comment, and mark anything unverified `// VERIFY`.
-- **Printability first.** No part should need exotic supports; respect a ~220 mm bed. State print
-  orientation for any new part.
-- **Verify dimensions against sources** (Pi 5 mechanical drawing, Waveshare datasheet, the driver's
-  own datasheet) — not against the renders, which are illustrative.
-- **No spaces in file or folder names** (kebab-case for files, `snake_case` for SCAD modules).
-- **One change per PR** where you can; describe what you printed/tested.
+- **Keep it parametric.** Name dimensions in millimetres and identify estimates in the source.
+- **Check printability.** Document the bed face, local supports and access for support removal. Re-slice affected [MK3S+ projects](print/MK3S/README.md).
+- **Check fit.** Cite the supplier STEP, drawing or measurement. Record any differences from the [parts list](BOM.md).
+- **Keep the views consistent.** Regenerate the [affected renders](renders/README.md) from the updated assembly.
+- **One change per PR** where possible. Distinguish digital checks from physical tests.
 
 ## Workflow
 1. Fork and branch (`feature/...` or `fix/...`).

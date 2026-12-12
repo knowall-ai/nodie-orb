@@ -299,12 +299,16 @@ def mic(cap):
 # Panel mount interface. Provisional envelopes pending the 1678-0006C drawing.
 USB_X, USB_Z = -24, -4
 USB_SEAT, USB_END = 92.3, 73.5
-USB_PITCH = 25
-USB_MIN_PITCH, USB_MAX_PITCH = 19, 31
+USB_PITCH = 25  # Provisional. Measure both captive nut centres before printing.
+HATCH_FACE = 94.5
+HEAD_SEAT = HATCH_FACE - 0.8
+# NBK SETS-#4-40-1/4 nominal head dimensions in inches, converted to mm.
+ENTRY_HEAD_R = 0.236 * 25.4 / 2
+ENTRY_HEAD_H = 0.024 * 25.4
 
 
 def power(cap):
-    # 2.2 mm web with a radiused opening and two adjustable #4 screw slots.
+    # A shallow circular counterbore leaves 1.4 mm of the web under each head.
     x, z = USB_X, USB_Z
 
     def rounded(w, h, y, depth, radius):
@@ -321,17 +325,19 @@ def power(cap):
     put("USB socket rim", rim, "cable")
     put("USB socket tongue", block(x - 3.3, 87, z - 0.35, 6.6, 6.7, 0.7), "cable")
     for side in (-1, 1):
-        a, b = sorted(x + side * v / 2 for v in (USB_MIN_PITCH, USB_MAX_PITCH))
-        cap = cap.cut(
-            block(a, 90, z - 1.65, b - a, 6, 3.3),
-            tube((a, 90, z), 1.65, 6),
-            tube((b, 90, z), 1.65, 6),
-        )
         px = x + side * USB_PITCH / 2
+        assert 5.5 + 3.3 + 1 < USB_PITCH / 2 < 20 - 3.3 - 1
+        cap = cap.cut(
+            tube((px, 90, z), 1.65, 6),
+            tube((px, HEAD_SEAT, z), 3.3, 2),
+        )
         body = body.cut(tube((px, 85, z), 2.35, 8))
         put(f"Thread {side} 4-40", ring((px, 86.3, z), Y, 2.3, 1.4525, 6), "cable")
-        shank = tube((px, 94.5, z), 1.3825, 6.35, NY)
-        head = tube((px, 94.5, z), 2.7, 1.8).cut(tube((px, 95.3, z), 1, 2))
+        shank = tube((px, HEAD_SEAT, z), 1.3825, 6.35, NY)
+        # The driver recess is simplified as a round pocket.
+        head = tube((px, HEAD_SEAT, z), ENTRY_HEAD_R, ENTRY_HEAD_H).cut(
+            tube((px, HEAD_SEAT + ENTRY_HEAD_H - 0.48, z), 1, 1)
+        )
         put(f"Screw entry {side} 4-40", shank.fuse(head), "cable")
     put("USB socket housing", body, "cable")
     return cap

@@ -128,7 +128,7 @@ for i, (title, body) in enumerate(
     [
         (
             "Mount the female socket",
-            "Seat the socket inside the hatch.\nFit its two supplied #4-40 screws\nfrom outside into the metal threads.",
+            "Seat the socket inside the hatch.\nFit two low-profile #4-40 screws\nfrom outside into the metal threads.",
         ),
         (
             "Plug the male end into the Pi",

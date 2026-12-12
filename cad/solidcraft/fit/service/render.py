@@ -1,9 +1,33 @@
 """Display supplier reference surfaces and the mechanical B design in the studio."""
 
-import json, math
-from mathutils import Matrix, Vector
+import json
+import math
 from pathlib import Path
+
+from mathutils import Matrix, Vector
 from pose import PIVOT, TILT
+
+
+def cut_solid(name, vertices, triangles, plane, direction):
+    """Weld coincident CAD face seams, then trim and cap the solid in mm."""
+    import manifold3d as md
+    import numpy as np
+
+    vertices, indices = np.unique(vertices, axis=0, return_inverse=True)
+    faces = indices.reshape(-1)[np.asarray(triangles)]
+    solid = md.Manifold(md.Mesh64(vertices, faces.astype(np.uint64)))
+    if solid.status() != md.Error.NoError:
+        raise ValueError(f"{name} is not a closed mesh: {solid.status()}")
+    trimmed = solid.trim_by_plane((direction, 0, 0), plane * direction)
+    if trimmed.status() != md.Error.NoError or trimmed.volume() <= 0:
+        raise ValueError(f"Invalid section through {name}")
+    mesh = trimmed.to_mesh64()
+    points, faces = mesh.vert_properties[:, :3], mesh.tri_verts
+    caps = np.flatnonzero(np.all(abs(points[faces, 0] - plane) < 1e-6, axis=1))
+    if not len(caps):
+        raise ValueError(f"Missing cut face on {name}")
+    print(f"Closed section: {name}, {len(caps)} cap triangles", flush=True)
+    return points.tolist(), faces.tolist(), caps.tolist()
 
 
 def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
@@ -32,13 +56,27 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "Clamp": grey,
         "Fascia": shell,
         "Audio hatch": shell,
-        "Cooler space": metal,
         "Speaker chamber": grey,
         "Wire seal": rubber,
         "Chamber gasket": rubber,
         "Amp terminal": green,
     }
     data = a["objects"]
+    # Keep the rectangular clearance volume in the engineering checks only.
+    del data["Cooler space"]
+    for key, (verts, faces) in json.loads((folder / "cooler.json").read_text()).items():
+        data[key] = ["cooler", verts, faces]
+    aluminium = material("Anodised aluminium", (0.53, 0.56, 0.59), 0.35, 0.72)
+    palette.update(
+        {
+            "Heatsink": aluminium,
+            "Fan cover": aluminium,
+            "Blower": inside,
+            "Impeller": grey,
+            "Fan screws": metal,
+        }
+    )
+
     for name, (v, t) in purchased.items():
         group = {
             "screen": "front",
@@ -68,9 +106,10 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "cable": (250, 80, 0),
         "rear": (298, 92, 0),
     }
-    if args.cutaway:
+    if args.cutaway or args.section:
         import bpy
-        import bmesh
+
+        section_face = material("Cut polymer", (0.26, 0.31, 0.36), 0.68)
 
         # Draw the exact centreline sampled in clearance.py, highlighted for visibility.
         orange = material("Power route", (1, 0.18, 0.018), 0.36)
@@ -91,7 +130,19 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         palette["USB socket housing"] = orange
 
     for name, (group, v, t) in data.items():
-        if (group == "lead" and not args.cutaway) or (
+        if (
+            args.section
+            and name.startswith(("Screw hatch", "Insert mic", "Screw mic"))
+            and min(p[0] for p in v) > 4
+        ):
+            continue
+        if (
+            args.cooler
+            and group != "cooler"
+            and not (args.mounted and group == "pi" and name in purchased)
+        ):
+            continue
+        if (group == "lead" and not (args.cutaway or args.section)) or (
             args.uncovered and group == "cover"
         ):
             continue
@@ -102,32 +153,39 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             m = brass
         if name.startswith(("Screw", "Riser")):
             m = metal
-        ob = obj(name, [(x / 100, y / 100, z / 100) for x, y, z in v], t, m)
-        if args.cutaway and group in ("front", "lock", "case", "rear", "cover"):
-            bm = bmesh.new()
-            bm.from_mesh(ob.data)
-            result = bmesh.ops.bisect_plane(
-                bm,
-                geom=list(bm.verts) + list(bm.edges) + list(bm.faces),
-                dist=0.000001,
-                plane_co=(-0.16, 0, 0),
-                plane_no=(1, 0, 0),
-                clear_inner=True,
-            )
-            edges = [
-                e
-                for e in result["geom_cut"]
-                if isinstance(e, bmesh.types.BMEdge) and e.is_valid and e.is_boundary
-            ]
-            if edges:
-                bmesh.ops.holes_fill(bm, edges=edges)
-            bm.to_mesh(ob.data)
-            bm.free()
-            if not ob.data.polygons:
-                ob.hide_render = True
+        if group == "cooler" and name.startswith(("Pin", "Spring")):
+            m = metal if name.startswith("Spring") else grey
+        caps = []
+        profile = args.section and (
+            group in ("case", "cover", "lock")
+            or name in ("Audio hatch", "Speaker chamber", "Chamber gasket", "Duct seal")
+            or name.startswith(("Insert bridge", "Screw bridge"))
+        )
+        if profile or (
+            args.cutaway and group in ("front", "lock", "case", "rear", "cover")
+        ):
+            plane, direction = (4, -1) if profile else (-16, 1)
+            distances = [(point[0] - plane) * direction for point in v]
+            if max(distances) <= 0:
                 continue
+            if min(distances) < 0:
+                v, t, caps = cut_solid(name, v, t, plane, direction)
+        ob = obj(name, [(x / 100, y / 100, z / 100) for x, y, z in v], t, m)
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(32))
+        if caps and name in (
+            "Sleeve",
+            "Audio hatch",
+            "Fascia",
+            "Clamp",
+            "Speaker chamber",
+            "Port cover",
+        ):
+            ob.data.materials.append(section_face)
+            for index in caps:
+                face = ob.data.polygons[index]
+                face.material_index = 1
+                face.use_smooth = False
         ob.rotation_euler.z = yaw
         if args.exploded:
             x, y, z = layout[group]
@@ -158,6 +216,10 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             ob.location += Vector((x, -x / math.tan(yaw), z)) / 100 - rot @ Vector(
                 (0, y / 100, 0)
             )
+        elif args.cooler:
+            ob.rotation_euler.x = math.radians(90)
+            centre = (0.04, 0.2492, -0.03) if args.mounted else (-0.06, 0.2632, -0.03)
+            ob.location = -(ob.rotation_euler.to_matrix() @ Vector(centre))
         elif args.carrier:
             ob.location = rot @ Vector((0, -0.75, 0))
         else:

@@ -3,7 +3,6 @@ import math
 
 TILT = 5
 PIVOT = 44
-SUPPORTS = [(-36, 20), (36, 20), (0, 56)]
 
 
 def pitch(point, degrees):
