@@ -28,11 +28,16 @@ parser.add_argument('--moulded', action='store_true', help="B with integral feet
 parser.add_argument('--exploded', action='store_true', help="Separate B along its axis")
 parser.add_argument('--underside', action='store_true', help="Tilt B for a rear underside inspection")
 parser.add_argument('--service',action='store_true',help='Mechanical B revision')
+parser.add_argument('--cutaway',action='store_true',help='Open the left side to show the USB-C link')
 parser.add_argument('--carrier',action='store_true',help='Audio carrier detail')
 parser.add_argument('--access', action='store_true', help='B with port openings and I2S mic')
 parser.add_argument('--studio', action='store_true', help='Graphite studio pair for the port-access build')
 parser.add_argument('--uncovered', action='store_true', help='Show the USB and Ethernet bank with its cover removed')
 args = parser.parse_args()
+if args.cutaway:
+    args.access = True
+    args.angle = 111
+    args.out = args.out or RENDERS / 'Nodie-USB-C-cutaway.png'
 if args.uncovered and (not args.access or args.exploded):
     parser.error('Use --uncovered with an assembled --access view')
 if args.service or args.carrier:
@@ -327,7 +332,7 @@ def import_model(letter, xoffset):
 
 
 def reflection_card(offset):
-    if args.rear or args.exploded or args.carrier:
+    if args.rear or args.exploded or args.carrier or args.cutaway:
         return
     # A flagged strip light below the lens appears only in glossy reflections.
     a = math.radians(args.angle)
@@ -362,11 +367,16 @@ else:
     reflection_card(0)
     import_model(args.view, 0.)
 
-# Continuous floor and curved sweep with the feet resting at Z = -76 mm.
-profile = [(-40,-.76005), (2.4,-.76005)]
+# Read the desk plane directly from the assembled foot mesh.
+floor_z = -.76005
+if args.access and not (args.exploded or args.carrier or args.underside):
+    foot = bpy.data.objects['Foot 1']
+    bpy.context.view_layer.update()
+    floor_z = min((foot.matrix_world @ v.co).z for v in foot.data.vertices) - .00005
+profile = [(-40,floor_z), (2.4,floor_z)]
 for i in range(1, 49):
     a = i*math.pi/96
-    profile.append((2.4+2*math.sin(a), 1.23995-2*math.cos(a)))
+    profile.append((2.4+2*math.sin(a), floor_z+2-2*math.cos(a)))
 profile.append((4.4,10))
 sweep = obj('Sweep', [(x,y,z) for y,z in profile for x in (-16,16)],
             [(i,i+1,i+3,i+2) for i in range(0,len(profile)*2-2,2)],floor)
@@ -449,6 +459,11 @@ if args.studio:
         camera.data.lens = 118
         camera.location = (0,-6.93,1.29)
         point_to(camera, (-.055,0,-.041))
+if args.cutaway:
+    camera.location = (0, -9, 1.7)
+    camera.data.ortho_scale = 1.99
+    point_to(camera, (0, 0, 0))
+    softbox("Section", (-1.6,-2,1.3), (0,0,0), (2,2), 105, (.89,.96,1))
 scene.use_nodes = True
 tree = scene.node_tree
 glare = tree.nodes.new('CompositorNodeGlare')

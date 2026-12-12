@@ -11,6 +11,11 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 from check import common
 from enclosure import (
     DESK_Z,
+    FLAT_R,
+    OUTLET,
+    GRILLE_ANGLE,
+    THROAT_Z,
+    grille_bore,
     CUP_INNER,
     CUP_OUTER,
     GRILLE_RADIUS,
@@ -41,22 +46,41 @@ def verify(edition):
     sleeve = pieces["Sleeve"]
     centres = list(grille_centres())
     assert len(centres) == 61
-    holes = [
-        (a.x, a.y)
+    axis = cq.Vector(OUTLET)
+    axes = [
+        a
         for r, a, b in cylinders(sleeve)
-        if abs(r - GRILLE_RADIUS) < 0.001 and max(a.z, b.z) < -52 and abs(a.z - b.z) > 1
+        if abs(r - GRILLE_RADIUS) < 0.001 and abs((a - b).dot(axis)) > 2
     ]
-    for p in centres:
-        assert min(math.dist(p, h) for h in holes) < 0.01, p
-    web = min(math.dist(a, b) for a, b in combinations(centres, 2)) - 2 * GRILLE_RADIUS
-    throat = min(16 - math.dist(p, (0, 67)) - GRILLE_RADIUS for p in centres)
-    assert web > 0.85 and throat > 0.15
-    # Probe every complete bore from inside the duct past the outer skin.
-    bores = cq.Compound.makeCompound(
-        [tube((*p, -80), GRILLE_RADIUS, 31, Z) for p in centres]
+    for x, y in centres:
+        c = cq.Vector(x, y, THROAT_Z)
+        assert min((c - a).cross(axis).Length for a in axes) < 0.01
+    web = (
+        min(
+            math.hypot(x - u, (y - v) * math.cos(GRILLE_ANGLE))
+            for (x, y), (u, v) in combinations(centres, 2)
+        )
+        - 2 * GRILLE_RADIUS
     )
+    throat = min(
+        16 - math.dist(p, (0, 67)) - GRILLE_RADIUS / math.cos(GRILLE_ANGLE)
+        for p in centres
+    )
+    assert web > 0.7 and throat > 0.15
+    bores = cq.Compound.makeCompound([grille_bore(*p) for p in centres])
     assert common(bores, sleeve) < 1e-4
-    # The landing begins behind the entire projected bore field.
+    # Measure the face normal directly in the installed STEP.
+    fascia = pitch(pieces["Fascia"])
+    face = max(
+        (
+            f
+            for f in fascia.Faces()
+            if f.geomType() == "PLANE" and f.normalAt().y < -0.99
+        ),
+        key=lambda f: f.Area(),
+    )
+    angle = math.degrees(math.asin(face.normalAt().z))
+    assert abs(angle - 5) < 0.001
     assert sorted(k for k in pieces if k.startswith("Foot ")) == ["Foot 1", "Foot 2"]
     contacts = {}
     for k in ("Foot 1", "Foot 2", "Sleeve"):
@@ -71,12 +95,8 @@ def verify(edition):
         ]
         bb = sole.BoundingBox()
         if k == "Sleeve":
-            margin = (
-                min(v.y for v in pitch(sole, TILT).tessellate(0.01, 0.08)[0])
-                - max(y for x, y in centres)
-                - GRILLE_RADIUS
-            )
-            assert margin > 0.8, margin
+            assert abs(sole.Area() - math.pi * FLAT_R**2) < 0.001
+            assert len(sole.Edges()) == 1 and sole.Edges()[0].geomType() == "CIRCLE"
         contacts[k] = dict(
             width_mm=round(bb.xlen, 2),
             depth_mm=round(bb.ylen, 2),
@@ -84,8 +104,8 @@ def verify(edition):
             centre_mm=[round(q, 2) for q in sole.Center().toTuple()],
         )
     # Sample the outer edge of each bore at the actual exterior in the STEP.
-    # All exits lie on the revolved skin. Use the circular boundary edges,
-    # sampling the trimmed curved faces, for desk clearance.
+    # All exits lie on the revolved skin. Check their lowest points by
+    # sampling the trimmed curved faces for desk clearance.
     rims = []
     for face in sleeve.Faces():
         if face.geomType() != "CYLINDER":
@@ -94,13 +114,14 @@ def verify(edition):
         cylinder = BRepAdaptor_Surface(face.wrapped).Cylinder()
         if (
             abs(cylinder.Radius() - GRILLE_RADIUS) > 0.001
-            or abs(cylinder.Axis().Direction().Z()) < 0.999
+            or abs(cylinder.Axis().Direction().Z()) < 0.8
         ):
             continue
-        if face.Center().z < -52:
+        if face.Center().z < -51:
             rims.append(
                 min(v.z for v in pitch(face).tessellate(0.01, 0.08)[0]) - DESK_Z
             )
+
     assert len(rims) == len(centres) and min(rims) > 1, rims
     cup = pieces["Speaker chamber"]
     seat = pieces["Audio hatch"]
@@ -140,7 +161,8 @@ def verify(edition):
         "through_bores": len(centres),
         "hole_diameter_mm": GRILLE_RADIUS * 2,
         "open_area_mm2": round(len(centres) * math.pi * GRILLE_RADIUS**2, 2),
-        "grille_to_landing_projection_mm": round(margin, 3),
+        "screen_back_tilt_deg": round(angle, 3),
+        "grille_axis_deg_from_vertical": round(math.degrees(GRILLE_ANGLE) - TILT, 2),
         "minimum_outlet_desk_gap_mm": round(min(rims), 3),
         "desk_contacts": contacts,
         "minimum_web_mm": round(web, 3),

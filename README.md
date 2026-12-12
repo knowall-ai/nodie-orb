@@ -17,7 +17,7 @@ full-screen on a **Raspberry Pi 5** behind a **4″ round touchscreen**.
 
 ## Current prototype · Design B
 
-The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at the front. A small flat area on the rounded underside supports the rear, just behind the circular speaker grille.
+The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at the front. A small flat area on the rounded underside supports the rear, just ahead of the circular speaker grille. The Ø16 mm circle is cut into the curved shell.
 
 [Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
@@ -29,6 +29,8 @@ The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at th
 
 [![Exploded view with two front feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
 
+The grey block beside the green Pi board marks the space for the [Raspberry Pi 5 Active Cooler](https://www.raspberrypi.com/products/active-cooler/). Fit the cooler to the Pi. The block is excluded from the print files.
+
 [Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
 
 ### One enclosure with a removable cover
@@ -37,13 +39,15 @@ Undo two M2 × 6 screws and lift the curved panel straight out to use Ethernet o
 
 | Cover fitted | Cover removed | Rear hatch | Circular grille and rear flat |
 |---|---|---|---|
-| [![Side panel](renders/Nodie-access-B.png)](renders/Nodie-access-B.png) | [![Port bank](renders/Nodie-access-B-uncovered.png)](renders/Nodie-access-B-uncovered.png) | [![Rear vents and power entry](renders/Nodie-access-B-rear.png)](renders/Nodie-access-B-rear.png) | [![Flat area behind the speaker grille](renders/Nodie-access-B-underside.png)](renders/Nodie-access-B-underside.png) |
+| [![Side panel](renders/Nodie-access-B.png)](renders/Nodie-access-B.png) | [![Port bank](renders/Nodie-access-B-uncovered.png)](renders/Nodie-access-B-uncovered.png) | [![Rear vents and power entry](renders/Nodie-access-B-rear.png)](renders/Nodie-access-B-rear.png) | [![Flat area ahead of the speaker grille](renders/Nodie-access-B-underside.png)](renders/Nodie-access-B-underside.png) |
 
 ### How the USB-C power lead connects
 
-The rear opening is a cable pass-through. Feed the supply’s plug through the loose hatch and plug it **directly into the Pi 5**. A split clamp grips the cable jacket inside the hatch. Tighten the jaw off the hatch before attaching the shoe. Follow the [trial fit and final assembly sequence](cad/solidcraft/fit/service/README.md#close-and-service).
+Plug the power supply into the **rear USB-C socket**. Two screws from the outside hold the socket against the inside of the hatch. A short extension stays connected to the Pi. Shut down before removing power. See the [adapter and fit checks](BOM.md#rear-usb-c-power) before ordering. The connector shapes and internal cable path are provisional.
 
-[![Cutaway showing the USB-C plug on the Pi and the cable routed through the rear clamp](renders/Nodie-power-route.png)](renders/Nodie-power-route.png)
+[![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
+
+[![Cutaway showing the USB-C plug on the Pi and the extension fitted to the rear socket](renders/Nodie-power-route.png)](renders/Nodie-power-route.png)
 
 ### Speaker and microphone
 

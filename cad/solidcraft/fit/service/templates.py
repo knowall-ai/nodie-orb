@@ -23,13 +23,13 @@ if __name__ == "__main__":
         (38, 182, 39.9, 34, 1, "Speaker"),
         (104, 182, 36, 32, 0.75, "Duct"),
         (169, 182, 44.4, 41.2, 0.8, "Chamber"),
-        (158, 247, 6.4, 4.6, 1.87, "MEMS"),
+        (104, 229, 6.4, 4.6, 1.87, "MEMS"),
     ):
         for dia in (od, id_):
             svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
         labels.append(
             (
-                145 if y == 78 else x - 17,
+                151 if y == 78 else x - 17,
                 52 if title == "Seam" else 67 if y == 78 else y + od / 2 + 5,
                 f"{title} {t} mm",
             )
@@ -37,7 +37,6 @@ if __name__ == "__main__":
     svg.extend(
         [
             '<rect x="20" y="226" width="14" height="6"/>',
-            '<rect x="85" y="226" width="16" height="8"/>',
             '<path d="M20 255v5m0 -2.5h100m0 -2.5v5"/></g>',
             '<g font-family="sans-serif" font-size="3.4">',
         ]
@@ -45,7 +44,6 @@ if __name__ == "__main__":
     labels.extend(
         [
             (18, 239, "Magnet pad 2 mm nominal"),
-            (83, 239, "USB mic shim 1.2 mm"),
             (20, 266, "Check 100 mm between ticks. Print A4 at 100%."),
             (
                 20,

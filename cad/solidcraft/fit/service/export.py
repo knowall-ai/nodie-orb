@@ -17,8 +17,6 @@ rigid = [
     "MEMS saddle",
     "Port cover",
     "Speaker chamber",
-    "Cable shoe",
-    "Cable jaw",
 ]
 flex = ["Foot 1", "Foot 2"]
 soft = [
@@ -30,7 +28,6 @@ soft = [
     "Duct seal",
     "Magnet pad",
     "MEMS seal",
-    "Jacket liner",
 ]
 
 
@@ -40,8 +37,6 @@ def write_stl(name, s):
     # rendered meshes stay in the screen frame.
     degrees = {
         "Speaker chamber": 180,
-        "Cable jaw": 180,
-        "Cable shoe": -90,
         "MEMS saddle": 90,
         "Fascia": 90,
         "Clamp": 90,

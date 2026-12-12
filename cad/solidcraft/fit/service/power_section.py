@@ -1,4 +1,4 @@
-"""Draw the captive USB-C route from the same meshes and jacket samples as clearance.py."""
+"""Draw the detachable USB-C route from the same meshes and jacket samples as clearance.py."""
 
 import json
 from pathlib import Path
@@ -44,11 +44,11 @@ def profile(box, colour):
     ax.add_patch(Rectangle((y, z), y1 - y, z1 - z, fc=colour, ec=ink, lw=0.85))
 
 
-caption(0.04, 0.92, "Nodie    /    Rear power lead", 22, w="bold")
+caption(0.04, 0.92, "Nodie    /    Removable USB-C power", 22, w="bold")
 caption(
     0.04,
     0.858,
-    "Side cutaway through the clamp     •     Screen at left     •     Cable route projected onto the section",
+    "Side cutaway through the socket     •     Screen at left     •     Cable route projected onto the section",
     11,
     grey,
 )
@@ -56,9 +56,9 @@ for name, colour in [
     ("Sleeve", "#abbac7"),
     ("Fascia", "#c7d2dd"),
     ("Audio hatch", "#c1ced9"),
-    ("Cable shoe", "#74b4ad"),
-    ("Cable jaw", "#74b4ad"),
-    ("Jacket liner", "#485966"),
+    ("USB socket housing", "#74b4ad"),
+    ("USB socket rim", "#becbd6"),
+    ("USB socket tongue", "#485966"),
 ]:
     section(name, colour)
 # Identify the Pi substrate and outer USB-C receptacle from the supplier STEP bounds.
@@ -74,8 +74,9 @@ plug = np.array(data["objects"]["USB power plug"][1])
 assert abs(plug[:, 2].min() - socket[5]) < 1e-4
 profile([*plug.min(0), *plug.max(0)], "#303f4b")
 wire = np.array(data["wire"])
-assert np.allclose(wire[0], [-27.3, 28.84, 43.2])
-yy, zz = np.r_[wire[:, 1], 116], np.r_[wire[:, 2], 4]
+assert np.allclose(wire[0], [-27.3, 28.84, 44.2])
+assert np.allclose(wire[-1], [-24, 73.5, -4])
+yy, zz = wire[:, 1], wire[:, 2]
 for width, c in [(5, ink), (4.35, "#ff812e")]:
     # Use data units so the line shows the actual jacket diameter.
     ax.plot(
@@ -91,7 +92,7 @@ for x, y, tx, ty, label in [
     (27, 22, 1, 22, "USB-C socket"),
     (26, 35, 1, 38, "Plug body"),
     (44, 58, 62, 48, "Ø5 mm lead"),
-    (80, 10, 72, 28, "Split clamp"),
+    (80, 0, 68, 21, "Panel socket"),
     (93, 12, 97, 36, "Rear hatch"),
 ]:
     ax.annotate(
@@ -104,8 +105,13 @@ for x, y, tx, ty, label in [
         weight="bold",
         arrowprops=dict(arrowstyle="-", color=grey, shrinkA=3, shrinkB=1),
     )
-ax.text(100, -3, "To supply", color=orange, fontsize=11, weight="bold")
-for x, y, n in [(106, 4, 1), (28.85, 27, 2), (81, 4, 3)]:
+# Disconnected supply, shown clear of the mating face.
+ax.add_patch(Rectangle((99, -5.4), 6.8, 2.8, fc="#a8b7c0", ec=ink))
+ax.add_patch(Rectangle((105.8, -7.7), 12, 7.4, fc="#303f4b"))
+ax.plot([118, 121], [-4, -4], lw=9, color=ink)
+ax.text(107, 3.5, "27 W PSU", color=orange, fontsize=10, ha="center", weight="bold")
+ax.annotate("", (95, -4), (99, -4), arrowprops=dict(arrowstyle="-|>", color=orange))
+for x, y, n in [(81, -4, 1), (28.85, 27, 2), (112, -4, 3)]:
     ax.scatter(x, y, c=ink, s=335, edgecolors="white", linewidths=1.3, zorder=5)
     ax.text(
         x,
@@ -121,16 +127,16 @@ for x, y, n in [(106, 4, 1), (28.85, 27, 2), (81, 4, 3)]:
 for i, (title, body) in enumerate(
     [
         (
-            "Feed the unplugged lead",
-            "Pass the USB-C plug through the\n18 × 12 mm opening in the loose\nrear hatch.",
+            "Mount the female socket",
+            "Seat the socket inside the hatch.\nFit its two supplied #4-40 screws\nfrom outside into the metal threads.",
         ),
         (
-            "Plug directly into the Pi",
-            "The plug seats on the top edge of\nthe board. Trial-fit the case and\nmark the jacket at the rear exit.",
+            "Plug the male end into the Pi",
+            "Route the short extension over the\nboard. Check the bend clears the\nshell and leaves slack for servicing.",
         ),
         (
-            "Secure the jacket",
-            "Unplug from the Pi. Tighten the\nlined clamp off the hatch, attach it\nwith two screws, then reconnect.",
+            "Connect power at the back",
+            "Plug the supply into the rear socket.\nShut down before unplugging. The\ninternal lead stays in place.",
         ),
     ]
 ):
@@ -141,7 +147,7 @@ for i, (title, body) in enumerate(
 caption(
     0.04,
     0.047,
-    "Proposed bend and plug envelope. Check the actual moulding, bend radius and service slack before tightening.",
+    "DataPro 1678-0006C candidate   •   Assumed connector sizes and bends   •   Test fit and 5 V / 5 A negotiation under load.",
     10.5,
     grey,
 )

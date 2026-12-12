@@ -12,22 +12,22 @@
   "Foot 1": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 6735.16
+    "volume_mm3": 5307.03
   },
   "Foot 2": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 6735.2
+    "volume_mm3": 5307.08
   },
   "Port cover": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 26486.47
+    "volume_mm3": 29006.3
   },
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 132200.12
+    "volume_mm3": 188314.59
   },
   "Speaker chamber": {
     "closed": true,
@@ -39,19 +39,9 @@
     "solids": 1,
     "volume_mm3": 1598.02
   },
-  "Cable shoe": {
-    "closed": true,
-    "solids": 1,
-    "volume_mm3": 3375.38
-  },
-  "Cable jaw": {
-    "closed": true,
-    "solids": 1,
-    "volume_mm3": 1220.35
-  },
   "Audio hatch": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 43333.17
+    "volume_mm3": 42981.76
   }
 }

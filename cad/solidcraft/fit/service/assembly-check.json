@@ -1,9 +1,7 @@
 {
   "access": {
-    "screw_approaches": 34,
+    "screw_approaches": 32,
     "conflicts_in_staged_order": [],
-    "blocked_if_shoe_already_mounted": [
-      "Screw relief 1 M2x10"
-    ]
+    "socket_envelope_only": true
   }
 }

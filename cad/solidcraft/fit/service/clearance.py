@@ -14,7 +14,7 @@ objects.update(purchased)
 pts = [Vector(p) for p in a["wire"]]
 result = {}
 for name, (v, t) in objects.items():
-    if name in ("USB power plug", "Jacket liner"):
+    if name in ("USB power plug", "USB socket housing"):
         continue
     bvh = BVHTree.FromPolygons(v, t, all_triangles=True)
     distance = min(bvh.find_nearest(pt)[3] for pt in pts) - 2.5

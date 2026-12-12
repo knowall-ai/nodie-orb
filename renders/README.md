@@ -6,9 +6,9 @@ The current [STEP](../cad/solidcraft/fit/service/Nodie-B-access.step) and [Solid
 |---|---|
 | [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, two feet and audio parts. The assembly leans back 5° on the desk. |
 | [Closed](Nodie-access-B.png) and [open](Nodie-access-B-uncovered.png) | The open rendering hides only the cover and its two screws. |
-| [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | Check the flat behind the 61 speaker outlets. |
+| [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | Check the Ø16 mm flat just ahead of the 61 speaker outlets. |
 | [Audio module](Nodie-access-B-carrier.png) and [speaker section](Nodie-B-speaker-section.png) | The cup, seals, driver and path to the grille. |
-| [Power cutaway](Nodie-power-route.png) | Wiring is omitted from the studio views. The diagram projects the proposed lead onto a CAD section through its clamp. The plug is a clearance envelope. |
+| [Power cutaway](Nodie-power-route.png) | Wiring is omitted from the studio views. The [rendered cutaway](Nodie-USB-C-cutaway.png) highlights the proposed internal lead in orange. The diagram projects it onto a section through the socket. Both connector bodies are estimates. |
 
 ## Reproduce the renders
 
@@ -16,6 +16,7 @@ Run the [geometry export](../cad/solidcraft/fit/service/README.md#rebuild-and-in
 
 ```sh
 python clearance.py
+python ../product.py B --cutaway --width 1280 --samples 9
 python ../product.py B --access --width 1080 --samples 7
 python ../product.py B --access --uncovered --width 1080 --samples 7
 python ../product.py B --access --rear --width 1010 --samples 7

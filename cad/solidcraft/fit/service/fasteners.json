@@ -1,12 +1,13 @@
 {
   "access": {
-    "screws": 34,
+    "screws": 32,
     "receivers": {
-      "Insert M2": 16,
+      "Insert M2": 12,
       "Insert M2.5": 2,
       "Insert M3": 8,
       "Post M2.5": 4,
-      "Post M4": 4
+      "Post M4": 4,
+      "Socket 4-40 envelope": 2
     },
     "minimum_axial_overlap_mm": {
       "display": 3.0,
@@ -18,8 +19,7 @@
       "bridge": 4.0,
       "mic": 3.0,
       "mems": 3.0,
-      "relief": 3.0,
-      "entry": 3.0,
+      "entry": 4.15,
       "amp": 3.0
     }
   }

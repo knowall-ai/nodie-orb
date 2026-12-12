@@ -6,7 +6,7 @@ Use the [assembly instructions](cad/solidcraft/fit/service/README.md) for the en
 2. Print [plate 00](print/MK3S/README.md) and [test the inserts, cable and speaker](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first).
 3. Print [one set of parts](cad/solidcraft/fit/service/ACCESS.md#build-one-complete-set). Verify the [support locations](cad/solidcraft/fit/service/PRINTING.md).
 4. Fit the inserts, install the card and [assemble the display and Pi](cad/solidcraft/fit/service/README.md#assemble-the-front).
-5. [Assemble the audio hatch](cad/solidcraft/fit/service/README.md#assemble-the-rear). Check the [power lead route](renders/Nodie-power-route.png) before fastening the cable clamp.
+5. [Assemble the audio hatch](cad/solidcraft/fit/service/README.md#assemble-the-rear). Check the [power lead route](renders/Nodie-power-route.png) and fit the rear socket with its supplied screws.
 6. [Close the enclosure](cad/solidcraft/fit/service/README.md#close-and-service), fit the side panel and check stability, cooling and audio with the actual hardware.
 
 [Exploded view](renders/Nodie-access-B-studio-exploded.png) · [Interactive guide](cad/solidcraft/fit/service/exploded.html) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step)

@@ -78,13 +78,13 @@ def patch(ax, p, c, edge="none", lw=0.65):
 
 
 text(0.04, 0.782, "01    Front section through the clamp", 13, "bold")
-text(0.606, 0.782, "02    Grille viewed along the duct", 13, "bold")
+text(0.606, 0.782, "02    Bore centres at the duct outlet", 13, "bold")
 ax = axes([0.02, 0.162, 0.555, 0.564], (-35, 65), (-60, -6))
 ax.add_patch(
     FancyBboxPatch(
-        (-15.97, -57.9),
+        (-15.97, -48.5),
         31.94,
-        16.9,
+        7.5,
         boxstyle="round,pad=0",
         facecolor="#daecf2",
         edgecolor="none",
@@ -138,11 +138,11 @@ label(9, -29, -30.4, "40 mm speaker")
 label(21.45, -41.5, -36, "Chamber gasket")
 label(18.4, -41.5, -41.3, "Rim gasket")
 label(17.5, -45.88, -46.7, "Duct seal")
-label(14.8, -51, -52.3, "Ø32 mm duct")
+label(14.8, -47.8, -52.3, "Ø32 mm duct")
 for x in [-10, 0, 10]:
     ax.annotate(
         "",
-        xy=(x, -53),
+        xy=(x, -49),
         xytext=(x, -43),
         arrowprops={"arrowstyle": "->", "color": blue, "lw": 1.9},
     )
@@ -164,8 +164,8 @@ text(
     10.5,
     c=muted,
 )
-text(0.606, 0.115, "61 outlets in a circular pattern.", 11, "bold", green)
-text(0.606, 0.069, "Ø2.5 holes on four rings plus a centre hole.", 10.5, c=muted)
+text(0.606, 0.115, "61 outlets, 1.22 mm minimum desk gap.", 11, "bold", green)
+text(0.606, 0.069, "Ø2.2 mm bores point 31° back from vertical.", 10.5, c=muted)
 fig.savefig(
     Path(__file__).resolve().parents[4] / "renders" / "Nodie-B-speaker-section.png"
 )

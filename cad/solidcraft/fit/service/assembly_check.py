@@ -10,21 +10,20 @@ from enclosure import TILT, block, pitch, tube
 from fasteners import cylinders
 from vendor import bounds
 
-# Obstructions present at the point each joint is tightened. Assemble the shoe
+# Obstructions present at the point each joint is tightened. Fit the socket
 # off the hatch, and attach the front module to the Pi outside the sleeve.
 front = ("Fascia", "Clamp")
 rear = ("Audio hatch", "Speaker chamber")
-shoe = ("Cable jaw", "Cable shoe")
+socket = ("USB socket housing", "USB socket rim")
 stages = {
     "rim": front,
     "display": front,
     "board": front + ("Cooler space",),
     "bridge": rear,
-    "relief": shoe,
-    "entry": rear + shoe,
-    "mic": rear + shoe + ("MEMS saddle",),
+    "entry": rear + socket,
+    "mic": rear + socket + ("MEMS saddle",),
     "mems": ("MEMS saddle",),
-    "amp": rear + shoe + ("MEMS saddle", "Amp terminal"),
+    "amp": rear + socket + ("MEMS saddle", "Amp terminal"),
     "hatch": ("Audio hatch", "Sleeve"),
     "side": ("Sleeve", "Port cover"),
     "cover": ("Sleeve", "Port cover"),
@@ -49,7 +48,6 @@ def check(edition):
         ]
 
     issues = []
-    blocked = []
     tests = 0
     for k, s in parts.items():
         if not k.startswith("Screw "):
@@ -68,24 +66,21 @@ def check(edition):
         hits = clashes(tool, stages[family])
         if hits:
             issues.append([k, hits])
-        if family == "relief" and clashes(tool, ("Audio hatch",)):
-            blocked.append(k)
         tests += 1
-    # Plug travels through bare plate before fitting the shoe.
-    plug = block(-30, 60, 0.5, 12, 60, 7)
-    if clashes(plug, ("Audio hatch",)):
-        issues.append(["USB-C", "plate"])
-    # Approach the plate with the completed cable clamp from the inside.
-    # Full clamp assembly fits this rectangular corridor above the speaker.
-    path = block(-42.05, 42, -4.5, 36.1, 48.5, 15.1)
+    # Centre the external plug shroud on the socket and approach from the back.
+    plug = block(-31, 94.51, -8, 14, 30, 8)
+    for k in parts:
+        if k.startswith("Screw entry") and common(plug, parts[k]) > 1e-4:
+            issues.append(["plug", k])
+    path = block(-42.5, 42, -10, 37, 50.3, 12)
     hits = clashes(path, rear + ("MEMS saddle",))
     if hits:
-        issues.append(["shoe approach", hits])
-    print(edition, tests, issues, blocked, flush=True)
+        issues.append(["socket approach", hits])
+    print(edition, tests, issues, flush=True)
     return {
         "screw_approaches": tests,
         "conflicts_in_staged_order": issues,
-        "blocked_if_shoe_already_mounted": blocked,
+        "socket_envelope_only": True,
     }
 
 

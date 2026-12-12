@@ -49,6 +49,10 @@ def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
                 issues.append([k, "throat or duct", float(radius)])
             for x in (-37, 37):
                 for z in (-24, 24):
+                    # A boss starts at |Z|=19. Its radial web extends outwards
+                    # from |Z| >19, so triangles wholly inboard cannot hit it.
+                    if (f[:, :, 2] * np.sign(z)).max() < abs(z) - 5:
+                        continue
                     length = np.hypot(x, z)
                     u = (f[:, :, 0] * x + f[:, :, 2] * z) / length
                     w = (f[:, :, 2] * x - f[:, :, 0] * z) / length

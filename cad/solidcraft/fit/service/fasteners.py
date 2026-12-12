@@ -35,12 +35,15 @@ def audit(edition, display):
     assert len(threads) == 8
     for shape, path, loc, _ in model:
         name = path.split("/")[-1]
-        if name.startswith("Insert "):
+        if name.startswith(("Insert ", "Thread ")):
             # The simplified CAD bores use 0.03 mm radial clearance.
             r, a, b = min(cylinders(shape.moved(loc)), key=lambda c: c[0])
             threads[name] = round((r - 0.03) * 2, 3), a, b
         if name.startswith("Screw "):
-            size, length = map(float, name.split(" M")[-1].split("x"))
+            if name.endswith("4-40"):
+                size, length = 2.845, 6.35
+            else:
+                size, length = map(float, name.split(" M")[-1].split("x"))
             # Only the shank has this length and radius.
             [(a, b)] = [
                 (a, b)
@@ -67,11 +70,15 @@ def audit(edition, display):
         assert len(matches) == 1, (name, matches)
         key, depth = next(iter(matches.items()))
         del threads[key]
-        counts[f"{key.split()[0]} M{size:g}"] += 1
+        counts[
+            "Socket 4-40 envelope"
+            if key.startswith("Thread ")
+            else f"{key.split()[0]} M{size:g}"
+        ] += 1
         family = name.split()[1]
         engagement[family] = min(depth, engagement.get(family, depth))
     assert not threads, threads
-    assert len(screws) == 34
+    assert len(screws) == 32
     return {
         "screws": len(screws),
         "receivers": dict(sorted(counts.items())),

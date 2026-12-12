@@ -24,6 +24,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "amp": blue,
         "6049": blue,
         "speaker": lip,
+        "USB socket rim": metal,
+        "USB socket tongue": grey,
+        "USB socket housing": rubber,
         "Sleeve": shell,
         "Port cover": shell,
         "Clamp": grey,
@@ -65,17 +68,64 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "cable": (250, 80, 0),
         "rear": (298, 92, 0),
     }
+    if args.cutaway:
+        import bpy
+        import bmesh
+
+        # Draw the exact centreline sampled in clearance.py, highlighted for visibility.
+        orange = material("Power route", (1, 0.18, 0.018), 0.36)
+        line = bpy.data.curves.new("Adapter jacket", "CURVE")
+        line.dimensions = "3D"
+        line.bevel_depth, line.bevel_resolution = 0.025, 5
+        line.use_fill_caps = True
+        path = line.splines.new("POLY")
+        path.points.add(len(a["wire"]) - 1)
+        for pt, p in zip(path.points, a["wire"]):
+            pt.co = (*[q / 100 for q in p], 1)
+        wire = bpy.data.objects.new("Internal USB-C", line)
+        bpy.context.scene.collection.objects.link(wire)
+        line.materials.append(orange)
+        wire.rotation_euler = (-math.radians(TILT), 0, yaw)
+        wire.location = rot @ (origin - tilt @ origin - Vector((0, 0.44, 0)))
+        palette["USB power plug"] = orange
+        palette["USB socket housing"] = orange
+
     for name, (group, v, t) in data.items():
-        if group == "lead" or (args.uncovered and group == "cover"):
+        if (group == "lead" and not args.cutaway) or (
+            args.uncovered and group == "cover"
+        ):
             continue
         if args.carrier and group not in ("rear", "cable", "amp", "mic", "speaker"):
             continue
         m = palette.get(name, assign(name))
-        if name.startswith("Insert"):
+        if name.startswith(("Insert", "Thread")):
             m = brass
         if name.startswith(("Screw", "Riser")):
             m = metal
         ob = obj(name, [(x / 100, y / 100, z / 100) for x, y, z in v], t, m)
+        if args.cutaway and group in ("front", "lock", "case", "rear", "cover"):
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            result = bmesh.ops.bisect_plane(
+                bm,
+                geom=list(bm.verts) + list(bm.edges) + list(bm.faces),
+                dist=0.000001,
+                plane_co=(-0.16, 0, 0),
+                plane_no=(1, 0, 0),
+                clear_inner=True,
+            )
+            edges = [
+                e
+                for e in result["geom_cut"]
+                if isinstance(e, bmesh.types.BMEdge) and e.is_valid and e.is_boundary
+            ]
+            if edges:
+                bmesh.ops.holes_fill(bm, edges=edges)
+            bm.to_mesh(ob.data)
+            bm.free()
+            if not ob.data.polygons:
+                ob.hide_render = True
+                continue
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(32))
         ob.rotation_euler.z = yaw

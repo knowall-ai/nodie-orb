@@ -44,14 +44,14 @@
   "intersections": [],
   "proposed_lead_gaps_mm": {
     "Ethernet": 72.39,
-    "USB 3 pair": 72.903,
-    "USB 2 pair": 76.173
+    "USB 3 pair": 72.309,
+    "USB 2 pair": 74.225
   },
   "trial_parts": {
     "Power test": {
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1819.83
+      "volume_mm3": 2268.41
     },
     "Speaker test": {
       "closed": true,

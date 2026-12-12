@@ -2,29 +2,29 @@
 
 These plates build the [enclosure with removable side cover and Adafruit 6049 microphone](../../cad/solidcraft/fit/service/ACCESS.md). The case uses Prusament PETG Carbon Fiber, matching the FOSSA ATM backbox and door. The two front feet use flexible TPU. The small rear flat prints as part of the sleeve.
 
-**Use the matching files.** Plate 02 now includes the cover. Plate 04 has the mating insert seats and circular grille. If an earlier SD card still has `04-BODY.gcode`, use `04-SHELL.gcode` from this ZIP for this revision.
+**Use the new parts together.** The sleeve, matching cover, shorter feet and USB-C hatch replace the previous set. Use fresh copies of every SD file. Print the small socket sample before the full hatch.
 
 **Check the printer first.** These G-code files assume an Original Prusa i3 MK3S+ with a **0.4 mm hardened nozzle** and 1.75 mm Prusament PETG Carbon Fiber. Check the fitted nozzle and use a textured or satin sheet as described in [Prusa’s material guide](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/). If your setup differs, open the 3MF as a project and slice it with your own settings.
 
 ## Start with the fit plate
 
 1. [Download the SD-card ZIP](Nodie-B-MK3S-04-PETG-CF-SD.zip), extract it and copy the five `.gcode` files to the SD card. Preview the files in PrusaSlicer. Print **00-FIT.gcode** first.
-2. Test the brass inserts, the unplugged power lead and the speaker on the three samples. The speaker drawing and STEP disagree on depth. Check cone clearance, terminals and pad compression with the real driver. Keep the speaker chamber, cable shoe, cable jaw and microphone saddle for the final assembly.
+2. Test the brass inserts, the [USB-C panel mount](../../BOM.md#rear-usb-c-power) and the speaker on the three samples. The speaker drawing and STEP disagree on depth. Check cone clearance, terminals and pad compression with the real driver. Keep the speaker chamber and microphone saddle for the final assembly.
 3. Open [the feet project](05-Feet-FLEX.3mf) and select your TPU profile in place of Generic FLEX. Print one foot first and test its barb in the coupon. Slice the second foot once the fit is good. The ZIP excludes TPU toolpaths because the spool is unspecified.
-4. Check the [assembly sequence](../../cad/solidcraft/fit/service/README.md#close-and-service) and [support removal points](../../cad/solidcraft/fit/service/PRINTING.md) before the long body print. Tighten the split cable clamp before fastening it to the hatch.
+4. Check the [assembly sequence](../../cad/solidcraft/fit/service/README.md#close-and-service) and [support removal points](../../cad/solidcraft/fit/service/PRINTING.md) before the long body print. Fit the socket with the screws supplied with the adapter.
 
 ## Plates and estimates
 
 | PrusaSlicer project | SD file | Supports and brim | Normal time | PETG-CF |
 |---|---|---|---:|---:|
-| [00 · Fit samples and hardware](00-Fit-and-hardware.3mf) | `00-FIT.gcode` | Snug supports | 2 h 31 m | 28.82 g |
+| [00 · Fit samples and hardware](00-Fit-and-hardware.3mf) | `00-FIT.gcode` | Snug supports | 2 h 08 m | 25.51 g |
 | [01 · Fascia](01-Fascia.3mf) | `01-FACE.gcode` | None | 2 h 31 m | 36.78 g |
-| [02 · Clamp and port cover](02-Clamp.3mf) | `02-CLAMP.gcode` | None | 2 h 39 m | 36.78 g |
-| [03 · Audio hatch](03-Audio-hatch.3mf) | `03-HATCH.gcode` | Snug supports | 3 h 07 m | 38.16 g |
-| [04 · Sleeve with rear flat](04-Ported-sleeve.3mf) | `04-SHELL.gcode` | Snug supports, 3 mm brim | 10 h 55 m | 152.45 g |
-| **Five rigid plates** | | | **21 h 43 m** | **292.99 g** |
+| [02 · Clamp and port cover](02-Clamp.3mf) | `02-CLAMP.gcode` | None | 2 h 43 m | 37.75 g |
+| [03 · Audio hatch](03-Audio-hatch.3mf) | `03-HATCH.gcode` | Snug supports | 3 h 10 m | 38.45 g |
+| [04 · Sleeve with rear flat](04-Ported-sleeve.3mf) | `04-SHELL.gcode` | Snug supports, 3 mm brim | 13 h 33 m | 165.49 g |
+| **Five rigid plates** | | | **24 h 06 m** | **303.98 g** |
 | [05 · Two TPU feet](05-Feet-FLEX.3mf) | Slice for your spool | 4 mm brim | — | — |
 
 PrusaSlicer 2.9.4 estimated the totals before rounding individual times. The rigid plates use 0.20 mm layers, three perimeters and 15% grid infill. The nozzle and bed start at 260 °C and 85 °C, then run at 265 °C and 90 °C. The sleeve stands on the rear rim. Keep the saved orientations when re-slicing.
 
-All six projects were sliced and the 14 meshes checked against the [source STLs](../../cad/solidcraft/fit/service/print). These are prototype files. Physical fit, print quality and support removal still need a trial. Re-slice after any geometry or material change.
+All six projects were sliced and the 12 meshes checked against the [source STLs](../../cad/solidcraft/fit/service/print). These are prototype files. Physical fit, print quality and support removal still need a trial. Re-slice after any geometry or material change.

@@ -124,7 +124,10 @@ def front():
         bolt("board " + str(i), (x, 27.676, z), NY, 2.5, 18, "pi", (2.25, 1.65))
 
 
-GRILLE_RADIUS = 1.25
+GRILLE_RADIUS = 1.1
+GRILLE_ANGLE = math.radians(36)
+OUTLET = (0, math.sin(GRILLE_ANGLE), -math.cos(GRILLE_ANGLE))
+THROAT_Z = -48.5
 CUP_OUTER = 22.2
 CUP_INNER = 20.6
 POST_X = 25.9
@@ -134,7 +137,13 @@ WIRE_R = 2.1
 
 
 FRONT_FEET = [(-36, 20), (36, 20)]
-DESK_Z = -76
+# A sphere trimmed by the desk gives a true circle regardless of screen pitch.
+DOME_Y = 45
+DOME_R = math.hypot(54, 94 - DOME_Y)
+FLAT_R = 8
+DESK_Z = -math.sqrt(DOME_R**2 - FLAT_R**2) - (DOME_Y - PIVOT) * math.sin(
+    math.radians(TILT)
+)
 
 
 def grille_centres():
@@ -146,46 +155,27 @@ def grille_centres():
             yield radius * math.sin(a), 67 + radius * math.cos(a)
 
 
-def rear_flat():
-    # Fair the lower rear surface into the shell around the outlet field.
-    # Each station follows the round sleeve at the sides and only extends
-    # towards the desk near the centre. The last section shares the bed rim.
-    stations = [
-        (65, 66),
-        (71, 67.1),
-        (77, 68.6),
-        (81, 70.1),
-        (84, 72.2),
-        (87, 73.6),
-        (90, 73.4),
-        (94, 70.2),
-    ]
-    arc = cq.Edge.makeThreePointArc((70, 12.48, 0), (69.5, 52.64, 0), (54, 94, 0))
-    centre = arc.arcCenter()
-    sections = []
-    for y, depth in stations:
-        r = centre.x + math.sqrt(arc.radius() ** 2 - (y - centre.y) ** 2)
-        points = []
-        for i in range(-9, 10):
-            a = math.radians(i * 7)
-            fade = math.cos(math.pi * i / 18) ** 2
-            z = -(r - 0.45) * math.cos(a) - (depth - r + 0.45) * fade
-            points.append((r * math.sin(a), y, z))
-        curve = cq.Edge.makeSpline([cq.Vector(*p) for p in points])
-        sections.append(
-            cq.Wire.assembleEdges([curve, cq.Edge.makeLine(points[-1], points[0])])
-        )
-    skin = cq.Solid.makeLoft(sections)
-    # Keep the original clear bore and merge within the wall thickness.
-    skin = skin.cut(spin([(0, 12.48), (68.3, 12.48), (67.8, 52.64, 52.3, 94), (0, 94)]))
-    below = pitch(block(-80, 50, DESK_Z - 20, 160, 65, 20), TILT)
-    return skin.cut(below)
+def grille_bore(x, y, length=35):
+    # The circular inlet pattern feeds parallel outlets aimed clear of the flat.
+    p = (x, y, THROAT_Z)
+    return tube(delta(p, OUTLET, -1.6), GRILLE_RADIUS, length, OUTLET)
 
 
 def shell():
-    arc = (69.5, 52.64, 54, 94)
-    exterior = spin([(0, 12.48), (70, 12.48), arc, (0, 94)])
-    wall = spin([(70, 12.48), arc, (51.9, 94), (51.9, 90), (66.5, 52.64, 67, 12.48)])
+    # Two tangent arcs all the way round. The rear arc is centred on the axis.
+    # Join ahead of the Ø16 flat so the cut lies entirely on the sphere.
+    join = 41
+    radial = math.sqrt(DOME_R**2 - (join - DOME_Y) ** 2)
+    dx, dy = 70 - radial, 12.48 - join
+    r = -(dx**2 + dy**2) * DOME_R / (2 * (dx * radial + dy * (join - DOME_Y)))
+    cx, cy = radial * (1 - r / DOME_R), join - r * (join - DOME_Y) / DOME_R
+    shoulder = (cx + math.sqrt(r**2 - (26 - cy) ** 2), 26, radial, join)
+    dome = (DOME_R, DOME_Y, 54, 94)
+    exterior = spin([(0, 12.48), (70, 12.48), shoulder, dome, (0, 94)])
+    wall = spin(
+        [(70, 12.48), shoulder, dome, (51.9, 94), (51.9, 90), (66.5, 52.64, 67, 12.48)]
+    )
+    below = pitch(block(-90, -20, DESK_Z - 20, 180, 140, 20), TILT)
     for a in (45, 135, 225, 315):
         wall = wall.fuse(rotate(block(66.65, 19, -5, 3.3, 11, 10), a))
         wall = wall.cut(
@@ -201,16 +191,16 @@ def shell():
         wall = wall.fuse(web, tube((x, 81, z), 5, 9.5))
         wall = socket(wall, "hatch " + str(i), (x, 90.5, z), NY, 3, "case", 7)
     # Duct mouths terminate below the sliding rear assembly.
-    duct = block(-19, 49, -73, 38, 36, 26.75).intersect(exterior)
-    duct = duct.cut(tube((0, 67, -46), 16, 12, NZ))
-    wall = wall.fuse(rear_flat()).clean().fuse(duct).clean()
-    holes = [tube((x, y, -77), GRILLE_RADIUS, 23, Z) for x, y in grille_centres()]
+    duct = block(-19, 49, -73, 38, 40.8, 26.75).intersect(exterior)
+    duct = duct.cut(tube((0, 67, -46), 16, -46 - THROAT_Z, NZ))
+    wall = wall.fuse(duct).clean().cut(below)
+    holes = [grille_bore(x, y) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)
     wall = wall.fuse(mic).cut(tube((0, 67, 47), 2.4, 31, Z))
     # Stem passes through the curved seat. Tapered TPU barb pulls through.
     for i, (x, y) in enumerate(FRONT_FEET, 1):
-        c = screen((x, y, -66))
+        c = screen((x, y, DESK_Z + 10))
         r = math.hypot(c[0], c[2])
         d = (-c[0] / r, 0, -c[2] / r)
         start = delta(c, d, -6)
@@ -306,27 +296,44 @@ def mic(cap):
     return cap.fuse(cradle)
 
 
+# Panel mount interface. Provisional envelopes pending the 1678-0006C drawing.
+USB_X, USB_Z = -24, -4
+USB_SEAT, USB_END = 92.3, 73.5
+USB_PITCH = 25
+USB_MIN_PITCH, USB_MAX_PITCH = 19, 31
+
+
 def power(cap):
-    # Interchangeable rear interface. Two screws secure the feed-through
-    # carrier to the plate. The cap grips only the jacket of the LV cable.
-    cap = cap.cut(block(-33, 89, -2, 18, 8, 12))
-    base = block(-37, 75, -4.5, 26, 15.5, 8.5)
-    top = block(-37, 75, 4.1, 26, 11, 5)
-    # Mating insert is split through the axis. A compliant liner surrounds the jacket.
-    for i, x in enumerate((-34, -14)):
-        base = socket(base, "relief " + str(i), (x, 75 + 5, 4), NZ, 2, "cable", 5)
-        top = top.cut(tube((x, 80, 3), 1.2, 8, Z))
-        bolt("relief " + str(i), (x, 80, 9.1), NZ, 2, 10, "cable")
-    # Two ears reach beyond plug opening, away from clamp screws.
-    for i, x in enumerate((-38.5, -9.5)):
-        base = base.fuse(tube((x, 86, 4), 3.55, 4.5))
-        base = socket(base, "entry " + str(i), (x, 90.5, 4), NY, 2, "cable", 4.1)
-        cap = cap.cut(tube((x, 89, 4), 1.2, 7))
-        bolt("entry " + str(i), (x, 94.5, 4), NY, 2, 8, "cable")
-    through = tube((-24, 74, 4), 3.15, 18)
-    put("Cable shoe", base.cut(through), "cable")
-    put("Cable jaw", top.cut(through), "cable")
-    put("Jacket liner", ring((-24, 75, 4), Y, 3.15, 2.5, 11), "cable")
+    # 2.2 mm web with a radiused opening and two adjustable #4 screw slots.
+    x, z = USB_X, USB_Z
+
+    def rounded(w, h, y, depth, radius):
+        body = block(x - w / 2, y, z - h / 2, w, depth, h)
+        return cq.Workplane().newObject([body]).edges("|Y").fillet(radius).val()
+
+    cap = cap.cut(
+        block(x - 20, 90, z - 7, 40, USB_SEAT - 90, 14), rounded(11, 5.4, 90, 6, 2.5)
+    )
+    # Housing, metal rim and tongue show the mating direction. Assumed geometry.
+    body = rounded(37, 12, 85.3, 7, 2).fuse(rounded(14, 10, USB_END, 12, 2))
+    body = body.cut(rounded(9.6, 3.9, 87, 9, 1.9))
+    rim = rounded(9.6, 3.9, 87, 7.5, 1.9).cut(rounded(8.8, 3.1, 86, 10, 1.5))
+    put("USB socket rim", rim, "cable")
+    put("USB socket tongue", block(x - 3.3, 87, z - 0.35, 6.6, 6.7, 0.7), "cable")
+    for side in (-1, 1):
+        a, b = sorted(x + side * v / 2 for v in (USB_MIN_PITCH, USB_MAX_PITCH))
+        cap = cap.cut(
+            block(a, 90, z - 1.65, b - a, 6, 3.3),
+            tube((a, 90, z), 1.65, 6),
+            tube((b, 90, z), 1.65, 6),
+        )
+        px = x + side * USB_PITCH / 2
+        body = body.cut(tube((px, 85, z), 2.35, 8))
+        put(f"Thread {side} 4-40", ring((px, 86.3, z), Y, 2.3, 1.4525, 6), "cable")
+        shank = tube((px, 94.5, z), 1.3825, 6.35, NY)
+        head = tube((px, 94.5, z), 2.7, 1.8).cut(tube((px, 95.3, z), 1, 2))
+        put(f"Screw entry {side} 4-40", shank.fuse(head), "cable")
+    put("USB socket housing", body, "cable")
     return cap
 
 
