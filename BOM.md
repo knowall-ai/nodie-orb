@@ -1,101 +1,50 @@
-# Nodie Clock-Orb — Bill of Materials (UK build)
+# Nodie Orb · Bill of materials
 
-A round desktop "smart clock" that runs the Nodie voice-assistant web client (pointed at the
-backend on *Black Panther*): idles as a clock, wakes to Nodie's voice-ring / face, and can
-optionally *see* you via a camera for face recognition.
-Raspberry Pi 5 + Waveshare 4″ DSI Round touchscreen in a 3D-printed enclosure.
+For one [rounded B prototype](cad/solidcraft/fit/README.md) with a 5° back tilt, three separate ball feet and discrete audio. See the [exploded view](renders/Nodie-tripod-B-exploded.png), [power route](renders/Nodie-tripod-B-power.png) and [STEP assembly](cad/solidcraft/fit/B-tripod.step).
 
-> Prices are **approximate, incl. VAT, Dec 2026** — confirm at purchase. Links are UK suppliers
-> (**The Pi Hut**, **Pimoroni**, **RobotShop UK**, **Amazon UK**). Verify stock/price before buying.
+**Check the display bundle first.** [The Pi Hut](https://thepihut.com/products/4-dsi-round-touch-display) lists 15-pin ribbons. [Waveshare’s Pi 5 instructions](https://www.waveshare.com/wiki/4-DSI-TOUCH-C) specify a 22-pin, 200 mm opposite-direction FFC and a separate GPIO power lead. Confirm both are supplied for your revision or order them separately.
 
----
+## Electronics and cables
 
-## ⚠️ Read before ordering — Pi 5 compatibility
-- **Display DSI cable:** The Pi Hut listing for the 4″ DSI Round quotes **Pi 4B / 3B+ / 3A+** and
-  does **not** clearly list the **Pi 5**. The Pi 5 uses a different **22-pin, 0.5 mm DSI connector**,
-  so you'll likely need a **Pi 5 display FPC cable** and must confirm the driver supports Pi 5 on
-  current Raspberry Pi OS.
-- **Camera cable:** the Camera Module 3 ships with a **15-pin** cable; the Pi 5 needs the **22-pin
-  Pi 5 camera cable**.
+UK prices are indicative single-unit listings including VAT where shown. Check the selected variant, stock, VAT and delivery before ordering. The five priced lines total **£113.66**. Add the Pi, storage, speaker, cables, hardware and printed parts for a complete quote.
 
-**Action:** sort both cables + Pi 5 support before ordering.
+| Qty | Part | Reference and fit | Guide price |
+|---:|---|---|---:|
+| 1 | Round touchscreen | [Waveshare 4-DSI-TOUCH-C](https://thepihut.com/products/4-dsi-round-touch-display) · 4″, 720 × 720, DSI. Check the [Ø126 mm drawing](https://files.waveshare.com/wiki/4-DSI-TOUCH-C/4-dsi-touch-c-20250726.pdf) against the board revision. | £86.40 |
+| 1 | Computer | [Raspberry Pi 5](https://thepihut.com/products/raspberry-pi-5) · 4 GB suggested for a web kiosk. RAM choice is open. [Board drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) | Choose RAM |
+| 1 | USB-C supply | [Raspberry Pi 27 W, UK plug](https://thepihut.com/products/raspberry-pi-27w-usb-c-power-supply) · [5.1 V, 5 A profile](https://www.raspberrypi.com/products/27w-power-supply/). The attached lead plugs directly into the Pi. | £11.50 |
+| 1 | Active Cooler | [Pi 5 Active Cooler SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5) | £4.80 |
+| 1 | Boot storage | [32 GB A2 microSD](https://thepihut.com/collections/raspberry-pi-sd-cards) suggested | Check price |
+| 1 each | Display leads | 22-pin FFC and GPIO power harness as above | Check bundle |
+| 1 | Downward-facing speaker | [Adafruit 3968](https://www.adafruit.com/product/3968) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3968/9745251) · 4 Ω, nominal Ø40 mm. CAD allows Ø40.2 × 21.5 mm per [drawing, p. 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4). | Check price |
+| 1 | Mono I²S amplifier | [Adafruit 3006](https://www.adafruit.com/product/3006) · [The Pi Hut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) · MAX98357A, 19.4 × 17.8 mm. Check terminal height. | £5.70 |
+| 1 | USB microphone | [Adafruit 3367](https://www.adafruit.com/product/3367) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3367/6623861) · 22.2 × 18.3 × 7 mm beneath the top inlet | £5.26 |
+| 1 | USB-A extension | Short flexible male-to-female lead for the microphone. Test the socket against the 20 × 14 × 24 mm space and measure the cable path. | Size after fit test |
+| 1 set | Audio wiring | Amplifier power, ground, three I²S signals and a two-conductor speaker lead. Confirm GPIO access with the display harness fitted. | Cut to fit |
 
----
+## Optional detachable USB-C inlet
 
-## 1. Core components
-| # | Part | Product (link) | ~£ |
-|---|------|----------------|----|
-| 1 | **Round touchscreen** | [Waveshare 4″ DSI Round Touch 720×720 — The Pi Hut](https://thepihut.com/products/4-dsi-round-touch-display) · [RobotShop UK](https://uk.robotshop.com/products/waveshare-4inch-dsi-round-touch-display-720x720-ips-10-point-touch) | 86 |
-| 2 | **Computer** | [Raspberry Pi 5 (4 GB) — The Pi Hut](https://thepihut.com/products/raspberry-pi-5) *(8 GB for heavier local AI)* | 57 / 66 |
-| 3 | **Power supply** | [Official Raspberry Pi 27 W USB-C PSU — The Pi Hut](https://thepihut.com/products/raspberry-pi-27w-usb-c-power-supply) | 12 |
-| 4 | **Cooling** | [Active Cooler for Raspberry Pi 5 — The Pi Hut](https://thepihut.com/products/active-cooler-for-raspberry-pi-5) *(required)* | 5 |
-| 5 | **Storage** | 32 GB A2 microSD ([The Pi Hut](https://thepihut.com/collections/raspberry-pi-sd-cards) / Amazon UK) | 8 |
-| 6 | **Display cable** | [Pi 5 display (DSI) FPC cable — The Pi Hut](https://thepihut.com/products/camera-cable-for-raspberry-pi-5) *(confirm variant; may ship with display)* | 0–4 |
+The CAD uses a fixed lead. To prototype a detachable inlet, try **one [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html)**. The male end goes into the Pi and the female end bolts to a revised back plate. DataPro lists a 6-inch cable, USB-PD up to 20 V / 5 A, included mounting screws and a maximum panel thickness of 2.5 mm. The plate is nominally 2.5 mm.
 
-## 2. Camera — OPTIONAL (face recognition / presence)
-Omit entirely if you don't want a camera. See [SECURITY.md](SECURITY.md) for privacy guidance.
-| Part | Product (link) | ~£ |
-|---|---|---|
-| Camera | [Raspberry Pi Camera Module 3 — The Pi Hut](https://thepihut.com/products/raspberry-pi-camera-module-3) *(Wide / NoIR variants also exist)* | 25 |
-| Camera cable | [Pi 5 camera (22-pin) cable — The Pi Hut](https://thepihut.com/products/camera-cable-for-raspberry-pi-5) | 3 |
+**Check before ordering.** The current insert has no socket mounting holes. Obtain the drawing and confirm the flange, screw spacing, speaker clearance, plug projection and usable cable length. The direct lead takes about 148 mm beyond the plug. A nominal 152 mm extension may include both connectors. Test Pi 5 power negotiation, voltage under load and both plug orientations with the intended supply before adopting it.
 
-## 3. Audio — choose ONE route
-Nodie needs to **speak and hear**.
+[Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm) is a 25 cm right-angle alternative. Pimoroni mentions Pi 5 PD support for its current batch. Confirm the 5 A rating before considering this part. Neither adapter is in the priced subtotal.
 
-**Route A — All-in-one USB speakerphone (recommended, hands-free)** — speaker + mic array + hardware
-echo-cancellation in one USB device. Mounts inside, firing down through the bottom grille.
-| Part | Product (link) | ~£ |
-|---|---|---|
-| USB speakerphone | [eMeet OfficeCore M0](https://emeet.com/products/speakerphone-m0) (or similar) — search [Amazon UK](https://www.amazon.co.uk/s?k=usb+speakerphone+echo+cancellation) | 30–45 |
+## Fabrication and mounting
 
-*Replaces the discrete driver below and slightly changes the internal layout.*
+| Qty | Part | Specification or remaining check |
+|---:|---|---|
+| 1 each | Collar, bezel, rounded sleeve, back plate and display clamp | Matte charcoal PETG suggested. Verify the seam, retention and panel attachment before printing. |
+| 2 front + 1 rear | Separate feet | Flexible TPU suggested. Ø25 mm ball blanks with curved seats and Ø15 mm soles. Front centres are 72 mm apart. Use the correct saddle for each position. Bond and test on a sample first. |
+| 1 pair | Split cable insert | Left and right halves for the 22 × 13 mm rear opening. Measure the cable before using the nominal Ø5.4 mm bore. |
+| 1 | Cable strain relief | Select after measuring the lead. The clearance insert alone cannot retain the cable under pull. |
+| 4 | M2.5 risers and matching fixing sets | CAD assumes a 13.6 mm rise above the display posts. Confirm both thread ends, stack height and screw engagement. |
+| 4 | M4 clamp fixings | 75 × 75 mm display mounting pattern. Verify thread depth before choosing lengths. Check the supplied screw pack first. |
+| 1 each | Speaker baffle, throat and amp shelf | Ø34 mm sound opening. Dry-fit the speaker surround and terminals. |
+| 1 set | Mesh, acoustic seals and retention | Trim mesh to the vent area. Prototype the speaker seal, mic clip, amp attachment and cover fixings. |
 
-**Route B — Discrete speaker + mic (integrated, cheaper, more wiring)**
-| Part | Product (link) | ~£ |
-|---|---|---|
-| USB sound card + 3W amp | [Picade Max USB Audio — The Pi Hut](https://thepihut.com/products/picade-max-usb-audio) | 16.50 |
-| Speaker driver | [Speakers 4Ω 3W — The Pi Hut](https://thepihut.com/collections/speakers) (3″, or mono enclosed) | 3–4 |
-| Microphone | [USB mini microphone](https://www.amazon.co.uk/s?k=usb+mini+microphone) — Amazon UK | 6 |
-| *(I2S alt to Picade)* | [Audio Amp SHIM (MAX98357A) — Pimoroni](https://shop.pimoroni.com/products/audio-amp-shim-3w-mono-amp) | 8.75 |
+## Prototype checks
 
-## 4. Enclosure (3D-printed) + hardware
-| Part | Detail / link | ~£ |
-|---|---|---|
-| Filament — body/cap | PLA or PETG, matte charcoal (~150 g) — [Amazon UK](https://www.amazon.co.uk/s?k=petg+filament) | ~4 (part roll) |
-| Filament — feet | TPU (flexible, grippy) — OR [stick-on silicone bumper feet ×3](https://www.amazon.co.uk/s?k=silicone+bumper+feet) | ~4 |
-| Screws | M3 × 8/10 mm (shell), M2.5 × 6 mm (Pi standoffs) — [assortment, Amazon UK](https://www.amazon.co.uk/s?k=m3+m2.5+screw+assortment) | 6 |
-| Heat-set inserts | M3 + M2.5 brass threaded inserts (+ iron tip) — [Amazon UK](https://www.amazon.co.uk/s?k=heat+set+inserts+m3+m2.5) | 6 |
-| Jumper wires | 4× female-female Dupont — [The Pi Hut](https://thepihut.com/products/premium-female-female-jumper-wires-40-x-6) | 2 |
-
-## 5. Tools (likely already owned)
-3D printer · soldering iron (heat-set inserts) · small Phillips/hex drivers · calipers (to verify fit).
-
----
-
-## Indicative total
-| Config | ~£ |
-|---|---|
-| **Route A** (speakerphone, 4 GB Pi, no camera) | **~205** |
-| **Route B** (discrete audio, 4 GB Pi, no camera) | **~190** |
-| **+ optional camera** | **+28** |
-*(+£9 for 8 GB Pi; excludes a 3D printer and tools.)*
-
----
-
-## Exact-fit dimensions to lock into the CAD
-Verify against the official sources — not guesses, not the renders. The CAD's own
-[`cad/README_v2.md`](cad/README_v2.md) has a fuller "measure before you print" checklist.
-- **Raspberry Pi 5** — 85 × 56 mm; mounting holes 58 × 49 mm, Ø2.7 (M2.5), 3.5 mm from edges;
-  USB-A + Ethernet on one 56 mm edge; USB-C power + 2× micro-HDMI on one 85 mm edge.
-  *([Raspberry Pi 5 mechanical drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf).)*
-- **Waveshare 4″ DSI Round** — module outer Ø ≈ 103 mm, active Ø ≈ 90 mm, stack ≈ 5 mm; mounting
-  holes + FPC exit per datasheet. *([Waveshare wiki](https://www.waveshare.com/wiki/4inch_DSI_LCD_%28C%29) — VERIFY; revisions differ.)*
-- **Camera Module 3** — 25 × 24 × ~11.5 mm board; needs a small front aperture + lens clearance.
-- **Speaker** — fix once the driver (Route A/B) is chosen; feed its datasheet Ø + depth.
-
-## Open decisions
-- [ ] Confirm **Pi 5 + DSI cable** compatibility for the display.
-- [ ] **Camera**: yes/no (and standard vs Wide vs NoIR).
-- [ ] Audio **Route A (speakerphone)** vs **Route B (discrete)** → fixes the internal layout.
-- [ ] Pi **4 GB vs 8 GB**.
-- [ ] Feet: **printed TPU** vs **stick-on silicone bumpers**.
+- Feed the unplugged supply lead through the loose rear plate and sleeve, plug into the Pi, then fit the insert halves around the cable. This leaves a fixed lead. The [clearance estimate](cad/solidcraft/fit/B-tripod.power.json) assumes a 5 mm cable and a 12 × 7 × 17 mm projecting plug. Confirm bend radius and strain relief on real hardware.
+- The [CAD checks](cad/solidcraft/fit/B-tripod.checks.json) cover component envelopes. Verify the assembly sequence, cable routing, cooler airflow, speaker isolation and tipping resistance with the loaded unit. The STEP includes the electronics and screen artwork. Export individual case parts for printing.
+- [Route A](cad/solidcraft/fit/speakerphone.md) uses an EMEET OfficeCore M0 and a deeper enclosure. It is a separate alternative. The optional [Camera Module 3](https://thepihut.com/products/raspberry-pi-camera-module-3) would need a Pi 5 camera ribbon, mount and aperture. Neither accessory is included in this B build. See [camera privacy](SECURITY.md).

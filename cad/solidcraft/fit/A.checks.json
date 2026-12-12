@@ -1,0 +1,172 @@
+{
+  "assembly": {
+    "boolean_ms": 9190.581,
+    "budget_exceeded": false,
+    "budget_s": 60.0,
+    "checked": 40,
+    "count": 0,
+    "interferences": [],
+    "ms": 4360.37,
+    "pairs_candidate": 95,
+    "pairs_cleared": 48,
+    "pairs_excluded": 0,
+    "pairs_intersected": 47,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "Housing",
+        "b": "Foot 1",
+        "boolean_ms": 2123.677,
+        "ms": 2123.685,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "Foot 2",
+        "boolean_ms": 1968.518,
+        "ms": 1968.527,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "Foot 3",
+        "boolean_ms": 888.586,
+        "ms": 888.602,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "M0 guide R",
+        "boolean_ms": 489.245,
+        "ms": 489.256,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "M0 shelf",
+        "boolean_ms": 468.555,
+        "ms": 468.581,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Display clamp",
+        "b": "M4 post 11",
+        "boolean_ms": 382.659,
+        "ms": 382.668,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Display clamp",
+        "b": "M4 post 00",
+        "boolean_ms": 326.758,
+        "ms": 326.772,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Display clamp",
+        "b": "M4 post 10",
+        "boolean_ms": 240.526,
+        "ms": 240.535,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 12,
+    "truncated": false,
+    "unchecked": []
+  },
+  "access": {
+    "boolean_ms": 770.793,
+    "budget_exceeded": false,
+    "budget_s": 60.0,
+    "checked": 3,
+    "count": 0,
+    "interferences": [],
+    "ms": 1458.803,
+    "pairs_candidate": 8,
+    "pairs_cleared": 0,
+    "pairs_excluded": 0,
+    "pairs_intersected": 8,
+    "pairs_not_checked": 0,
+    "skipped_pairs": 0,
+    "slowest": [
+      {
+        "a": "Housing",
+        "b": "SD and button probe",
+        "boolean_ms": 217.916,
+        "ms": 217.93,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "USB and LAN probe",
+        "boolean_ms": 212.333,
+        "ms": 212.355,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Housing",
+        "b": "Power and HDMI probe",
+        "boolean_ms": 182.229,
+        "ms": 182.245,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "USB and LAN bank",
+        "b": "USB and LAN probe",
+        "boolean_ms": 42.864,
+        "ms": 42.877,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "USB C",
+        "b": "Power and HDMI probe",
+        "boolean_ms": 41.95,
+        "ms": 41.961,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "Pi 5",
+        "b": "SD and button probe",
+        "boolean_ms": 25.622,
+        "ms": 25.633,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "HDMI 0",
+        "b": "Power and HDMI probe",
+        "boolean_ms": 23.948,
+        "ms": 23.962,
+        "tessellate_ms": 0.0
+      },
+      {
+        "a": "HDMI 1",
+        "b": "Power and HDMI probe",
+        "boolean_ms": 23.93,
+        "ms": 23.943,
+        "tessellate_ms": 0.0
+      }
+    ],
+    "tessellate_ms": 0.0,
+    "threads": 8,
+    "truncated": false,
+    "unchecked": []
+  },
+  "housing_mm": {
+    "max": [
+      69.99999999999994,
+      112.00000079921635,
+      70.00000000000003
+    ],
+    "min": [
+      -70.00000000000003,
+      -1.3601818084550482e-14,
+      -69.99999999999996
+    ]
+  },
+  "closed_bodies_sc_step": [
+    40,
+    40
+  ]
+}

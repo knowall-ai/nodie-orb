@@ -1,4 +1,6 @@
-# Nodie Clock-Orb — Build Guide
+# Nodie Clock-Orb — OpenSCAD v2 build guide
+
+> For the 5° SolidCraft design B, see the [prototype notes](cad/solidcraft/fit/README.md) and [BOM](BOM.md). The 12° pose, foot sockets and fixings below belong to the older OpenSCAD design.
 
 How to build the round desktop Nodie endpoint: a Raspberry Pi 5 + Waveshare 4″ DSI Round
 touchscreen in a 3D-printed enclosure, running the Nodie web client in kiosk mode pointed at the
@@ -70,6 +72,5 @@ See the table in **[INSTALLATION.md](INSTALLATION.md#troubleshooting)** (blank s
 camera not listed, quiet audio, no response, thermal throttling).
 
 ---
-*Dimensions to verify before a live print live in `cad/README_v2.md` and BOM.md → "Exact-fit
-dimensions". Confirm the Waveshare panel outline and the Pi 5 DSI/camera cables before you commit a
+*Dimensions to verify before a live print live in `cad/README_v2.md` and [the BOM](BOM.md). Confirm the Waveshare panel outline and the Pi 5 DSI/camera cables before you commit a
 long print.*

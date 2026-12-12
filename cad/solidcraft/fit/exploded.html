@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodie Orb · B / Parts guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1540px;background:#f6f6f4;color:#20242b;font:16px/1.45 system-ui,sans-serif;padding:2.5vw}
+header,footer,nav{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{margin-bottom:1.1em}
+h1{font-size:clamp(24px,2.5vw,40px);letter-spacing:-.04em;line-height:1.15;margin:.18em 0 0}
+small{font-weight:650;letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:#51535c}
+a{color:#244355;font-size:14px;font-weight:600;text-underline-offset:4px}
+figure{margin:0;position:relative}
+img{width:100%;display:block;border-radius:16px}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.pin{position:absolute;transform:translate(-50%,-50%);height:clamp(19px,2.1vw,34px);aspect-ratio:1;border-radius:50%;background:#16202bf0;color:white;font-size:clamp(10px,1vw,14px);border:1.5px solid #ffffffcf;font-weight:600;padding:0;box-shadow:0 1px 6px #0002}
+#key{display:grid;grid-template-columns:repeat(4,1fr);gap:5px 10px;margin:1.1em 0}
+#key button{display:flex;align-items:center;gap:.7em;text-align:left;padding:.55em .7em;background:white;border-radius:7px;font-size:14px}
+#key b{font:600 12px ui-monospace,monospace;color:#62758a}
+#key [aria-pressed=true],.pin[aria-pressed=true]{background:#ff812e;color:#17191d}
+#key [aria-pressed=true] b{color:#17191d}
+#info{min-height:3em;margin:0 0 .9em}
+footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66}
+@media(max-width:740px){#key{grid-template-columns:repeat(2,1fr);gap:5px}#key button{font-size:12px}nav{gap:.75em}.pin{height:16px;font-size:9px}#info{font-size:14px}body{padding:4vw}}
+</style>
+<header>
+<div><small>Nodie Orb &nbsp; / &nbsp; B &nbsp; · &nbsp; 94 mm &nbsp; · &nbsp; 5°</small><h1>Inside the rounded shell</h1></div>
+<nav><a href="../../../renders/Nodie-tripod-B.png">Assembled</a><a href="../../../renders/Nodie-tripod-B-underside.png">Underside</a><a href="../../../renders/Nodie-tripod-B-power.png">Power route</a><a href="../../../renders/Nodie-tripod-B-exploded.png">Full-size render</a></nav>
+</header>
+<figure id="diagram">
+<img src="../../../renders/Nodie-tripod-B-exploded.png" alt="Exploded Nodie B with display at left, controller and audio in the centre, and sleeve, three ball feet and rear cover at right">
+</figure>
+<div id="key"></div>
+<p aria-live="polite" id="info"></p>
+<footer><span>Fit study · Electronic details are illustrative. Wiring, fasteners and retention features are incomplete.</span>
+<nav><a href="B-tripod.sc">SolidCraft</a><a href="B-tripod.step">STEP</a><a href="B-tripod.checks.json">Overlap report</a></nav></footer>
+<script>
+const items=[
+ ['Display and bezel',9,47,'A 126 mm Waveshare module sits behind the front lip. The portrait and orange ring are display content.'],
+ ['Retaining ring',23,40,'The clamp lines up with four M4 posts. The notch leaves room for the ribbon and power connectors.'],
+ ['Board spacers',30.5,49,'Four M2.5 spacers sit between the display posts and the Pi. Check screw length and ribbon clearance in a dry build.'],
+ ['Raspberry Pi 5',38,45,'The 85 × 56 mm board sits behind the display. Its component side faces the rear. Remove the sleeve to reach the port banks.'],
+ ['Active Cooler',48,39,'The cooler is turned around for this view so you can see the fan. It fits against the component side of the Pi.'],
+ ['USB microphone',57,25,'The mic sits under the 4 mm inlet in the top of the shell. Its extension lead needs one USB port.'],
+ ['I²S amplifier',54.5,40,'The MAX98357A amplifier sits on a small shelf. It takes digital audio from the GPIO header.'],
+ ['40 mm speaker',54,55,'The speaker faces down. The basket and magnet are illustrative. The fit check uses a 40.2 × 21.5 mm cylinder.'],
+ ['Speaker seat',54,65,'The baffle has a 34 mm opening. The short throat below it still needs an acoustic seal to the grille.'],
+ ['Shell and feet',72,78,'The front ball feet are 72 mm apart. A third sits on the rear centreline. All three sit flat with the screen tilted back 5°. Each has a 15 mm flat sole and a curved seat that follows the shell.'],
+ ['Mesh and cable insert',84.5,20,'Feed the USB-C plug through the open back plate and plug it into the Pi. The insert halves fit around the cable afterwards. The power view shows the proposed path in orange.'],
+ ['Rear panel',92,12,'The inset disc closes the sleeve. The cover and its fastening method still need a physical prototype.']
+]
+function select(index){
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===index)))
+  document.getElementById('info').textContent=items[index][3]
+}
+items.forEach(([label,x,y],index)=>{
+  const n=String(index+1).padStart(2,'0')
+  for(const id of ['diagram','key']){
+    const button=document.createElement('button')
+    button.dataset.index=index
+    button.setAttribute('aria-label',n+' '+label)
+    if(id==='diagram'){
+      button.className='pin'
+      button.textContent=n
+      button.style.left=x+'%'
+      button.style.top=y+'%'
+      button.title=label
+    }else{
+      const number=document.createElement('b')
+      number.textContent=n
+      button.append(number,label)
+    }
+    button.onclick=()=>select(index)
+    document.getElementById(id).append(button)
+  }
+})
+select(9)
+</script>
+</html>

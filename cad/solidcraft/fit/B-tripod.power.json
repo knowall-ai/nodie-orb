@@ -1,0 +1,34 @@
+{
+  "assumed_plug_mm": [
+    12,
+    7,
+    17
+  ],
+  "assumed_cable_diameter_mm": 5,
+  "internal_lead_after_plug_mm": 147.51,
+  "points": 994,
+  "sampled_cable_gaps_mm": {
+    "Left insert": 0.182,
+    "Right insert": 0.182,
+    "Amp shelf": 1.5,
+    "Mic USB extension space": 2.0,
+    "Housing": 2.33,
+    "3367 USB mic": 2.85,
+    "3968 driver": 3.0,
+    "Back plate": 4.0,
+    "Amp terminal space": 4.242,
+    "MAX98357A 3006": 4.546
+  },
+  "plug_cover_gaps_mm": {
+    "Pi 5": 0.634,
+    "M2.5 post 01 riser": 2.295,
+    "HDMI 0": 4.258,
+    "Active Cooler": 7.384,
+    "Display clamp": 9.434,
+    "M4 post 01": 11.99,
+    "Housing": 14.019,
+    "M2.5 post 01": 14.13,
+    "FFC and power reserve": 16.694,
+    "Waveshare 4 DSI C": 16.734
+  }
+}

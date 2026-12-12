@@ -3,3 +3,9 @@
 *.swo
 codex_cad_report.txt
 *.bak
+
+__pycache__/
+*.pyc
+/cad/solidcraft/codex_*_report.txt
+/cad/solidcraft/CODEX_*.md
+/cad/solidcraft/*/render.log
