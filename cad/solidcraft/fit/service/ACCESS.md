@@ -18,11 +18,13 @@ This version keeps the 5° tilt, three separate feet and 72 mm front stance. It 
 
 ## Print small parts first
 
+See [print orientation and supports](PRINTING.md) for the port window, hidden bosses and external finish. Follow the [clamp sequence](README.md#close-and-service) on the full hatch. The power sample omits the mic cradle that blocks one jaw screw.
+
 Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexible stem retention. Then use these two cut sections from the hatch before printing the large parts. Reuse the speaker chamber, shoe and jaw on the full build.
 
 | Trial | Parts | Acceptance check |
 |---|---|---|
-| Rear lead | [Power sample](print/Power-test.stl), [shoe](print/Cable-shoe.stl), [jaw](print/Cable-jaw.stl) | Pass the unplugged USB-C plug through the 18 × 12 opening. Fit four M2 inserts in the shoe. Attach with two M2 × 8 screws and clamp with two M2 × 10 screws around the split liner. Check the jacket can be retained without marking it. Measure the plug projection, lead diameter and relaxed bend. |
+| Rear lead | [Power sample](print/Power-test.stl), [shoe](print/Cable-shoe.stl), [jaw](print/Cable-jaw.stl) | Pass the unplugged USB-C plug through the 18 × 12 opening. Fit four M2 inserts in the shoe. Clamp around the split liner with two M2 × 10 screws, then attach the shoe to the plate with two M2 × 8 screws. Check the jacket can be retained without marking it. Measure the plug projection, lead diameter and relaxed bend. |
 | Speaker | [Speaker sample](print/Speaker-test.stl), [chamber](print/Speaker-chamber.stl), [gasket pattern](gaskets.svg) | Install two M2.5 inserts. Lay the driver on its 1 mm gasket. Measure the gap to the chamber roof, then fit a compliant pad with light preload and two M2.5 × 8 screws. The cone must move freely and the rim must stay seated. Check terminal and solder clearance. |
 
 The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. Both samples are disposable. Do not count them as final assembly parts.

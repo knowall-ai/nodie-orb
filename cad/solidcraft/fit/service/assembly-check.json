@@ -1,0 +1,16 @@
+{
+  "access": {
+    "screw_approaches": 32,
+    "conflicts_in_staged_order": [],
+    "blocked_if_shoe_already_mounted": [
+      "Screw relief 1 M2x10"
+    ]
+  },
+  "service": {
+    "screw_approaches": 30,
+    "conflicts_in_staged_order": [],
+    "blocked_if_shoe_already_mounted": [
+      "Screw relief 1 M2x10"
+    ]
+  }
+}

@@ -17,9 +17,13 @@ full-screen on a **Raspberry Pi 5** behind a **4″ round touchscreen**.
 
 ## Current prototype · Design B
 
-The round 140 mm enclosure leans back **5°** on three removable feet with **72 mm** between the front centres. The rounded back houses a removable audio module. A split clamp holds the power lead, which plugs directly into the Pi inside.
+The 140 mm front face leans back **5°** on three removable feet with **72 mm** between the front centres. The rounded back houses a removable audio module. A split clamp holds the power lead, which plugs directly into the Pi inside.
+
+**Digital prototype.** Start with the [print and support guide](cad/solidcraft/fit/service/PRINTING.md) and [assembly order](cad/solidcraft/fit/service/README.md#close-and-service). Tighten the cable clamp before attaching it to the hatch. Physical fit, cooling, sound and stability still need testing.
 
 ### Port access with the case closed
+
+Both studio views show the **same ported enclosure**. The camera looks almost straight at the assembled screen, so the rear foot and top openings are hidden. The exploded view looks down from the side and lays the parts out along the screen axis.
 
 <p align="center">
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie Design B with the orange voice ring, angled touchscreen and side port opening"></a>
@@ -33,9 +37,16 @@ The [access version](cad/solidcraft/fit/service/ACCESS.md) exposes Ethernet, USB
 
 [Parts and UK suppliers](BOM.md) · [Access STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Access SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [Wiring and audio test](INSTALLATION.md#3-design-b-audio-bench-test)
 
-[USB side](renders/Nodie-access-B.png) · [Card side](renders/Nodie-access-B-rear.png) · [Underside grille](renders/Nodie-access-B-underside.png) · [Exploded view on a light background](renders/Nodie-access-B-exploded.png)
+| USB and Ethernet | Card slot and rear hatch | Grille and three feet |
+|---|---|---|
+| [![Right side with exposed ports](renders/Nodie-access-B.png)](renders/Nodie-access-B.png) | [![Left side with card slot](renders/Nodie-access-B-rear.png)](renders/Nodie-access-B-rear.png) | [![Underside grille around the rear foot](renders/Nodie-access-B-underside.png)](renders/Nodie-access-B-underside.png) |
 
-### Closed sleeve with USB microphone
+[How the CAD views were made](renders/README.md) · [Exploded view on a light background](renders/Nodie-access-B-exploded.png)
+
+<details>
+<summary><strong>Alternative build · Closed sleeve with USB microphone</strong></summary>
+
+This version omits the external Pi port openings and uses a USB microphone in a different holder.
 
 [Parts and UK suppliers](BOM.md) · [Assembly and checks](cad/solidcraft/fit/service/README.md) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-service.sc) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-service.step) · [Print files](cad/solidcraft/fit/service/print)
 
@@ -46,6 +57,8 @@ The [access version](cad/solidcraft/fit/service/ACCESS.md) exposes Ethernet, USB
 [![Exploded view of Design B](renders/Nodie-service-B-exploded.png)](renders/Nodie-service-B-exploded.png)
 
 Open the [interactive parts guide](cad/solidcraft/fit/service/exploded.html) locally after cloning. The renders use supplier geometry for the Waveshare display, Pi 5, speaker and amp. The cooler and USB mic show space allowances. There is also a [STEP-checked I²S mic mount](cad/solidcraft/fit/service/MEMS-saddle.step). Check actual connectors, speaker depth, fixings and cable bends before a full print. This prototype has yet to be built and tested.
+
+</details>
 
 ### Speaker and microphone
 
@@ -59,10 +72,16 @@ The microphone sits under the small inlet at the top. The closed version uses a 
 - **Hands-free** — speaker + microphone for natural conversation.
 - **Camera** — the earlier camera concept would require a different case. Design B uses the top inlet for audio.
 
-## Earlier concept art
+<details>
+<summary><strong>Archive · AI concept art</strong></summary>
+
+These early illustrations predate the mechanical design. Use the CAD views above for part shapes, port locations and assembly.
+
 | Clock idle | Exploded | Section |
 |---|---|---|
 | ![clock](renders/render_ai-1.png) | ![exploded](renders/render_exploded_speaker-1.png) | ![section](renders/render_section-2.png) |
+
+</details>
 
 ## How it works
 ```
@@ -81,10 +100,11 @@ Black Panther. No Alexa, no rooting, no cloud account.
 | **[BUILD.md](BUILD.md)** | Earlier OpenSCAD build guide |
 | **[INSTALLATION.md](INSTALLATION.md)** | Software: OS, display/camera/audio drivers, Nodie client, kiosk |
 
-⚠️ **Before buying:** confirm the 4″ DSI Round display works with the **Pi 5** and get the correct
-**Pi 5 DSI cable** — see BOM.md. The camera likewise needs a **Pi 5 camera cable**.
+**Before buying**, confirm the Pi 5 ribbon and power harness in the [display bundle](BOM.md). The top inlet in Design B serves the microphone.
 
 ## CAD
+For the current design, see the [ported enclosure](cad/solidcraft/fit/service/ACCESS.md) or [closed enclosure](cad/solidcraft/fit/service/README.md). Both have STEP and SolidCraft files. The dimensions are editable in [CadQuery](cad/solidcraft/fit/service/enclosure.py), with [additional port cuts](cad/solidcraft/fit/service/access.py) for the ported version.
+
 Earlier **OpenSCAD** designs in [`cad/`](cad/):
 - `cad/nodie_orb_v2.scad` — v2 (rear-loading; `PART=` selects body / rear_cap / foot /
   speaker_mount / screen_retainer / assembly). Open in OpenSCAD, set `PART`, press **F6**, export STL.

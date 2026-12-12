@@ -3,7 +3,7 @@
 import json
 import shutil
 import cadquery as cq
-from enclosure import X, OR, block, tube, build, groups, parts, pitch
+from enclosure import X, block, tube, build, groups, parts, pitch
 from vendor import CACHE
 from export import write_stl
 from scene import mesh
@@ -34,7 +34,7 @@ def make():
     build()
     _, mic = populate()
     parts["Sleeve"] = ported(parts["Sleeve"])
-    checks = write_stl("Sleeve access", parts["Sleeve"].rotate(OR, X, 90))
+    checks = write_stl("Sleeve access", parts["Sleeve"])
     assert checks["closed"] and checks["solids"] == 1
     asm = cq.Assembly(name="B_open_ports_MEMS")
     for name, s in parts.items():

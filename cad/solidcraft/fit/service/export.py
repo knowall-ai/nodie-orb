@@ -36,6 +36,22 @@ soft = [
 
 def write_stl(name, s):
     path = Path("print") / (name.replace(" ", "-") + ".stl")
+    # Keep these rotations confined to the print exports. The assembly and
+    # rendered meshes stay in the screen frame.
+    degrees = {
+        "Speaker chamber": 180,
+        "Cable jaw": 180,
+        "Cable shoe": -90,
+        "MEMS saddle": 90,
+        "Fascia": 90,
+        "Clamp": 90,
+        "Mic keeper": 90,
+        "Sleeve": -90,
+        "Sleeve access": -90,
+        "Audio hatch": -90,
+    }.get(name)
+    if degrees:
+        s = s.rotate((0, 0, 0), (1, 0, 0), degrees)
     s = s.translate((0, 0, -s.BoundingBox().zmin))
     s.exportStl(
         str(path),
@@ -65,16 +81,7 @@ def make():
         if k in flex:
             checks[k] = write_stl(k, part)
         if k in rigid:
-            a = (
-                180
-                if k == "Speaker chamber"
-                else 90
-                if k in ("Fascia", "Clamp", "Mic keeper", "Sleeve")
-                else -90
-                if k == "Audio hatch"
-                else 0
-            )
-            checks[k] = write_stl(k, s.rotate((0, 0, 0), (1, 0, 0), a))
+            checks[k] = write_stl(k, s)
     assembly.export("Nodie-B-service.step", exportType="STEP")
     print("STEP exported", len(parts), flush=True)
     solids = cq.importers.importStep("Nodie-B-service.step").val().Solids()

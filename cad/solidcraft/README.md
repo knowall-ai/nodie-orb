@@ -1,13 +1,10 @@
-# Nodie Clock-Orb — SolidCraft model
+# Nodie Clock-Orb · SolidCraft files
 
-**For hardware fit, see the [two audio assemblies and clearance reports](fit/README.md).**
-The [current B assembly](fit/B-tripod.sc) has a 5° tilt, three feet, Pi 5, cooler and Ø126 mm display. The parent
-model below is an exterior study with a solid interior. Its STL is unsuitable for housing electronics.
+The main README shows the [ported Design B](fit/service/Nodie-B-access.sc) with the [6049 microphone](fit/service/ACCESS.md). The [closed version](fit/service/Nodie-B-service.sc) uses a [USB microphone](fit/service/README.md). These SolidCraft designs contain imported STEP solids. See the [render guide](../../renders/README.md) for the matching images and sources.
 
-A parametric model of the orb built in **[SolidCraft](https://github.com/tangency-labs/solidcraft)**
-(open-source Rust parametric CAD). Unlike the OpenSCAD model in the parent folder, this one renders
-**photorealistically** (PBR materials + HDRI) straight from the geometry, and exports STEP for CAD
-and STL for printing — all from one source, so renders and prints never disagree.
+## Earlier exterior study
+
+The `nodie_orb` files in this folder describe a solid presentation model made in [SolidCraft](https://github.com/tangency-labs/solidcraft). Its STL cannot house electronics. The [tripod study](fit/B-tripod.sc) is also an earlier revision.
 
 ## Files
 - `nodie_orb.json` — the build as a SolidCraft command script (sketch/extrude/fillet/pattern/…).

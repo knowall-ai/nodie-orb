@@ -63,6 +63,6 @@ The [speaker chamber](cad/solidcraft/fit/service/print/Speaker-chamber.stl) repl
 
 ### Rear USB-C and alternatives
 
-The unplugged supply lead passes through the loose hatch and connects directly to the Pi. A removable shoe and jaw grip its jacket through a liner. There is **no detachable rear socket**. [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html) and [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm) would require a redesigned hatch, verified connector STEP and a Pi power test. Leave both off this order.
+The unplugged supply lead passes through the loose hatch and connects directly to the Pi. A removable shoe and jaw grip its jacket through a liner. [Tighten the jaw before mounting the shoe](cad/solidcraft/fit/service/README.md#close-and-service) to keep both screws accessible. There is **no detachable rear socket**. [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html) and [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm) would require a redesigned hatch, verified connector STEP and a Pi power test. Leave both off this order.
 
 The [speakerphone design](cad/solidcraft/fit/speakerphone.md) and optional camera belong to other concepts. Neither is included in this enclosure.
