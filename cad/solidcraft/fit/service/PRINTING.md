@@ -32,7 +32,7 @@ The [hatch](print/Audio-hatch.stl) prints as one piece. Two ribs flare at 60° f
 
 ## Sleeve supports
 
-**Plate 03 includes five support blockers.** Open the 3MF as a PrusaSlicer project to retain them. These boxes suppress supports in the speaker passage and small blind holes in the four foot seats. They leave the model geometry unchanged. When slicing the sleeve STL separately, use these box dimensions and bed coordinates in mm with the part centred at X125, Y105 in its supplied orientation.
+**Plate A and plate 03 both include eight support blockers.** Open the 3MF as a PrusaSlicer project to retain them. The microphone inlet and both port-cover insert mounts grow from 60° ramps inside the sleeve. Keep the supports under the long port roof and the short speaker ledge. When slicing the sleeve STL separately, use these box dimensions and bed coordinates in mm for the numbered plate 03 with the part centred at X125, Y105 in its supplied orientation.
 
 | Blocker | Size X × Y × Z | Centre X, Y, Z |
 |---|---|---|
@@ -41,6 +41,11 @@ The [hatch](print/Audio-hatch.stl) prints as one piece. Two ribs flare at 60° f
 | Foot FR sockets | 16 × 10.4 × 15.8 | 161.05, 38.36, 76.11 |
 | Foot RL sockets | 16 × 10.4 × 15.8 | 93.05, 43.41, 18.30 |
 | Foot RR sockets | 16 × 10.4 × 15.8 | 157.05, 43.41, 18.30 |
+| Mic inlet | 7 × 26 × 7 | 125, 164, 27 |
+| Port cover lower insert | 9 × 5 × 5 | 177, 68.5, 64.5 |
+| Port cover upper insert | 9 × 5 × 5 | 177, 135.5, 64.5 |
+
+The mic bore and the two port-cover insert holes bridge over short spans. Check the top of the Ø4.8 mm mic passage for droop and check that the M2 inserts seat squarely. The loose port cover should sit flush before you tighten it.
 
 The speaker blocker starts at Z4.8 mm. Keep the small support under the duct ledge that starts printing at Z4.4 mm. Remove it from the open rear before assembly. Confirm the preview shows clear bores and an open sound passage. Check for sag at the bore roofs on the actual print. The coupon tests the pin spacing and insert fit. Its holes print vertically, so also inspect the near-horizontal holes in the sleeve.
 

@@ -348,7 +348,19 @@ def shell():
     holes = [grille_bore(x, y) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, DUCT_Y, 47.8), 6.5, 23, Z).intersect(exterior)
-    wall = wall.fuse(mic).cut(tube((0, DUCT_Y, 47), 2.4, 31, Z))
+    # The rear edge of the mic seat rises from the shell at 60°.
+    # Keep the gasket contact plane and circular inlet unchanged.
+    end = REAR_RIM - 4.1
+    ramp = (
+        cq.Workplane("YZ", origin=(-6.5, 0, 0))
+        .polyline([
+            (DUCT_Y, 47.8), (DUCT_Y + 6.5, 47.8),
+            (end, 47.8 + (end - DUCT_Y - 6.5) / SLOPE),
+            (end, 66), (DUCT_Y, 66),
+        ])
+        .close().extrude(13).val().intersect(exterior)
+    )
+    wall = wall.fuse(mic, ramp).cut(tube((0, DUCT_Y, 47), 2.4, 31, Z))
     wall = mount_feet(wall, exterior)
     from panel import fit_cover
 

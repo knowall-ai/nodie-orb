@@ -2,7 +2,7 @@
 
 import cadquery as cq
 
-from enclosure import X, block, bolt, put, socket, tube
+from enclosure import SLOPE, X, block, bolt, put, socket, tube
 
 SEAT = 54.5
 GAP = 0.35
@@ -22,7 +22,17 @@ def fit_cover(wall, exterior):
     # Their front ends stop behind the clamp ears. Leave the entire connector
     # corridor between them clear. The outer skin and lid share one surface.
     for z in SCREW_Z:
-        pad = block(49.2, 32.5, z - 4.5, 25, 22, 9).intersect(exterior)
+        # Grow inwards at 60° from the bed, reaching full depth 4.5 mm
+        # before the insert centre. Keep the seating face at X54.5.
+        start = SCREW_Y + 4.5
+        pad = (
+            cq.Workplane("XY", origin=(0, 0, z - 4.5))
+            .polyline([
+                (49.2, 32.5), (74.2, 32.5), (74.2, start + 16 * SLOPE),
+                (65.2, start + 16 * SLOPE), (49.2, start),
+            ])
+            .close().extrude(9).val().intersect(exterior)
+        )
         wall = wall.fuse(pad)
     wall = wall.cut(window()).clean()
     cover = exterior.intersect(window(GAP))

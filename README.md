@@ -82,7 +82,7 @@ The Adafruit 6049 microphone and the amplifier share the Pi’s I²S clock lines
 | Enclosure | 140 mm face, about 146 mm at the widest point, 104.3 mm deep excluding the USB-C socket |
 | Stance | 5° tilt, four keyed feet spaced 72 mm apart at the front and 64 mm at the rear |
 | Construction | PETG with carbon fibre, machine screws and brass heat-set inserts |
-| Printing | Four MK3S+ plates, including fit samples. PrusaSlicer estimates 345 g and 25 h 30 min. Only the sleeve needs supports. |
+| Printing | [Two flat MK3S+ plates](print/MK3S/README.md#two-flat-plates) use an estimated 318 g and 23 h 12 min. The four-job set with fit samples uses 343 g and 25 h 16 min. Only the sleeve needs supports. |
 
 1. Choose your [parts and mounting hardware](BOM.md). Check the display cable pack and measure the speaker depth.
 2. [Set up the Pi](INSTALLATION.md) and test the display, microphone and speaker while the boards are accessible.

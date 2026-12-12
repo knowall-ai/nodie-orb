@@ -111,6 +111,32 @@ def duct(path):
     print("Duct ledge supported and blocker clear")
 
 
+def sleeve_ramps(path, x=125, y=105, angle=0):
+    """Check support paths in the sleeve frame for plate 03 or compact A."""
+    c, s = cos(angle * pi / 180), sin(angle * pi / 180)
+
+    def local(point):
+        dx, dy = point[0] - x, point[1] - y
+        return dx * c + dy * s, dy * c - dx * s
+
+    roof = False
+    for z, role, a, b in paths(path, 81.2):
+        if not role.startswith("Support material"):
+            continue
+        for u, v in samples(local(a), local(b)):
+            # Include the bore roofs as well as the former ledge undersides.
+            if 12 < z < 30:
+                assert not (abs(u) < 4 and 47 < v < 71), ("mic", z, u, v)
+            # Above Z53 the open window starts at X54.5. Its supports stay.
+            if 15 < z < 66.5 and 49 < u < (54.5 if z >= 53 else 62):
+                for centre in (-36.5, 30.5):
+                    assert abs(v - centre) >= 4.5, ("cover", z, u, v)
+            if 80 <= z <= 81 and 55 < u < 71 and abs(v) < 12 and role.endswith("interface"):
+                roof = True
+    assert roof, "missing support under the long port roof"
+    print("Mic and cover ramps clear, port roof supported")
+
+
 if __name__ == "__main__":
     folder = Path(__file__).resolve().parents[4] / "print/MK3S"
     names = ["00-FIT", "01-FEET", "02-FACE", "03-SHELL"]
@@ -126,4 +152,5 @@ if __name__ == "__main__":
         socket_seats(jobs[2], 125, 105)
         rim(jobs[2])
         duct(jobs[3])
+        sleeve_ramps(jobs[3])
         print(f"Sleeve support estimate {volume(jobs[3]) * 1.27:.2f} g")
