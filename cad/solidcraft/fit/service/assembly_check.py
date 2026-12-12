@@ -16,6 +16,7 @@ front = ("Fascia", "Clamp")
 rear = ("Audio hatch", "Speaker chamber")
 socket = ("USB socket housing", "USB socket rim")
 stages = {
+    "foot": ("Sleeve", "Foot FL", "Foot FR", "Foot RL", "Foot RR"),
     "rim": front,
     "display": front,
     "board": front + ("Cooler space",),

@@ -201,6 +201,8 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             if group == "cover":
                 distance = 0.94 if name.startswith("Screw") else 0.76
                 ob.location += rot @ Vector((distance, 0, -0.26))
+            if name.startswith("Screw foot"):
+                z -= 16
             if name.startswith("Screw hatch"):
                 x += 22
             if name.startswith("Screw display"):

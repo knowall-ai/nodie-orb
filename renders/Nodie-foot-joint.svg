@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
+  <title>Front-left foot and M3 screw in section</title>
+  <rect width="960" height="540" fill="#f4f7fa"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#172638">
+    <text x="36" y="45" font-size="25" font-weight="bold">Nodie Orb   /   Front-left foot</text>
+    <text x="36" y="76" font-size="16">Section through the screw and large locating pin. The second pin lies outside this plane.</text>
+    <path d="M36 462H535" stroke="#243447" stroke-width="2"/>
+    <text x="38" y="489" font-size="16">Desk</text>
+    <path fill="#afc3d3" fill-rule="evenodd" stroke="#243447" d="M253.44,111.82 335.48,162.13 421.19,205.85 484.61,232.97 520.00,245.31 520.00,307.72 437.12,277.06 437.11,318.00 416.48,318.00 416.48,267.60 348.12,267.60 348.12,318.00 323.77,318.00 323.77,228.00 315.68,228.00 315.68,218.10 256.32,218.10 256.32,228.00 248.23,228.00 248.23,318.00 134.89,318.00 134.81,102.00 239.93,102.00 253.44,111.82Z"/>
+    <path fill="#4c5e70" fill-rule="evenodd" stroke="#243447" d="M505.26,331.82 502.89,341.52 500.43,349.11 496.73,360.10 492.57,370.32 485.68,385.61 474.26,404.76 458.97,425.72 450.54,434.91 440.61,445.27 423.66,459.81 420.89,462.00 344.46,462.00 344.46,415.20 316.58,415.20 316.58,318.00 352.62,318.00 352.62,283.80 358.92,277.50 405.68,277.50 411.98,283.80 411.98,318.00 443.40,318.00 443.41,286.00 473.73,298.20 509.00,311.27 505.26,331.82Z M147.50,459.26 129.77,443.71 113.12,425.72 98.31,406.04 86.21,384.91 76.12,362.57 68.64,339.29 63.80,315.34 61.23,291.00 61.87,266.55 64.69,242.28 70.41,218.48 78.60,195.43 89.03,173.39 102.20,152.62 117.24,133.37 128.58,121.32 128.60,318.00 255.42,318.00 255.42,415.20 227.54,415.20 227.54,462.00 151.02,462.00 147.50,459.26Z"/>
+    <path fill="#efb042" fill-rule="evenodd" stroke="#243447" d="M248.41,228.00 258.48,228.00 258.48,318.00 248.41,318.00 248.41,228.00Z M323.59,318.00 313.52,318.00 313.52,228.00 323.59,228.00 323.59,318.00Z"/>
+    <path fill="#c8e4ee" fill-rule="evenodd" stroke="#243447" d="M233.83,449.40 233.83,415.20 259.74,415.20 259.74,235.20 312.26,235.20 312.26,415.20 338.17,415.20 338.17,449.40 303.27,449.40 303.27,428.97 268.73,428.97 268.73,449.40 233.83,449.40Z"/>
+    <path d="M382 194 L536 137 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="382" cy="194" r="4" fill="#da5319"/>
+    <text x="585" y="143" font-size="19" font-weight="bold">PETG-CF shell</text>
+    <text x="585" y="169" font-size="16">Set the insert flush with the pad.</text>
+    <path d="M256 253 L536 215 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="256" cy="253" r="4" fill="#da5319"/>
+    <text x="585" y="221" font-size="19" font-weight="bold">M3 knurled brass insert</text>
+    <text x="585" y="247" font-size="16">5 mm long  ·  Ø4.2 mm pilot</text>
+    <path d="M382 301 L536 293 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="382" cy="301" r="4" fill="#da5319"/>
+    <text x="585" y="299" font-size="19" font-weight="bold">Locating pin</text>
+    <text x="585" y="325" font-size="16">Seat both pins before tightening.</text>
+    <path d="M286 365 L536 371 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="286" cy="365" r="4" fill="#da5319"/>
+    <text x="585" y="377" font-size="19" font-weight="bold">M3 × 10 mm screw</text>
+    <text x="585" y="403" font-size="16">4.6 mm of engagement in brass</text>
+    <path d="M324 437 L536 449 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="324" cy="437" r="4" fill="#da5319"/>
+    <text x="585" y="455" font-size="19" font-weight="bold">Recessed head</text>
+    <text x="585" y="481" font-size="16">0.7 mm above the desk</text>
+  </g>
+</svg>

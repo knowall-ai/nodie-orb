@@ -1,0 +1,26 @@
+{
+  "FL": {
+    "pin_spacing_mm": 4.691,
+    "fits": [
+      "FL"
+    ]
+  },
+  "FR": {
+    "pin_spacing_mm": 6.878,
+    "fits": [
+      "FR"
+    ]
+  },
+  "RL": {
+    "pin_spacing_mm": 8.871,
+    "fits": [
+      "RL"
+    ]
+  },
+  "RR": {
+    "pin_spacing_mm": 10.608,
+    "fits": [
+      "RR"
+    ]
+  }
+}

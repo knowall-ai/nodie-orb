@@ -22,17 +22,18 @@ Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexibl
 
 | Trial | Parts | Acceptance check |
 |---|---|---|
+| Front left foot | [Pilot coupon](print/Pilot-coupon.stl) and [FL foot](print/Foot-FL.stl) | Fit a spare M3 insert to the raised circular end, then check that the pins seat freely and the screw stays below the sole. |
 | Rear USB-C | [Power sample](print/Power-test.stl) | Measure the 25 mm centres and fit the panel socket from inside. Check both low-profile heads seat below the surface. Test screw retention, full plug travel and unplugging before printing the hatch. |
 | Speaker | [Speaker sample](print/Speaker-test.stl), [chamber](print/Speaker-chamber.stl), [gasket pattern](gaskets.svg) | Install two M2.5 inserts. Lay the driver on its 1 mm gasket. Measure the gap to the chamber roof, then fit a compliant pad with light preload and two M2.5 × 8 screws. The cone must move freely and the rim must stay seated. Check terminal and solder clearance. |
 
-The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. Both samples are disposable. Do not count them as final assembly parts.
+The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. All three samples are disposable. Do not count them as final assembly parts.
 
-Follow the [speaker assembly and sealing steps](README.md#speaker-and-microphone). The [underside](../../../../renders/Nodie-access-B-underside.png) has a circular grille and a Ø16 mm flat immediately ahead of it. Test on a hard desk. The lowest outlet has only 1.22 mm nominal clearance before the feet compress.
+Follow the [speaker assembly and sealing steps](README.md#speaker-and-microphone). On the [underside](../../../../renders/Nodie-access-B-underside.png) the rear feet straddle the grille. The lowest outlet has 3.16 mm nominal desk clearance. Check on a hard, level desk.
 
 ## Build one complete set
 
 - **Rigid front and body** · [Fascia](print/Fascia.stl), [Clamp](print/Clamp.stl), [Sleeve](print/Sleeve-access.stl), [Port cover](print/Port-cover.stl)
 - **Rigid rear module** · [Audio hatch](print/Audio-hatch.stl), [Speaker chamber](print/Speaker-chamber.stl), [MEMS saddle](print/MEMS-saddle.stl)
-- **TPU front feet** · [Left](print/Foot-1.stl), [Right](print/Foot-2.stl)
+- **Keyed feet** · [Front left](print/Foot-FL.stl), [Front right](print/Foot-FR.stl), [Rear left](print/Foot-RL.stl), [Rear right](print/Foot-RR.stl). Match the two letters on each sole and shell seat. See [fitting instructions](README.md#fit-the-four-feet).
 
-Use 32 screws including the two socket screws, and 22 heat-set inserts. The rear flat is integral to the sleeve. See the [assembly sequence](README.md#assemble-the-front) and [rebuild instructions](README.md#rebuild-and-inspect).
+Use 36 screws including the two socket screws, and 26 heat-set inserts. See the [assembly sequence](README.md#assemble-the-front) and [rebuild instructions](README.md#rebuild-and-inspect).

@@ -10,18 +10,21 @@ CHECK = json.loads(Path(__file__).with_name("acoustic-check.json").read_text())[
 ]
 CONTACTS = CHECK["desk_contacts"]
 TILT = radians(CHECK["screen_back_tilt_deg"])
-FLOOR = CONTACTS["Sleeve"]["centre_mm"][2]
+FLOOR = CONTACTS["Foot FL"]["centre_mm"][2]
 
 # Mass (g), x, y, z in mm in the untilted screen frame. Update after weighing.
 PARTS = {
     "fascia": (36.58, 0, 5.4, 0),
     "clamp": (23.82, 0.46, 17.37, 0.1),
     "cover": (13.71, 62.18, 35.37, -1.68),
-    "sleeve": (150.97, -2.85, 56.25, -0.82),
+    "sleeve": (154.61, -2.79, 56.06, -2.31),
     "hatch": (36.24, 0.38, 85.76, -2.65),
     "cup": (12.11, 0, 66.98, -21.81),
     "saddle": (1.58, 0, 62.95, 38.19),
-    "feet": (7.19, 0, 25.17, -66.6),
+    "front feet": (7.16, 0, 25.4, -68.94),
+    "rear feet": (7.01, 0, 76.86, -64.48),
+    "foot inserts": (1.08, 0, 50.57, -63.67),
+    "foot screws": (3.55, 0, 51, -69.2),
     "inserts and spacers": (11.15, -3.77, 37.88, -0.79),
     "screws": (20.61, 0.19, 40.07, 1.09),
     "speaker": (27.3, 0, 67, -26),
@@ -97,8 +100,7 @@ def exterior():
         ("Fascia", lambda x, y, z: desk(x, z - 1.8, -y)),
         ("Audio-hatch", lambda x, y, z: desk(x, 94.5 - z, y)),
         ("Port-cover", lambda x, y, z: desk(z + 54.5, y, -x)),
-        ("Foot-1", lambda x, y, z: (x, y, z)),
-        ("Foot-2", lambda x, y, z: (x, y, z)),
+        *((name.replace(" ", "-"), lambda x, y, z: (x, y, z)) for name in CONTACTS),
     ):
         raw = (Path(__file__).parent / "print" / (name + ".stl")).read_bytes()
         assert len(raw) == 84 + 50 * struct.unpack_from("<I", raw, 80)[0]

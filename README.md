@@ -8,7 +8,7 @@ A 3D-printed desk clock for **[Nodie](https://github.com/knowall-ai/nodie)**, Kn
 
 ## Current prototype · Design B
 
-The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at the front. A small flat area on the rounded underside supports the rear, just ahead of the circular speaker grille. The Ø16 mm circle is cut into the curved shell.
+The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet) print in the same PETG-CF as the shell. The front pair sit 72 mm apart. The rear pair sit 64 mm apart, leaving the circular speaker grille clear.
 
 [Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
@@ -18,7 +18,7 @@ The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at th
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
 </p>
 
-[![Exploded view with two front feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
+[![Exploded view with four keyed feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
@@ -30,9 +30,9 @@ The pale faces show solid plastic exposed by the section cut. The orange line sh
 
 Undo two M2 × 6 screws and lift the curved panel straight out to use Ethernet or the four USB-A sockets. Leave the panel off while cables are connected. Fit the microSD before closing the case. The power button and both micro-HDMI sockets are internal. The small top hole feeds the microphone.
 
-| Cover fitted | Cover removed | Rear hatch | Circular grille and rear flat |
+| Cover fitted | Cover removed | Rear hatch | Grille and feet |
 |---|---|---|---|
-| [![Side panel](renders/Nodie-access-B.png)](renders/Nodie-access-B.png) | [![Port bank](renders/Nodie-access-B-uncovered.png)](renders/Nodie-access-B-uncovered.png) | [![Rear vents and power entry](renders/Nodie-access-B-rear.png)](renders/Nodie-access-B-rear.png) | [![Flat area ahead of the speaker grille](renders/Nodie-access-B-underside.png)](renders/Nodie-access-B-underside.png) |
+| [![Side panel](renders/Nodie-access-B.png)](renders/Nodie-access-B.png) | [![Port bank](renders/Nodie-access-B-uncovered.png)](renders/Nodie-access-B-uncovered.png) | [![Rear vents and power entry](renders/Nodie-access-B-rear.png)](renders/Nodie-access-B-rear.png) | [![Four feet around the speaker grille](renders/Nodie-access-B-underside.png)](renders/Nodie-access-B-underside.png) |
 
 ### How the USB-C power lead connects
 
@@ -63,8 +63,8 @@ The Pi runs Chromium in kiosk mode. The microphone and amplifier share the I²S 
 | Folder | Contents |
 |---|---|
 | [CAD and assembly](cad/solidcraft/fit/service/README.md) | CadQuery sources, STEP, SolidCraft imports, fit checks and assembly instructions |
-| [Print meshes](cad/solidcraft/fit/service/print) | Seven rigid parts, two flexible feet and three test pieces |
-| [Prusa MK3S+](print/MK3S/README.md) | Six PrusaSlicer projects and the PETG-CF SD-card bundle |
+| [Print meshes](cad/solidcraft/fit/service/print) | Eleven PETG-CF parts and three test pieces |
+| [Prusa MK3S+](print/MK3S/README.md) | Four PrusaSlicer projects and the PETG-CF SD-card bundle |
 | [Renders](renders/README.md) | Assembly, cutaways, part details and rendering instructions |
 | [Audio check](scripts/audio_check.py) | Playback and microphone test |
 

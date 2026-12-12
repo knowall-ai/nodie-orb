@@ -6,10 +6,11 @@ The current [STEP](../cad/solidcraft/fit/service/Nodie-B-access.step) and [Solid
 |---|---|
 | [Labelled side cutaway](Nodie-B-cutaway.png) | The near wall and part of the speaker chamber are cut away to reveal the driver. The internal power route is highlighted in orange. |
 | [Mounted on the Pi](Nodie-Pi5-cooler.png) and [cooler alone](SC1148-reference.png) | The drawing-based heatsink, blower and pin locations. The fan lead, latch ends and pads are omitted. |
-| [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, two feet and audio parts. The assembly leans back 5° on the desk. |
+| [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, four keyed feet and audio parts. The assembly leans back 5° on the desk. |
 | [Closed](Nodie-access-B.png) and [open](Nodie-access-B-uncovered.png) | The open rendering hides only the cover and its two screws. |
-| [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | Check the Ø16 mm flat just ahead of the 61 speaker outlets. |
+| [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | The four recessed foot screws leave all 61 speaker outlets clear. |
 | [Audio module](Nodie-access-B-carrier.png) and [speaker section](Nodie-B-speaker-section.png) | Front and side sections show the cup, seals and shared passage leading to the perforated grille. |
+| [Foot joint](Nodie-foot-joint.svg) | The section through the front-left screw and large pin comes from the assembly meshes via `foot_section.py`. |
 | [Rear socket detail](Nodie-USB-C-detail.png) | The two Ø6.6 mm recesses take low-profile NBK screws on assumed 25 mm centres. |
 | [Power cutaway](Nodie-power-route.png) | Wiring is omitted from the studio views. The [rendered cutaway](Nodie-USB-C-cutaway.png) highlights the proposed internal lead in orange. The diagram projects it onto a section through the socket. Both connector bodies are estimates. |
 

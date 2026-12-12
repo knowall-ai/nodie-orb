@@ -13,36 +13,46 @@
     "open_area_mm2": 231.88,
     "screen_back_tilt_deg": 5.0,
     "grille_axis_deg_from_vertical": 31.0,
-    "minimum_outlet_desk_gap_mm": 1.216,
+    "minimum_outlet_desk_gap_mm": 3.156,
     "desk_contacts": {
-      "Foot 1": {
+      "Foot FL": {
         "width_mm": 15.0,
         "depth_mm": 15.0,
-        "area_mm2": 176.71,
+        "area_mm2": 139.08,
         "centre_mm": [
           -36.0,
           20.0,
-          -72.56
+          -74.5
         ]
       },
-      "Foot 2": {
+      "Foot FR": {
         "width_mm": 15.0,
         "depth_mm": 15.0,
-        "area_mm2": 176.71,
+        "area_mm2": 137.72,
         "centre_mm": [
           36.0,
           20.0,
-          -72.56
+          -74.5
         ]
       },
-      "Sleeve": {
-        "width_mm": 16.0,
-        "depth_mm": 16.0,
-        "area_mm2": 201.06,
+      "Foot RL": {
+        "width_mm": 15.0,
+        "depth_mm": 15.0,
+        "area_mm2": 138.27,
         "centre_mm": [
-          -0.0,
-          45.0,
-          -72.56
+          -32.0,
+          70.0,
+          -74.5
+        ]
+      },
+      "Foot RR": {
+        "width_mm": 15.0,
+        "depth_mm": 15.0,
+        "area_mm2": 136.9,
+        "centre_mm": [
+          32.0,
+          70.0,
+          -74.5
         ]
       }
     },

@@ -16,7 +16,7 @@ from enclosure import (
     DOME_R,
     DOME_Y,
     DUCT_RADIUS,
-    FLAT_R,
+    FEET,
     GRILLE_ANGLE,
     GRILLE_RADIUS,
     GRILLE_SKIN,
@@ -109,27 +109,36 @@ def verify(edition):
     )
     angle = math.degrees(math.asin(face.normalAt().z))
     assert abs(angle - 5) < 0.001
-    assert sorted(k for k in pieces if k.startswith("Foot ")) == ["Foot 1", "Foot 2"]
+    feet = {"Foot " + code for code in FEET}
+    assert {k for k in pieces if k.startswith("Foot ")} == feet
+    assert min(v.z for v in pitch(sleeve).tessellate(0.025, 0.1)[0]) > DESK_Z + 1.49
     contacts = {}
-    for k in ("Foot 1", "Foot 2", "Sleeve"):
+    for k in sorted(feet):
         solid = pitch(pieces[k])
         assert abs(min(v.z for v in solid.tessellate(0.025, 0.1)[0]) - DESK_Z) < 0.001
-        (sole,) = [
+        flats = [
             f
             for f in solid.Faces()
             if f.geomType() == "PLANE"
             and abs(f.Center().z - DESK_Z) < 0.001
             and f.normalAt().z < -0.999
         ]
-        bb = sole.BoundingBox()
-        if k == "Sleeve":
-            assert abs(sole.Area() - math.pi * FLAT_R**2) < 0.001
-            assert len(sole.Edges()) == 1 and sole.Edges()[0].geomType() == "CIRCLE"
+        # The small islands in the recessed R markings also touch the desk.
+        sole = max(flats, key=lambda f: f.Area())
+        circle = max(
+            (e for e in sole.Edges() if e.geomType() == "CIRCLE"),
+            key=lambda e: e.radius(),
+        )
+        centre = circle.arcCenter()
+        diameter = 2 * circle.radius()
+        x, y, _ = FEET[k.split()[1]]
+        assert abs(diameter - 15) < 0.001
+        assert abs(centre.x - x) < 0.001 and abs(centre.y - y) < 0.001
         contacts[k] = {
-            "width_mm": round(bb.xlen, 2),
-            "depth_mm": round(bb.ylen, 2),
-            "area_mm2": round(sole.Area(), 2),
-            "centre_mm": [round(q, 2) for q in sole.Center().toTuple()],
+            "width_mm": round(diameter, 2),
+            "depth_mm": round(diameter, 2),
+            "area_mm2": round(sum(f.Area() for f in flats), 2),
+            "centre_mm": [round(q, 2) for q in centre.toTuple()],
         }
     # Sample the outer edge of each bore at the actual exterior in the STEP.
     # All exits lie on the revolved skin. Check their lowest points by

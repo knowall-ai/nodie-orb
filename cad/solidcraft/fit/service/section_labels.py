@@ -11,7 +11,7 @@ import bpy
 LEFT = (
     ("4″ touchscreen", 175, 306, 158),
     ("Front bezel", 397, 253, 381),
-    ("TPU foot", 534, 441, 554),
+    ("Keyed foot", 534, 441, 554),
 )
 RIGHT = (
     ("MEMS microphone", 112, 579, 156),

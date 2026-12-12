@@ -1,14 +1,19 @@
 """Small preflight print and a 1:1 sheet-cutting template, all mm."""
 
-from enclosure import block, tube, Z, Path
+from enclosure import FEET, block, keys, tube, Z, Path
 from export import write_stl
 
 if __name__ == "__main__":
-    block1 = block(0, 0, 0, 44, 14, 7)
-    for x, d in ((6, 3.2), (15, 3.8), (24, 4.2), (36, 6.5)):
-        if x == 36:
-            block1 = block1.cut(block(30, -1, 3, 16, 16, 5))
+    # The circular end reproduces the FL seat. Drive an M3 x 10 through
+    # the actual printed foot after testing insertion on the strip.
+    block1 = block(0, 0, 0, 29, 14, 7).fuse(
+        block(28, 2, 0, 15, 10, 2), tube((45, 7, 0), 8.4, 14, Z)
+    )
+    for x, d in ((6, 3.2), (15, 3.8), (24, 4.2)):
         block1 = block1.cut(tube((x, 7, -1), d / 2, 10, Z))
+    block1 = block1.cut(tube((45, 7, 9), 2.1, 6, Z), tube((45, 7, 8.45), 1.65, 6, Z))
+    for dx, dy, r in keys(FEET["FL"][2]):
+        block1 = block1.cut(tube((45 + dx, 7 - dy, 11.2), r + 0.25, 3, Z))
     q = write_stl("Pilot coupon", block1)
     assert q["closed"] and q["solids"] == 1
     # Separate flexible sheet stock by thickness when cutting.

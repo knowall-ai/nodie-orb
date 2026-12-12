@@ -42,7 +42,7 @@
       3.0945
     ]
   ],
-  "tested": 317,
+  "tested": 343,
   "bought": {
     "screen": {
       "solids": 1,
@@ -67,5 +67,5 @@
   },
   "max_rear_radius": 51.1,
   "hatch_throat_radial_gap": 0.8,
-  "rear_landing_desk_gap_mm": -0.0
+  "shell_desk_gap_mm": 1.548
 }

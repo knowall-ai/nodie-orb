@@ -126,7 +126,7 @@ def check():
             maxr = max(maxr, math.hypot(x, z))
     report["max_rear_radius"] = round(maxr, 3)
     report["hatch_throat_radial_gap"] = round(51.9 - maxr, 3)
-    report["rear_landing_desk_gap_mm"] = round(
+    report["shell_desk_gap_mm"] = round(
         min(v.z for v in pitch(parts["Sleeve"]).tessellate(0.025, 0.1)[0]) - DESK_Z, 3
     )
     print("rear radius", maxr, flush=True)

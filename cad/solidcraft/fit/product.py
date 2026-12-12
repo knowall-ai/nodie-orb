@@ -235,7 +235,7 @@ display_texture()
 
 def assign(name):
     if name.startswith("Foot"):
-        return rubber
+        return shell
     if name.startswith(("M2.", "M4 ", "USB ", "HDMI")):
         return metal
     return {
@@ -300,7 +300,7 @@ setup(args, obj, assign, material, shell, inside, metal, lip, rubber)
 # Read the desk plane directly from the assembled foot mesh.
 floor_z = -0.76005
 if not (args.exploded or args.carrier or args.underside or args.cooler):
-    foot = bpy.data.objects["Foot 1"]
+    foot = bpy.data.objects["Foot FL"]
     bpy.context.view_layer.update()
     floor_z = min((foot.matrix_world @ v.co).z for v in foot.data.vertices) - 0.00005
 profile = [(-40, floor_z), (2.4, floor_z)]

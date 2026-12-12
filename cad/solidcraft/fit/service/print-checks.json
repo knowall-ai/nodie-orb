@@ -9,15 +9,25 @@
     "solids": 1,
     "volume_mm3": 25001.9
   },
-  "Foot 1": {
+  "Foot FL": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 5307.03
+    "volume_mm3": 4034.6
   },
-  "Foot 2": {
+  "Foot FR": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 5307.08
+    "volume_mm3": 4033.82
+  },
+  "Foot RL": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 3968.5
+  },
+  "Foot RR": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 3967.7
   },
   "Port cover": {
     "closed": true,
@@ -27,7 +37,7 @@
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 181132.94
+    "volume_mm3": 186646.08
   },
   "Speaker chamber": {
     "closed": true,

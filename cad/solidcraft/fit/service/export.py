@@ -18,7 +18,7 @@ rigid = [
     "Port cover",
     "Speaker chamber",
 ]
-flex = ["Foot 1", "Foot 2"]
+
 soft = [
     "Edge seal",
     "Face gasket",
@@ -83,7 +83,7 @@ def make():
     for k, s in parts.items():
         part = pitch(s)
         assembly.add(part, name=k)
-        if k in flex:
+        if k.startswith("Foot "):
             checks[k] = write_stl(k, part)
         if k in rigid:
             checks[k] = write_stl("Sleeve access" if k == "Sleeve" else k, s)

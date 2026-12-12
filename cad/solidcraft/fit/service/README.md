@@ -8,7 +8,7 @@
 
 The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
-The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more screws release the rear audio module. The case measures 96.3 mm front to back along its axis, including the lip and hatch. The screen leans back 5°. Two TPU feet at (−36, 20) and (36, 20) mm share a desk plane with the small flat on the sleeve at (0, 45) mm. The Ø16 mm flat removes 0.44 mm at the low point of the round shell. It sits 25 mm behind the front feet and ahead of the grille.
+The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 96.3 mm including lip and hatch. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 70) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
 
 **Prototype status.** This is a digital fit check. No physical print, wiring test, cooling test or load test has been performed. Remove the side panel for USB-A and Ethernet. The microSD, power button and micro-HDMI sockets are internal. The rear socket accepts a removable USB-C supply. The hole at the top feeds the microphone. No camera is fitted.
 
@@ -17,10 +17,10 @@ The 140 mm fascia holds the display. Four side screws join its clamp to the curv
 Read the [print orientation and support guide](PRINTING.md) before slicing. The sleeve needs local supports. The 140 mm measurement is the fascia diameter. Allow about 146 mm for the widest part of the sleeve, plus brim and printer clearance.
 
 1. Check the display post depths and the Pi 5 ribbon and power bundle against the [BOM](../../../../BOM.md). Measure the speaker, microphone, cable jacket and moulded connectors. Keep the display film on during dry fitting.
-2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The thin end has a Ø6.5 hole for a flexible foot stem. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
-3. Print one each of Fascia, Clamp, Sleeve-access, Port cover, Audio hatch, Speaker chamber and MEMS saddle in PETG-CF. Print Foot 1 and Foot 2 in flexible TPU. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, snap features and shelf. Clear supports from all pilot holes and acoustic passages.
+2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The raised round end duplicates the front-left mount. Fit a spare M3 insert there and trial-fit the FL foot. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
+3. Print one each of Fascia, Clamp, Sleeve-access, Port cover, Audio hatch, Speaker chamber and MEMS saddle in PETG-CF. Use the same spool for FL, FR, RL and RR. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, foot mounts and shelf. Clear supports from all pilot holes and acoustic passages.
 4. Print the [cutting sheet](gaskets.svg) on A4 at actual size. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. The front screw envelopes extend to radius 67 at the mouth. Use reduced Ø3.4 mm heads there to gain 0.2 mm radial clearance.
-5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears and four rear sleeve bosses. M2.5 goes in the two chamber posts. M2 goes in the fascia (4), microphone cradle (2), and amplifier posts (2). Fit two more M2 inserts in the MEMS saddle and two in the sleeve ledges for the cover. Test the cover with two M2 × 6 screws before inserting the Pi.
+5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears, four rear sleeve bosses and four foot seats. M2.5 goes in the two chamber posts. M2 goes in the fascia (4), microphone cradle (2), and amplifier posts (2). Fit two more M2 inserts in the MEMS saddle and two in the sleeve ledges for the cover. Test the cover with two M2 × 6 screws before inserting the Pi.
 
 ## Fastening and feel
 
@@ -28,7 +28,7 @@ Use knurled brass heat-set inserts at every threaded joint in printed material. 
 
 - Fit the front locating lip and rear hatch dry. Both should seat without rocking. Tighten opposite screws in stages. Check the seam stays even and the case does not click or flex when gently handled.
 - Check the screw tips clear the bottoms of the holes. Verify the actual screw lengths and printed depths before tightening. A screw can feel tight while the joint is still loose.
-- Check both feet and the rear flat touch the desk together. Check for free play at the display, speaker and USB-C socket. Keep pressure on the supporting rim and magnet pad, clear of the active glass and speaker cone.
+- Check that all four soles touch the desk together. Check for free play at the display, speaker and USB-C socket. Keep pressure on the supporting rim and magnet pad, clear of the active glass and speaker cone.
 
 After exporting the STEP assembly, run `python fasteners.py` in the CAD environment. The [report](fasteners.json) pairs each shank with a coaxial insert, socket nut or display post of the matching thread size. It measures axial overlap of the simplified solids. Check actual insert grip, usable thread depth and joint stiffness on the print.
 
@@ -48,7 +48,7 @@ After exporting the STEP assembly, run `python fasteners.py` in the CAD environm
 
 The driver faces down. Its rim gasket surrounds a Ø34 mm opening in the hatch. A second gasket seals the hatch to the Ø32 mm sleeve inlet. One passage angles back to a curved grille, which prints as part of the sleeve. All 61 holes are Ø2.2 mm. The grille is 2 mm thick measured radially. The [checked hole lengths](acoustic-check.json) range from 2.00 to 2.10 mm along their axes.
 
-Leave the rear flat bare. With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
+With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
 
 **Use the updated [hatch](print/Audio-hatch.stl), [cup](print/Speaker-chamber.stl) and [speaker test piece](print/Speaker-test.stl) together.** The chamber mounting posts are 51.8 mm apart. Use the matching sleeve, feet and curved cover.
 
@@ -63,6 +63,18 @@ Leave the rear flat bare. With the electronics installed, check all grille exits
 1. Try the [socket coupon](print/Power-test.stl) with the [specified adapter candidate](../../../../BOM.md#rear-usb-c-power). With power disconnected, seat the female end against the inside of the hatch, facing out. Check the fixed 25 mm hole spacing against the socket. Fit two NBK SETS-#4-40-1/4 screws from outside into the metal nuts. Each screw extends 4.95 mm past the plastic. Check for bottoming, then verify the [heads sit below the surface](../../../../renders/Nodie-USB-C-detail.png) and the socket stays still when unplugging. Stop if either hole or thread depth does not match.
 2. Attach the microphone board to the loose [6049 saddle](MEMS-saddle.step) with two M2 × 6 screws. Secure the saddle to the cradle with two M2 × 8 screws. Align the acoustic port under the inlet and fit the MEMS seal. Test shared I²S playback and recording on the bench.
 
+## Fit the four feet
+
+[![Section through front left foot and screw](../../../../renders/Nodie-foot-joint.svg)](../../../../renders/Nodie-foot-joint.svg)
+
+[![Four feet, recessed screws and circular grille](../../../../renders/Nodie-access-B-underside.png)](../../../../renders/Nodie-access-B-underside.png)
+
+1. Identify left and right while facing the screen. **FL** and **FR** sit near the screen. **RL** and **RR** sit either side of the speaker grille. Match the recessed letters on the sole and the shell pad. The underside view reverses left and right.
+2. With the shell empty, heat-set a **5 mm long M3 brass insert** flush in each centre hole. Check the pilot on the test coupon first. The two smaller holes take the locating pins. Remove loose support material from all three holes.
+3. After the side screws are fitted, align the large and small pin and press the foot straight onto its pad. The pins have 0.25 mm nominal radial clearance. The spacing differs at each corner. If it rocks or leaves a gap, stop and check the letters and holes. Never pull a misaligned foot home with the screw.
+4. Pass one **M3 × 10 mm** low-profile machine screw through each sole into the insert. A Ø5.8 × 1.9 mm head sits 0.7 mm clear of the desk. Nominal engagement in brass is 4.6 mm. Tighten by hand until seated. Remove the screw and lift the foot straight off for service.
+5. On a level desk, try sliding paper under each foot. Check for rocking, a proud screw head or printing debris. Rigid feet have limited compliance. If the desk marks easily, use four matching thin protective dots and recheck stability.
+
 ## Close and service
 
 [![Power cable through the hatch and into the Pi](../../../../renders/Nodie-power-route.png)](../../../../renders/Nodie-power-route.png)
@@ -70,19 +82,19 @@ Leave the rear flat bare. With the electronics installed, check all grille exits
 1. With the rear module loose, bring the male plug through the sleeve and seat it in the Pi 5 USB-C port while the front is accessible. Keep the projection of the plug and strain relief clear of the sleeve. See the [rendered cutaway](../../../../renders/Nodie-USB-C-cutaway.png).
 2. Work the front and rear assemblies towards each other while forming the [internal loop](access-lead-check.json). It assumes 104 mm of flexible lead and bends of 14–15 mm radius. Trial-fit with the side cover off. Stop if the cable pulls taut, kinks or touches the fan. Check that you can release the plug again before fastening.
 3. Connect the audio harness and feed the front module straight into the sleeve with the edge seal in place. Seat the hatch with the mic seal and duct seal aligned. Watch the harness through the open end as each module goes in. Stop if either seal rolls, the cable pinches or the module binds. Fasten the four side M3 × 10 screws and the four rear M3 × 8 screws.
-4. Fit the [side cover](ACCESS.md#side-cover) unless you are using USB-A or Ethernet. Press the two TPU stems radially into their seats. Foot 1 goes on the left as viewed from the front. Leave slack in the power lead. Check for rocking, cable pull and unobstructed grille holes on a hard level surface. See the [stability estimates and bench check](STABILITY.md). Test power, temperature, playback and recording with the cover fitted.
+4. Fit the [side cover](ACCESS.md#side-cover) unless you are using USB-A or Ethernet. [Install the feet](#fit-the-four-feet). Leave slack in the power lead. Check for rocking, cable pull and unobstructed grille holes on a hard level surface. See the [stability estimates and bench check](STABILITY.md). Test power, temperature, playback and recording with the cover fitted.
 5. Shut down and unplug external power before disconnecting other cables. For service, remove the cover, feet and side screws. Support both halves. Ease the front module out only as far as slack permits and unplug the extension at the Pi by its housing. Release the rear screws and disconnect the harness. Leave the socket on the hatch.
 
 ## What was checked
 
 | Check | Result and limits |
 |---|---|
-| [STEP and hardware](validation.json) | The mechanical STEP re-imported as 80 valid solids, including assumed socket components. The check uses supplier references. A clearance block protects space for the cooler. The [separate cooler check](cooler-check.json) tests the shaped reference against the board and enclosure. |
-| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 32 screw approaches, including two recessed cover screws and two NBK #4-40 socket screws. Both heads sit 0.19 mm below the hatch surface in the model. |
-| [Speaker and desk](acoustic-check.json) | Checked the shared passage for obstructions and a continuous band of material around it. The 61 open holes point 31° back from vertical. Minimum sampled desk gap 1.22 mm before compression. Two 15 mm soles and the integral Ø16 mm rear flat are coplanar. Physical stability and sound need testing. |
+| [STEP and hardware](validation.json) | The mechanical STEP re-imported as 90 valid solids, including assumed socket components. The check uses supplier references. A clearance block protects space for the cooler. The [separate cooler check](cooler-check.json) tests the shaped reference against the board and enclosure. |
+| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 36 screw approaches, including two recessed cover screws and two NBK #4-40 socket screws. Both heads sit 0.19 mm below the hatch surface in the model. |
+| [Speaker and desk](acoustic-check.json) | Checked the shared passage for obstructions and a continuous band of material around it. The 61 open holes point 31° back from vertical. Minimum sampled desk gap 3.16 mm. All four Ø15 mm soles are coplanar. The [pin check](foot-check.json) uses dimensions from the STEP. Physical stability and sound need testing. |
 | [Withdrawal](access-sweep-check.json) and [ports](port-check.json) | Check the real USB plug housings and Ethernet latch. Route the audio harness away from the opening and fan. |
 | [Cable route](access-lead-check.json) | Sampled Ø5 mm lead with assumed bends. Check real strain relief and slack. |
-| [Print meshes](print-checks.json) | Seven rigid parts and two flexible feet, each one closed solid. Use [these STLs](print) for printing. |
+| [Print meshes](print-checks.json) | Eleven PETG-CF parts, each one closed solid. Use [these STLs](print) for printing. |
 
 ## Active Cooler reference
 
@@ -116,6 +128,8 @@ python templates.py
 python fasteners.py
 python assembly_check.py
 python acoustic_check.py
+python foot_check.py
+python foot_section.py
 python sweep.py
 python speaker_section.py
 python power_section.py

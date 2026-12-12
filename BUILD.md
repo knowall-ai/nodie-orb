@@ -1,6 +1,6 @@
 # Building Nodie B
 
-Use the [assembly instructions](cad/solidcraft/fit/service/README.md) for the enclosure with a removable side cover, two front feet and a flat rear contact surface.
+Use the [assembly instructions](cad/solidcraft/fit/service/README.md) for the enclosure with a removable side cover, [four keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet).
 
 1. Check the [parts list](BOM.md) and [bench-test the display and audio](INSTALLATION.md).
 2. Print [plate 00](print/MK3S/README.md) and [test the inserts, cable and speaker](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first).

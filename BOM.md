@@ -2,7 +2,7 @@
 
 [Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
 
-The [enclosure](cad/solidcraft/fit/service/ACCESS.md) includes the [removable cover](cad/solidcraft/fit/service/print/Port-cover.stl), two TPU feet, an integral rear flat and an Adafruit 6049 microphone. Check the [I²S wiring](INSTALLATION.md#3-design-b-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
+The [enclosure](cad/solidcraft/fit/service/ACCESS.md) includes the [removable cover](cad/solidcraft/fit/service/print/Port-cover.stl), four keyed PETG-CF feet and an Adafruit 6049 microphone. Check the [I²S wiring](INSTALLATION.md#3-design-b-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
 
 ## Where to buy in the UK
 
@@ -43,18 +43,18 @@ Dimensions in mm. Lengths measured under the head. These are nominal CAD sizes. 
 | 4 | [M4 × 6](https://www.amazon.co.uk/s?k=M4+x+6+low+profile+screws) | Display posts, head ≤ Ø7.8 × 2.2 |
 | 4 | [M2.5 × 18](https://www.amazon.co.uk/s?k=M2.5+x+18+low+profile+screws) | Pi to display, head ≤ Ø4.5 × 1.65. Check blind depth before tightening. |
 | 4 | [14 mm unthreaded M2.5 spacers](https://www.amazon.co.uk/s?k=M2.5+14mm+unthreaded+spacer) | Nominal Ø4.84 outside, Ø2.64 bore. Cut tube to length if needed. |
-| 4 + 4 | [M3 × 10 and M3 × 8](https://www.amazon.co.uk/s?k=M3+8mm+10mm+low+profile+screws) | Side ears and rear hatch respectively, head ≤ Ø5.8 × 1.9 |
+| 8 + 4 | [M3 × 10 and M3 × 8](https://www.amazon.co.uk/s?k=M3+8mm+10mm+low+profile+screws) | Four side ears and four feet take M3 × 10. Four rear hatch screws take M3 × 8. All M3 heads ≤ Ø5.8 × 1.9. |
 | 2 | [M2.5 × 8](https://www.amazon.co.uk/s?k=M2.5+x+8+low+profile+screws) | Speaker chamber, head ≤ Ø4.8 × 1.8 |
 | 6 | [M2 × 8](https://www.amazon.co.uk/s?k=M2+x+8+small+head+machine+screws) | 4 fascia, 2 mic. Use ≤ Ø3.4 heads on the fascia for 0.2 radial clearance. |
 | 6 | [M2 × 6](https://www.amazon.co.uk/s?k=M2+6mm+low+profile+screws) | Two each for the amp, mic board and port cover. General M2 head ≤ Ø3.8 × 1.5. |
 | 2 | [NBK SETS-#4-40-1/4](https://www.nbk1560.com/en/products/specialscrew/nedzicom/hexalobularscrew/SETS%28INCH%29/SETS-%EF%BC%834-40/SETS-%EF%BC%834-40-1_4/?SelectedLanguage=en) | Stainless #4-40 UNC × ¼″, head Ø5.99 × 0.61, size 5 hexalobular drive. Replace the screws bundled with the extension. Check the [socket fit](#rear-usb-c-power). |
-| 12 + 2 + 8 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
+| 12 + 2 + 12 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
 | 1 set | [Compliant foam sheet](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Cut to [A4 gasket pattern](cad/solidcraft/fit/service/gaskets.svg). Select stock by compressed thickness. |
 | 1 ring | [Closed-cell foam](https://www.amazon.co.uk/s?k=closed+cell+foam+sheet+1mm) | Cut the chamber gasket from the [template](cad/solidcraft/fit/service/gaskets.svg), Ø44.4 outside, Ø41.2 inside. Installed gap 0.8 mm. Include this ring in the foam set above. |
 | Small amount | [Electronics-grade neutral-cure silicone](https://www.amazon.co.uk/s?k=electronics+neutral+cure+removable+silicone+sealant) | Seal around both insulated wires at the chamber roof. Confirm compatibility before application. |
-| 7 rigid + 2 flexible | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) and [TPU](https://www.amazon.co.uk/s?k=black+flexible+TPU+filament) | [Individual STLs](cad/solidcraft/fit/service/print). The rear flat is part of the sleeve. Excludes the three samples. |
+| 11 parts | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) | [Individual STLs](cad/solidcraft/fit/service/print) including the four feet. Excludes three test pieces. |
 
-The [fastener check](cad/solidcraft/fit/service/fasteners.json) pairs **32 screws** with **22 inserts**, eight display posts and two assumed socket threads. See the [hardware inventory](cad/solidcraft/fit/service/hardware.json). Two M2 inserts go in the sleeve ledges behind the cover.
+The [fastener check](cad/solidcraft/fit/service/fasteners.json) pairs **36 screws** with **26 inserts**, eight display posts and two assumed socket threads. See the [hardware inventory](cad/solidcraft/fit/service/hardware.json). Two M2 inserts go in the sleeve ledges behind the cover. Each foot uses one of the twelve M3 inserts. Check the chosen 5 mm long insert against the Ø4.2 mm pilot on the [fit coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl). Allow spares for testing. The [Lightning Piggy M4 inserts](https://github.com/BenGWeeks/lightning-piggy-model/blob/main/BOM.md) are too large for these seats.
 
 The [speaker chamber](cad/solidcraft/fit/service/print/Speaker-chamber.stl) replaces the earlier flat bridge. Print the matching [audio hatch](cad/solidcraft/fit/service/print/Audio-hatch.stl) with 51.8 mm post spacing. See the [section view](renders/Nodie-B-speaker-section.png) and [assembly order](cad/solidcraft/fit/service/README.md#speaker-and-microphone).
 

@@ -139,14 +139,101 @@ WIRE_XY = (14, 70)
 WIRE_R = 2.1
 
 
-FRONT_FEET = [(-36, 20), (36, 20)]
-# A sphere trimmed by the desk gives a true circle regardless of screen pitch.
+# Desk coordinates, as seen from the screen. Each pair of unequal pins
+# has a different centre distance, invariant under rotation of the foot.
+FEET = {
+    "FL": (-36, 20, 52),
+    "FR": (36, 20, 80),
+    "RL": (-32, 70, 112),
+    "RR": (32, 70, 165),
+}
 DOME_Y = 45
 DOME_R = math.hypot(54, 94 - DOME_Y)
-FLAT_R = 8
-DESK_Z = -math.sqrt(DOME_R**2 - FLAT_R**2) - (DOME_Y - PIVOT) * math.sin(
-    math.radians(TILT)
-)
+DESK_Z = -DOME_R - (DOME_Y - PIVOT) * math.sin(math.radians(TILT)) - 1.5
+SEAT_HEIGHT = 8.0
+
+
+def keys(angle):
+    a = math.radians(angle)
+    return [(5.35, 0, 1.65), (5.35 * math.cos(a), 5.35 * math.sin(a), 1.15)]
+
+
+def label(code):
+    # Recess simple stroke letters into the sole, clear of the screw recess.
+    strokes = {
+        "F": [
+            (0, 0),
+            (0.5, 0),
+            (0.5, 1),
+            (1.6, 1),
+            (1.6, 1.5),
+            (0.5, 1.5),
+            (0.5, 2.1),
+            (1.8, 2.1),
+            (1.8, 2.6),
+            (0, 2.6),
+        ],
+        "L": [(0, 0), (1.8, 0), (1.8, 0.5), (0.5, 0.5), (0.5, 2.6), (0, 2.6)],
+        "R": [
+            (0, 0),
+            (0.5, 0),
+            (0.5, 0.95),
+            (0.8, 0.95),
+            (1.35, 0),
+            (1.95, 0),
+            (1.35, 1.02),
+            (1.8, 1.4),
+            (1.8, 2.25),
+            (1.45, 2.6),
+            (0, 2.6),
+        ],
+    }
+    for i, letter in enumerate(code):
+        w = cq.Workplane("XY").polyline(strokes[letter]).close()
+        if letter == "R":
+            w = w.moveTo(0.5, 1.45).rect(0.8, 0.65, centered=False)
+        yield (
+            w.extrude(0.7).val().translate((-2.15 + i * 2.45, 3.85, -0.1)).mirror("YZ")
+        )
+
+
+def mount_feet(wall, exterior):
+    # Vertical assembly. The cylindrical land takes the clamp load. Trim
+    # against the curved skin with clearance so the skirt never sets the angle.
+    up = (0, -math.sin(math.radians(TILT)), math.cos(math.radians(TILT)))
+    inside = exterior.translate(delta(OR, up, 0.6))
+    clearance = exterior.translate(delta(OR, up, -0.35))
+    for code, (x, y, angle) in FEET.items():
+
+        def at(dx=0, dy=0, h=SEAT_HEIGHT):
+            return screen((x + dx, y + dy, DESK_Z + h))
+
+        name = "foot " + code
+        boss = tube(at(), 8.4, 20, up).cut(inside)
+        wall = wall.fuse(boss)
+        wall = socket(wall, name, at(), up, 3, "case")
+        # M3 x 10, 4.6 mm in brass with the head recessed 0.7 mm.
+        bolt(name, at(h=2.6), up, 3, 10, "feet")
+        foot = cq.Solid.makeSphere(12.5, at(h=10), angleDegrees1=-90)
+        foot = foot.cut(clearance, tube(at(), 8.75, 20, up))
+        foot = foot.cut(
+            tube(at(h=-4), 18, 4, up),
+            tube(at(h=-1), 3.25, 3.6, up),
+            tube(at(h=2.5), 1.7, 7, up),
+        )
+        for dx, dy, r in keys(angle):
+            wall = wall.cut(tube(at(dx, dy, 7.9), r + 0.25, 2.9, up))
+            pin = tube(at(dx, dy, 7.8), r, 2.1, up)
+            tip = cq.Solid.makeCone(r, r - 0.35, 0.35, at(dx, dy, 9.9), up)
+            foot = foot.fuse(pin, tip)
+        for mark in label(code):
+            # Both marks are read from underneath with the grille at the top.
+            foot = foot.cut(pitch(mark.translate((x, y, DESK_Z)), TILT))
+            wall = wall.cut(
+                pitch(mark.translate((x, y - 10.3, DESK_Z + SEAT_HEIGHT)), TILT)
+            )
+        put("Foot " + code, foot, "feet")
+    return wall
 
 
 def grille_centres():
@@ -177,7 +264,6 @@ def grille_bore(x, y):
 
 def shell():
     # Two tangent arcs all the way round. The rear arc is centred on the axis.
-    # Join ahead of the Ø16 flat so the cut lies entirely on the sphere.
     join = 41
     radial = math.sqrt(DOME_R**2 - (join - DOME_Y) ** 2)
     dx, dy = 70 - radial, 12.48 - join
@@ -189,7 +275,6 @@ def shell():
     wall = spin(
         [(70, 12.48), shoulder, dome, (51.9, 94), (51.9, 90), (66.5, 52.64, 67, 12.48)]
     )
-    below = pitch(block(-90, -20, DESK_Z - 20, 180, 140, 20), TILT)
     for a in (45, 135, 225, 315):
         wall = wall.fuse(rotate(block(66.65, 19, -5, 3.3, 11, 10), a))
         wall = wall.cut(
@@ -206,33 +291,12 @@ def shell():
         wall = socket(wall, "hatch " + str(i), (x, 90.5, z), NY, 3, "case", 7)
     # Duct mouths terminate below the sliding rear assembly.
     duct = block(-19, 49, -73, 38, 40.8, 26.75).intersect(exterior)
-    wall = wall.fuse(duct).clean().cut(below, sound_passage())
+    wall = wall.fuse(duct).clean().cut(sound_passage())
     holes = [grille_bore(x, y) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)
     wall = wall.fuse(mic).cut(tube((0, 67, 47), 2.4, 31, Z))
-    # Stem passes through the curved seat. Tapered TPU barb pulls through.
-    for i, (x, y) in enumerate(FRONT_FEET, 1):
-        c = screen((x, y, DESK_Z + 10))
-        r = math.hypot(c[0], c[2])
-        d = (-c[0] / r, 0, -c[2] / r)
-        start = delta(c, d, -6)
-        seat = cq.Solid.makeSphere(12.5, c, angleDegrees1=-90).cut(exterior)
-        # First shell crossing along the radial centreline.
-        axis = cq.Edge.makeLine(start, delta(start, d, 33))
-        v = axis.intersect(wall).Vertices()
-        ds = sorted(math.dist(q.toTuple(), start) for q in v)
-        print("foot", i, ds, flush=True)
-        assert len(ds) >= 2
-        inside = ds[1]
-        barb = delta(start, d, inside + 0.55)
-        seat = seat.fuse(
-            tube(delta(start, d, ds[0] - 2), 3, inside - ds[0] + 2.65, d),
-            cq.Solid.makeCone(4.65, 2.55, 3.3, barb, d),
-        )
-        wall = wall.cut(tube(start, 3.25, inside + 1.1, d))
-        sole = pitch(seat).cut(block(-90, -20, DESK_Z - 16, 180, 150, 16))
-        put("Foot " + str(i), pitch(sole, TILT), "feet")
+    wall = mount_feet(wall, exterior)
     from panel import fit_cover
 
     put("Sleeve", fit_cover(wall, exterior), "case")

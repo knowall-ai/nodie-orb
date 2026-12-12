@@ -78,7 +78,7 @@ def audit(edition, display):
         family = name.split()[1]
         engagement[family] = min(depth, engagement.get(family, depth))
     assert not threads, threads
-    assert len(screws) == 32
+    assert len(screws) == 36
     return {
         "screws": len(screws),
         "receivers": dict(sorted(counts.items())),
