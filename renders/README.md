@@ -4,6 +4,7 @@ The current [STEP](../cad/solidcraft/fit/service/Nodie-B-access.step) and [Solid
 
 | View | Details |
 |---|---|
+| [GitHub social preview](Nodie-social-preview.png) | The 1280 × 640 card uses the [studio render](Nodie-access-B-studio.png), KnowAll AI mark and luminous green lettering. If the image changes, upload the new PNG under Settings → General → Social preview. |
 | [Labelled side cutaway](Nodie-B-cutaway.png) | The near wall and part of the speaker chamber are cut away to reveal the driver. The internal power route is highlighted in orange. |
 | [Mounted on the Pi](Nodie-Pi5-cooler.png) and [cooler alone](SC1148-reference.png) | The drawing-based heatsink, blower and pin locations. The fan lead, latch ends and pads are omitted. |
 | [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, four keyed feet and audio parts. The assembly leans back 5° on the desk. |
