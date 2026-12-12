@@ -4,6 +4,22 @@ The same plates serve the Pi 5 alone and the [optional AI HAT+ 2](../../cad/soli
 
 **Check the printer first.** These files assume an Original Prusa i3 MK3S+ with a **0.4 mm hardened nozzle** and 1.75 mm Prusament PETG Carbon Fiber. Check the fitted nozzle and use a textured or satin sheet as described in [Prusa’s material guide](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/). If your setup differs, open the 3MF as a project and slice it with your own settings.
 
+## Print all eleven parts in one or two jobs
+
+After checking the fit samples, choose **one** layout below for a complete set. These projects omit the three test pieces. If you already have the speaker chamber and mic saddle from plate 00, you can remove those two objects before slicing.
+
+| Layout | Open as a PrusaSlicer project | Normal time | PETG-CF |
+|---|---|---:|---:|
+| One plate | [All eleven parts](compact/Nodie-One-Plate.3mf) | 29 h 42 m | 367.48 g |
+| Two plates, A | [Sleeve and clamp](compact/Nodie-Two-Plates-A.3mf) | 14 h 15 m | 194.03 g |
+| Two plates, B | [Fascia, hatch, cover, chamber, mic saddle and four feet](compact/Nodie-Two-Plates-B.3mf) | 9 h 13 m | 125.82 g |
+
+**For the cleanest finish, use A and B.** Both rings lie flat and only the sleeve needs supports. Plate A places the two parts diagonally and omits the skirt to keep the toolpaths inside the bed. The sleeve retains its 3 mm brim and five support blockers.
+
+**For one continuous print**, the speaker chamber sits inside the sleeve. The fascia and clamp stand on edge with 5 mm brims and snug supports. The taller ring reaches 140 mm. This orientation increases the risk of wobble, support marks and uneven gasket seats. Inspect the first layer, remove supports carefully and check both rings for flatness before assembly.
+
+Keep the saved arrangement and print by layer. Auto-arranging or printing objects sequentially can spoil these clearances. PrusaSlicer 2.9.4 sliced all three projects without reporting toolpath conflicts. The estimates are from the slicer. These layouts still need a physical print test. The SD archive below contains the original four jobs.
+
 ## Start with the fit plate
 
 1. [Download the four SD-card files](Nodie-B-MK3S-PETG-CF-SD.zip). Extract to a fresh folder, preview in PrusaSlicer and copy to the SD card. Use the matching fascia, clamp, sleeve, feet and [seam gasket](../../cad/solidcraft/fit/service/gaskets.svg) together.
