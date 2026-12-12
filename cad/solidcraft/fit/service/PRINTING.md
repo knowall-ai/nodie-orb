@@ -1,5 +1,7 @@
 # Printing Design B with minimal supports
 
+For the ported case, see the [MK3S+ PrusaSlicer projects and SD-card files](../../../../print/MK3S/README.md). Check the nozzle and material before using the pre-sliced files.
+
 **Keep the orientation in the [current STLs](print).** Put the small rear rim of the sleeve on the bed with the wide display end facing up. Add a 3 mm brim around the rear rim. The 140 mm front fascia is slightly narrower than the curved sleeve, which reaches about 143 mm across. Check bed clearance in the slicer.
 
 Both sleeves triggered long bridge and floating anchor warnings with supports disabled. The main areas to inspect are the port roofs, inside mounting bosses, speaker duct and microphone inlet. For a clean finish inspect every support interface in the preview. Keep contacts off the curved outer wall where possible. Make sure supports can be removed through an open end or a window. A build-plate-only rule can miss the roofs of openings.

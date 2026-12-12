@@ -21,6 +21,8 @@ The 140 mm front face leans back **5°** on three removable feet with **72 mm** 
 
 **Digital prototype.** Start with the [print and support guide](cad/solidcraft/fit/service/PRINTING.md) and [assembly order](cad/solidcraft/fit/service/README.md#close-and-service). Tighten the cable clamp before attaching it to the hatch. Physical fit, cooling, sound and stability still need testing.
 
+**Prusa MK3S+** · [PrusaSlicer projects and SD-card files](print/MK3S/README.md) for the ported case with a 0.4 mm hardened nozzle. Start with the fit plate before printing the case. The three flexible feet have their own project.
+
 ### Port access with the case closed
 
 Both studio views show the **same ported enclosure**. The camera looks almost straight at the assembled screen, so the rear foot and top openings are hidden. The exploded view looks down from the side and lays the parts out along the screen axis.
