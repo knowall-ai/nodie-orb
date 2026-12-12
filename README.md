@@ -18,25 +18,24 @@ The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service
 
 [Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
-### Exploded views with the optional AI HAT+ 2
+### Exploded view with the optional AI HAT+ 2
 
-[![Optional Raspberry Pi AI HAT+ 2 above the Active Cooler with audio leads running from the stacking header to the hatch disconnect, microphone, amplifier and speaker](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
+[![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
 
-**Fit study only.** The optional board sits above the Pi 5 Active Cooler. This layout uses a centred USB-C socket and a flat-sided speaker chamber. It needs 8 mm more depth at the rear. The current shell is shown for orientation while the deeper version awaits modelling and testing.
+- **Power** — Follow the purple USB-C extension from the right-angle plug on the Pi 5 to the female socket on the rear hatch. It bypasses the HAT and the audio connector.
+- **Audio** — Green runs from the GPIO header to the hatch disconnect. Blue continues to the microphone and yellow to the amplifier. The orange pair connects the amplifier to the speaker.
 
-[![Proposed GPIO audio connection above the optional AI HAT+ 2, with separate microphone and amplifier leads](renders/Nodie-optional-HAT-audio.png)](renders/Nodie-optional-HAT-audio.png)
+The USB-C, microphone and amplifier cables pass through the hollow body. The side wall is cut away in the image so you can follow them. The exploded lengths are illustrative. For the installed layout, see the [USB-C cutaway](#how-the-usb-c-power-lead-connects) and [audio harness checks](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing).
 
-Check the exposed stacking pins against the chosen audio socket before assembly. The diagram omits the PCIe ribbon for clarity. [Pin assignments](INSTALLATION.md#3-design-b-audio-bench-test) · [Harness STEP and clearance checks](cad/solidcraft/fit/service/AUDIO.md)
+**Optional HAT fit study.** The AI HAT+ 2 sits above the Active Cooler. The proposed audio plug uses the stacking header. Check the exposed pin length before assembly. This layout needs 8 mm more rear depth, a centred USB-C socket and a flat-sided speaker chamber. The illustration uses the current shell for orientation and omits the PCIe ribbon. The deeper shell still needs modelling and testing.
+
+[![Optional AI HAT+ 2 cutaway showing the Pi, Active Cooler, HAT and orange USB-C extension. The gap marks the proposed 8 mm increase in shell depth.](renders/Nodie-optional-HAT-cutaway.png)](renders/Nodie-optional-HAT-cutaway.png)
+
+[HAT audio detail](renders/Nodie-optional-HAT-audio.png) · [Pin assignments](INSTALLATION.md#3-design-b-audio-bench-test)
 
 ### Standard Pi 5 build
 
-The current print files use an offset USB-C socket and a round speaker chamber. The following cutaways and detail views show that layout. The audio plug connects directly to the Pi header.
-
-[![Pi 5 assembly with colour-coded audio leads and the hatch disconnect separated](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
-
-**Follow the audio wiring.** Green runs from GPIO to the hatch disconnect. Blue continues to the microphone and yellow to the amplifier. Orange shows the speaker pair. The leads are spread out for clarity in both exploded views. [See the assembled harness and fit checks](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing).
-
-[![Direct GPIO audio connection on the Pi 5 without an AI board](renders/Nodie-audio-exploded.png)](renders/Nodie-audio-exploded.png)
+Both standard cutaways below show the Pi 5 without the HAT. The current print files use an offset USB-C socket and a round speaker chamber. The audio plug connects directly to the Pi header. [Standard assembly](renders/Nodie-access-B-studio-exploded.png) · [Pi audio detail](renders/Nodie-audio-exploded.png)
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
@@ -72,7 +71,7 @@ The cutaway keeps the rear hatch in place so you can see how the socket mounts. 
 
 ### Speaker and microphone
 
-The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve.
+The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve. A [foam duct seal](BOM.md#speaker-duct-seal) closes the gap between the speaker shelf and the passage to keep sound directed towards the grille. [Pre-cut foam and a four-ring trial](BOM.md#four-ring-trial).
 
 [![Speaker section and circular grille](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
 

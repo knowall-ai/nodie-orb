@@ -10,7 +10,7 @@ from pose import PIVOT, TILT
 from .preview_lead import SNAPSHOT
 
 
-def cut_solid(name, vertices, triangles, plane, direction):
+def cut_solid(name, vertices, triangles, plane, direction, window=False, split=False):
     """Weld coincident CAD face seams, then trim and cap the solid in mm."""
     import manifold3d as md
     import numpy as np
@@ -21,17 +21,33 @@ def cut_solid(name, vertices, triangles, plane, direction):
     if solid.status() != md.Error.NoError:
         raise ValueError(f"{name} is not a closed mesh: {solid.status()}")
     trimmed = solid.trim_by_plane((direction, 0, 0), plane * direction)
+    window_half_height = 42
+    if window:
+        # Open just the near side between the upper and lower shoulders.
+        # Keep the original sleeve mesh for the wire clearance check.
+        for sign in (1, -1):
+            trimmed = trimmed + solid.trim_by_plane((0, 0, sign), window_half_height)
     if name == "Sleeve" and direction == 1:
         # Retain a continuous floor under the feet and the rear screw bosses.
         trimmed = trimmed + solid.trim_by_plane((0, 0, -1), 51)
         trimmed = trimmed + solid.trim_by_plane((0, 1, 0), 84)
     if name == "Clamp" and direction == 1:
         trimmed = trimmed + solid.trim_by_plane((0, -1, 0), -19)
+    if split:
+        # Same open 8 mm join as the audio_fit.assembly("hat") study.
+        fore = trimmed.trim_by_plane((0, -1, 0), -52)
+        aft = trimmed.trim_by_plane((0, 1, 0), 52)
+        trimmed = fore + aft.translate((0, 8, 0))
     if trimmed.status() != md.Error.NoError or trimmed.volume() <= 0:
         raise ValueError(f"Invalid section through {name}")
     mesh = trimmed.to_mesh64()
     points, faces = mesh.vert_properties[:, :3], mesh.tri_verts
     cut = np.all(abs(points[faces, 0] - plane) < 1e-6, axis=1)
+    if split:
+        for station in (52, 60):
+            cut |= np.all(abs(points[faces, 1] - station) < 1e-6, axis=1)
+    if window:
+        cut |= np.all(abs(abs(points[faces, 2]) - window_half_height) < 1e-6, axis=1)
     if name == "Sleeve" and direction == 1:
         cut |= np.all(abs(points[faces, 2] + 51) < 1e-6, axis=1)
         cut |= np.all(abs(points[faces, 1] - 84) < 1e-6, axis=1)
@@ -117,7 +133,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "mic": (174, 68, 48),
         "amp": (139, 82, 0),
         "speaker": (201 if args.studio else 192, 67, -30),
-        "cable": (257 if args.studio else 250, 80, 0),
+        "cable": ((257 if args.hat else 267) if args.studio else 250, 80, 0),
         "rear": (298, 92, 0),
     }
     if args.hat:
@@ -137,16 +153,19 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         for name, (v, t) in study["hat"].items():
             data["HAT " + name] = ["hat", v, t]
             palette["HAT " + name] = materials.get(name, inside)
+    wired = args.studio and args.exploded
+    if wired or args.cutaway or args.section:
+        section_face = material("Cut polymer", (0.26, 0.31, 0.36), 0.68)
     if args.cutaway or args.section:
         import bpy
-
-        section_face = material("Cut polymer", (0.26, 0.31, 0.36), 0.68)
 
         # Use the same estimated extension as the power diagram.
         lead = a
         if "Screw entry 1 M3x6" in data:
             lead = json.loads((folder / SNAPSHOT).read_text())
             data["USB power plug"] = ["lead", *lead["plug"]]
+        if args.hat:
+            lead["wire"] = study["wire"]
         orange = material("Power route", (1, 0.18, 0.018), 0.36)
         line = bpy.data.curves.new("Adapter jacket", "CURVE")
         line.dimensions = "3D"
@@ -165,6 +184,13 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         palette["USB socket housing"] = orange
 
     for name, (group, v, t) in data.items():
+        if args.hat and args.cutaway:
+            if name.startswith("Screw board"):
+                continue
+            if group in ("rear", "mic", "cable", "speaker", "amp") or name.startswith(
+                ("Insert hatch", "Insert foot R", "Foot R", "Screw foot R")
+            ):
+                v = [(x, y + 8, z) for x, y, z in v]
         # The amplifier mounts on the removed half of the hatch.
         if args.section and (group == "amp" or name.startswith("Insert amp")):
             continue
@@ -194,6 +220,15 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         if group == "cooler" and name.startswith(("Pin", "Spring")):
             m = metal if name.startswith("Spring") else grey
         caps = []
+        if wired and name == "Sleeve":
+            v, t, caps = cut_solid(name, v, t, 0, -1, window=True)
+        if wired and name in (
+            "Insert hatch 2",
+            "Insert hatch 3",
+            "Insert cover 0",
+            "Insert cover 1",
+        ):
+            continue
         profile = args.section and (
             group in ("case", "cover", "lock")
             or name in ("Audio hatch", "Speaker chamber", "Chamber gasket", "Duct seal")
@@ -211,7 +246,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             if max(distances) <= 0:
                 continue
             if min(distances) < 0:
-                v, t, caps = cut_solid(name, v, t, plane, direction)
+                v, t, caps = cut_solid(
+                    name, v, t, plane, direction, split=args.hat and name == "Sleeve"
+                )
         ob = obj(name, [(x / 100, y / 100, z / 100) for x, y, z in v], t, m)
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(32))

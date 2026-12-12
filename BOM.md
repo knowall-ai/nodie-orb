@@ -85,10 +85,30 @@ Dimensions in mm. Lengths measured under the head. These are nominal CAD sizes. 
 | 6 | [M2 × 6](https://www.amazon.co.uk/s?k=M2+6mm+low+profile+screws) | Two each for the amp, mic board and port cover. General M2 head ≤ Ø3.8 × 1.5. |
 | 2 | [M3 × 6 slotted pan head, The Pi Hut 105066](https://thepihut.com/products/m3-6mm-slotted-pan-head-screws) · [Amazon UK search](https://www.amazon.co.uk/s?k=BS4183+M3+x+6+slotted+pan+head+machine+screws) | Rear USB-C socket. [BS 4183 slotted pan head](https://www.tfgusa.com/wp-content/uploads/2023/11/Machinerys-Handbook.pdf#page=1679), Ø6 × 1.8 maximum. Check the actual thread depth and screw head. Taller heads may block the power plug. |
 | 12 + 2 + 12 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
-| 1 set | [Compliant foam sheet](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Cut to [A4 gasket pattern](cad/solidcraft/fit/service/gaskets.svg). Select stock by compressed thickness. |
+| 1 set | [Compliant foam sheet](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Use the [A4 gasket pattern](cad/solidcraft/fit/service/gaskets.svg) or [order pre-cut rings](#speaker-duct-seal). Select stock by compressed thickness. |
 | 1 ring | [Closed-cell foam](https://www.amazon.co.uk/s?k=closed+cell+foam+sheet+1mm) | Cut the chamber gasket from the [template](cad/solidcraft/fit/service/gaskets.svg), Ø44.4 outside, Ø41.2 inside. Installed gap 0.8 mm. Include this ring in the foam set above. |
 | Small amount | [Electronics-grade neutral-cure silicone, ASI 388](https://www.amazon.co.uk/dp/B0063U2RT8) | Seal around both insulated wires at the chamber roof. Confirm compatibility before application. |
 | 11 parts | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) · [Amazon UK search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | [Individual STLs](cad/solidcraft/fit/service/print) including the four feet. Excludes three test pieces. |
+
+### Speaker duct seal
+
+This thin ring seals the underside of the speaker shelf to the sound passage. Include it in the foam set above. The larger chamber gasket sits on the opposite face.
+
+**To avoid hand-cutting**, request a quote from [Advanced Seals & Gaskets](https://advancedseals.co.uk/products/sulphur-free-epdm-sponge-rubber-washers/) or [AK Rubber](https://akrubber.co.uk/product/foam-washers/) for a soft closed-cell washer. Specify **36 mm outside diameter, 32 mm inside diameter and 0.75 mm installed thickness**. A 1 mm foam sample would need to compress by 25%. Confirm the closing force, tolerances, minimum quantity and price with the supplier. The [dimensioned parts list](cad/solidcraft/fit/service/gasket-sizes.csv) and [full-size template](cad/solidcraft/fit/service/gaskets.svg) cover all six rings and the magnet pad. Ask the supplier to confirm the narrow sections and appropriate sheet grades.
+
+**Stock alternative for testing only.** [RS PRO 255-6557](https://uk.rs-online.com/web/p/gaskets-o-rings/2556557) is a round-section fluoroelastomer O-ring, 34 mm ID × 1 mm section (36 mm OD). The current faces overlap by only 1 mm at the narrowest point and have no locating groove. The solid ring could roll during insertion or prevent the hatch seating. Keep the flat foam design until a retaining feature and compression have been tested. No off-the-shelf equivalent to the specified flat foam ring has been verified.
+
+### Four-ring trial
+
+The [standard set](cad/solidcraft/fit/service/gasket-sizes.csv) has six rings. To reduce handling, ask the supplier to quote the [four-ring trial set](cad/solidcraft/fit/service/gasket-trial.csv) separately. Both sets still need the magnet pad and a seal around the speaker wires. Use one set per build.
+
+- Retain the display, microphone and duct rings. The display ring cushions the metal rim. The other two isolate the microphone inlet and speaker outlet.
+- Try one **44.4 mm OD × 34 mm ID** flat foam washer in place of the separate driver and chamber rings. Both sit on the same shelf. The [STEP check](cad/solidcraft/fit/service/gasket_check.py) verifies the nominal installed envelope. The two contact zones have different heights. For example, 1.2 mm soft foam would compress about 17% under the driver and 33% under the cup. Check the material and actual driver before choosing stock.
+- Dry-fit without the outer seam ring. The shoulder and four side screws locate the two parts. Expect the 0.48 mm seam to remain visible. Refit the ring if the joint moves, clicks, leaks light or buzzes. Do not tighten the screws to close the gap.
+
+Try the washer on the speaker test piece. Confirm that both cup ears seat, the driver stays put under light magnet-pad pressure and the foam clears the cone and solder tabs. Check for even contact around both rims, then listen for leaks and buzz during playback. Revert to the two separate rings if either rim fails to seal. The STEP and print files retain the original design. The trial has no physical validation yet.
+
+### Assembly checks
 
 The [fastener check](cad/solidcraft/fit/service/fasteners.json) pairs **36 screws** with **26 inserts**, eight display posts and two assumed socket threads. See the [hardware inventory](cad/solidcraft/fit/service/hardware.json). Two M2 inserts go in the sleeve ledges behind the cover. Each foot uses one of the twelve M3 inserts. Check the chosen 5 mm long insert against the Ø4.2 mm pilot on the [fit coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl). Allow spares for testing. The [Lightning Piggy M4 inserts](https://github.com/BenGWeeks/lightning-piggy-model/blob/main/BOM.md) are too large for these seats.
 

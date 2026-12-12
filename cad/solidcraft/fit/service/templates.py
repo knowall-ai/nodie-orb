@@ -1,6 +1,8 @@
 """Small preflight print and a 1:1 sheet-cutting template, all mm."""
 
-from enclosure import FEET, block, keys, tube, Z, Path
+import csv
+
+from enclosure import FEET, Path, Z, block, keys, tube
 from export import write_stl
 
 if __name__ == "__main__":
@@ -22,6 +24,10 @@ if __name__ == "__main__":
         '<g fill="none" stroke="black" stroke-width=".12">',
     ]
     labels = []
+    sizes = [
+        ["Part", "Qty", "OD mm", "ID mm", "Installed gap mm", "Notes"],
+    ]
+    trial = [sizes[0]]
     for x, y, od, id_, t, title in (
         (78, 78, 139.5, 135.6, 0.48, "Seam"),
         (78, 78, 124.8, 120.4, 0.55, "Display"),
@@ -30,6 +36,10 @@ if __name__ == "__main__":
         (169, 182, 44.4, 41.2, 0.8, "Chamber"),
         (104, 229, 6.4, 4.6, 1.87, "MEMS"),
     ):
+        row = [title, 1, od, id_, t, "Confirm uncompressed foam thickness"]
+        sizes.append(row)
+        if title in ("Display", "Duct", "MEMS"):
+            trial.append(row)
         for dia in (od, id_):
             svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
         labels.append(
@@ -39,6 +49,29 @@ if __name__ == "__main__":
                 f"{title} {t} mm",
             )
         )
+    trial.append(
+        [
+            "Driver and chamber",
+            1,
+            44.4,
+            34,
+            "1.0 at driver / 0.8 at cup",
+            "Single flat foam washer for compression trial only",
+        ]
+    )
+    for name, rows in (("gasket-sizes", sizes), ("gasket-trial", trial)):
+        rows.append(
+            [
+                "Magnet pad",
+                1,
+                "",
+                "",
+                "Measure",
+                "14 x 6 mm rectangle. Confirm driver depth and light preload",
+            ]
+        )
+        with Path(name + ".csv").open("w", newline="") as output:
+            csv.writer(output, lineterminator="\n").writerows(rows)
     svg.extend(
         [
             '<rect x="20" y="226" width="14" height="6"/>',

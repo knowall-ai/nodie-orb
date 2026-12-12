@@ -1,4 +1,4 @@
-"""Audio leads in the separated studio assembly. See audio_harness for fit geometry."""
+"""Exploded power and audio wiring. Use audio_harness and preview_lead for fit studies."""
 
 import json
 import math
@@ -6,9 +6,12 @@ from pathlib import Path
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+from .preview_lead import SNAPSHOT
 
 
-def add_audio(hat, obj, material):
+def add_wiring(hat, snapshots, obj, material):
     bpy.context.view_layer.update()
     scene = bpy.context.scene
     camera = scene.camera
@@ -42,6 +45,8 @@ def add_audio(hat, obj, material):
         bevel = body.modifiers.new("Edge", "BEVEL")
         bevel.width, bevel.segments = 0.004, 3
 
+    leads = []
+
     def cable(name, mat, radius, pts):
         line = bpy.data.curves.new(name, "CURVE")
         line.dimensions = "3D"
@@ -55,6 +60,7 @@ def add_audio(hat, obj, material):
         lead = bpy.data.objects.new(name, line)
         scene.collection.objects.link(lead)
         line.materials.append(mat)
+        leads.append(lead)
 
     for name, mat, parent in [
         ("GPIO socket", plug, board),
@@ -62,11 +68,47 @@ def add_audio(hat, obj, material):
         ("Mic solder row", mic, "6049"),
         ("Amp solder row", amp, "amp"),
     ]:
-        part(name, mat, bpy.data.objects[parent].matrix_world)
+        transform = bpy.data.objects[parent].matrix_world
+        # The trial harness STEP moves the rear boards 8 mm deeper. The
+        # exploded layout independently positions the mic and amplifier.
+        if hat and parent in ("6049", "amp"):
+            transform = transform @ Matrix.Translation((0, -0.08, 0))
+        part(name, mat, transform)
+
+    # Use the cutaway's right-angle male moulding on the Pi, even when the
+    # GPIO socket is on the optional HAT. The female end moves with the hatch
+    # layout. Connect to the actual rear face of its strain relief.
+    lead = json.loads((snapshots / SNAPSHOT).read_text())
+    power = material("USB-C extension", (0.51, 0.17, 0.95), 0.38)
+    data["USB-C right-angle plug"] = lead["plug"]
+    part("USB-C right-angle plug", power, bpy.data.objects["Board"].matrix_world)
+    housing = "USB socket housing"
+    lo, hi = (Vector(bpy.data.objects[housing].bound_box[k]) * 100 for k in (0, 6))
+    mid = (lo + hi) / 2
+    cable(
+        "USB-C power",
+        power,
+        2.5,
+        [
+            pin("Board", -11, 28.84, 36.2),
+            pin("Board", *lead["wire"][0]),
+            pin("Board", -2, 28.84, 36.2),
+            guide(439 if hat else 475, 214 if hat else 205, 10.8),
+            guide(554, 196, 11.25),
+            pin("Sleeve", 0, 0, 19),
+            pin("Sleeve", 0, 50, 15),
+            pin("Sleeve", 0, 95, 12),
+            guide(857 if hat else 822, 193, 12.98 if hat else 12.79),
+            guide(902 if hat else 866, 144, 13.2),
+            guide(964 if hat else 938, 141, 13.35),
+            pin(housing, mid.x, lo.y - 10, mid.z),
+            pin(housing, mid.x, lo.y, mid.z),
+        ],
+    )
 
     # Rotate the inline connector so the halves face one another horizontally.
-    x, y = (590, 421) if hat else (526, 436)
-    centre = guide(x, y, 10.7)
+    x, y = (590, 378) if hat else (523, 392)
+    centre = guide(x, y, 11.1)
     for side, name in [(-1, "Disconnect Pi"), (1, "Disconnect rear")]:
         anchor = Vector((36.5, 54.5 + 8 * hat, -16 + 4 * side)) / 100
         transform = Matrix.Translation(
@@ -82,8 +124,8 @@ def add_audio(hat, obj, material):
         1.85,
         [
             start,
-            guide(594 if hat else 460, 370 if hat else 400, 10.86),
-            guide(x - 53, y - 10, 10.7),
+            guide(585 if hat else 455, 351 if hat else 379, 11.15),
+            guide(x - 53, y - 8, 11.1),
             left - Vector((0.09, 0, 0)),
             left,
         ],
@@ -93,14 +135,15 @@ def add_audio(hat, obj, material):
         mic,
         1.45,
         [
-            right - Vector((0, 0, 0.025)),
-            guide(x + 80, y + (10 if hat else 20), 10.7),
-            guide(734, 469 if hat else 494, 10.85),
-            guide(912, 415 if hat else 440, 11.1),
-            guide(982 if hat else 961, 310, 11.8),
-            guide(962 if hat else 937, 144, 12.6),
-            pin("6049", 22, 77.5, 47),
-            pin("6049", 6.8, 77.5, 47),
+            right + Vector((0, 0, 0.025)),
+            guide(x + 56, y - 44, 11.65),
+            pin("Sleeve", -4, 4, 5),
+            pin("Sleeve", -4, 50, 5),
+            pin("Sleeve", 2, 95, 0),
+            guide(837 if hat else 804, 214, 12.44 if hat else 12.11),
+            guide(851 if hat else 818, 152, 12.57),
+            pin("6049", -20, 77.5, 47),
+            pin("6049", -6.8, 77.5, 47),
         ],
     )
     cable(
@@ -108,12 +151,12 @@ def add_audio(hat, obj, material):
         amp,
         1.5,
         [
-            right + Vector((0, 0, 0.025)),
-            guide(x + 80, y + (-2 if hat else 7), 10.7),
-            guide(725, 451 if hat else 477, 10.85),
-            guide(866 if hat else 835, 402 if hat else 430, 11.3),
-            guide(892 if hat else 861, 327, 11.96),
-            guide(884 if hat else 852, 270, 12.23),
+            right - Vector((0, 0, 0.025)),
+            guide(x + 72, y - 30, 11.7),
+            pin("Sleeve", 7, 5, -12),
+            pin("Sleeve", 7, 50, -19),
+            pin("Sleeve", 7, 94, -18),
+            pin("amp", 29, 63, -5.5),
             pin("amp", 29, 76.7, -5.5),
         ],
     )
@@ -131,4 +174,34 @@ def add_audio(hat, obj, material):
             pin("speaker", 14, 70, -33),
         ],
     )
+    check_exploded_paths(leads, snapshots)
     return x, y
+
+
+def check_exploded_paths(leads, snapshots):
+    """Check rendered jackets against the *uncut* sleeve and one another."""
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    _, vertices, faces = json.loads((snapshots / "assembly.json").read_text())[
+        "objects"
+    ]["Sleeve"]
+    transform = bpy.data.objects["Sleeve"].matrix_world
+    surfaces = {
+        "uncut sleeve": BVHTree.FromPolygons(
+            [transform @ (Vector(v) / 100) for v in vertices], faces, all_triangles=True
+        )
+    }
+    for lead in leads:
+        ob = lead.evaluated_get(deps)
+        mesh = ob.to_mesh()
+        try:
+            tree = BVHTree.FromPolygons(
+                [ob.matrix_world @ vert.co for vert in mesh.vertices],
+                [face.vertices[:] for face in mesh.polygons],
+            )
+        finally:
+            ob.to_mesh_clear()
+        for name, surface in surfaces.items():
+            if tree.overlap(surface):
+                raise ValueError(f"{lead.name} intersects {name} in the exploded view")
+        surfaces[lead.name] = tree

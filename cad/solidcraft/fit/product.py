@@ -21,7 +21,7 @@ parser.add_argument("--out", type=Path)
 parser.add_argument(
     "--hat",
     action="store_true",
-    help="Show the optional AI HAT+ 2 in the exploded study",
+    help="Show the optional AI HAT+ 2 in the exploded study or power cutaway",
 )
 parser.add_argument("--snapshots", type=Path, default=Path("/tmp/ndfit/access"))
 parser.add_argument("--angle", type=float, help="Override the view angle in degrees")
@@ -46,8 +46,8 @@ for flag, description in options:
     views.add_argument("--" + flag, action="store_true", help=description)
 args = parser.parse_args()
 mode = next((key for key, _ in options if getattr(args, key)), "front")
-if args.hat and not (args.exploded and args.studio):
-    parser.error("--hat requires --exploded --studio")
+if args.hat and not ((args.exploded and args.studio) or args.cutaway):
+    parser.error("--hat requires --exploded --studio or --cutaway")
 if args.studio and mode not in ("front", "exploded"):
     parser.error("Use --studio on its own or with --exploded")
 if args.angle is not None and mode in ("section", "exploded"):
@@ -82,7 +82,9 @@ if args.angle is None:
 width = args.width or (2600 if args.exploded else 1400)
 height = (round if args.section or args.cooler or args.socket else int)(width * aspect)
 if args.hat:
-    name = "Nodie-optional-HAT-exploded"
+    name = (
+        "Nodie-optional-HAT-cutaway" if args.cutaway else "Nodie-optional-HAT-exploded"
+    )
 out = args.out or RENDERS / (name + ".png")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -435,7 +437,7 @@ if args.studio:
         point_to(camera, (-0.055, 0, -0.041))
 if args.cutaway:
     camera.location = (0, -9, 0.38)
-    camera.data.ortho_scale = 1.99
+    camera.data.ortho_scale = 2.24 if args.hat else 1.99
     point_to(camera, (0, 0, 0))
     softbox("Section", (-1.6, -2, 1.3), (0, 0, 0), (2, 2), 105, (0.89, 0.96, 1))
 if args.section:
@@ -478,10 +480,14 @@ if args.section:
 
     image_output = layer(tree, image_output, width, height)
 if args.studio and args.exploded:
-    from service.exploded_audio import add_audio
+    from service.exploded_audio import add_wiring
     from service.section_labels import exploded_layer
 
-    join = add_audio(args.hat, obj, material)
+    join = add_wiring(args.hat, args.snapshots, obj, material)
     image_output = exploded_layer(tree, image_output, width, height, args.hat, join)
+if args.section or args.cutaway:
+    from service.section_labels import cutaway_key
+
+    image_output = cutaway_key(tree, image_output, width, height, args.hat, args.section)
 tree.links.new(image_output, tree.nodes["Composite"].inputs[0])
 bpy.ops.render.render(write_still=True)

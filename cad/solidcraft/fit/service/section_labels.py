@@ -51,13 +51,14 @@ def exploded_layer(tree, source, width, height, hat, join):
         <g font-weight="bold" fill="#f5f9ff">
         <text x="48" y="58" font-size="24">Nodie Orb</text>
         <text x="48" y="83" fill="#c5d2e3" font-size="13" letter-spacing="1.6">{variant}</text>
-        <text x="48" y="132" font-size="14" letter-spacing="1.3">AUDIO HARNESS</text>
+        <text x="48" y="132" font-size="14" letter-spacing="1.3">POWER &amp; AUDIO</text>
         <path d="M{x - 10} {y} h20" stroke="#f5f9ff" stroke-width="1.6" stroke-dasharray="4 4"/>
         <path d="M{x} {y + 6} v22" stroke="#f5f9ff" stroke-width="1.3"/>
         <text x="{x}" y="{y + 46}" font-size="15" text-anchor="middle">Hatch disconnect</text>"""
     ]
     for i, (label, colour) in enumerate(
         [
+            ("USB-C power", "#c29aff"),
             ("GPIO header", "#b9fa56"),
             ("Microphone", "#48cdff"),
             ("Amplifier input", "#ffce52"),
@@ -70,10 +71,10 @@ def exploded_layer(tree, source, width, height, hat, join):
         )
     if hat:
         items.append("""
-        <text x="329" y="124" font-size="20">Raspberry Pi AI HAT+ 2</text>
-        <rect x="548" y="104" width="94" height="26" rx="5" fill="#c4fa76"/>
-        <text x="595" y="122" text-anchor="middle" fill="#19320e" font-size="13">OPTIONAL</text>
-        <path d="M332 140 H580 V277" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
+        <text x="420" y="115" font-size="16">Raspberry Pi AI HAT+ 2</text>
+        <rect x="420" y="72" width="86" height="24" rx="5" fill="#c4fa76"/>
+        <text x="463" y="89" text-anchor="middle" fill="#19320e" font-size="13">OPTIONAL</text>
+        <path d="M422 129 H580 V188 M580 207 V277" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
         <circle cx="580" cy="277" r="4" fill="#c4fa76" stroke="#152718"/>
         <rect x="650" y="490" width="510" height="40" rx="6" fill="#162436" fill-opacity=".85"/>
         <text x="905" y="515" text-anchor="middle" font-size="15" font-weight="normal" fill="#eff5ff">HAT study requires a deeper shell and a reshaped speaker chamber.</text>""")
@@ -97,3 +98,40 @@ def composite_key(tree, source, items):
     tree.links.new(source, blend.inputs[1])
     tree.links.new(overlay.outputs[0], blend.inputs[2])
     return blend.outputs[0]
+
+
+def cutaway_key(tree, source, width, height, hat, section):
+    """Identify the configuration even when the image is opened on its own."""
+    canvas = "940 630" if section else "840 764"
+    label = "AI HAT+ 2  ·  FIT STUDY" if hat else "STANDARD PI 5  ·  NO HAT"
+    colour = "#c4fa76" if hat else "#f4f8ff"
+    items = [
+        f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
+                viewBox="0 0 {canvas}" font-family="Lato, sans-serif" font-weight="bold">
+        <rect x="22" y="22" width="221" height="34" rx="6" fill="#152336" fill-opacity=".93"/>
+        <text x="132.5" y="44.5" font-size="14" text-anchor="middle" fill="{colour}" letter-spacing=".8">{label}</text>"""
+    ]
+    if hat:
+        # Endpoints on the 840 px reference projection, from rear to front.
+        for name, x, y, right, label_y, ink in (
+            ("8 mm depth study", 353, 130, False, 88, "#b6fa51"),
+            ("USB-C power", 361, 281, False, 308, "#ff782d"),
+            ("AI HAT+ 2", 440, 311, True, 213, "#b6fa51"),
+            ("Raspberry Pi 5", 512, 337, True, 319, "#b6fa51"),
+            ("Active Cooler", 476, 428, True, 438, "#f4f8ff"),
+        ):
+            elbow, end, tx = (647, 666, 676) if right else (161, 145, 135)
+            if name.startswith("8 mm"):
+                elbow, end, tx = 300, 233, 223
+            anchor = "start" if right else "end"
+            d = f"M{x} {y} L{elbow} {label_y} H{end}"
+            items.append(f"""
+            <path d="{d}" fill="none" stroke="#172536" stroke-width="3"/>
+            <path d="{d}" fill="none" stroke="#eef5ff" stroke-width="1.3"/>
+            <circle cx="{x}" cy="{y}" r="4.6" fill="{ink}" stroke="#132135" stroke-width="1.5"/>
+            <text x="{tx}" y="{label_y + 6}" text-anchor="{anchor}" font-size="17" fill="#132135">{name}</text>""")
+        items.append(
+            """<text x="420" y="726" text-anchor="middle" font-size="16" fill="#172536">The gap shows the extra shell depth required for the optional board.</text>"""
+        )
+    items.append("</svg>")
+    return composite_key(tree, source, items)

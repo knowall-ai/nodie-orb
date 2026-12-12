@@ -9,7 +9,7 @@ import json
 import cadquery as cq
 
 import enclosure as e
-from audio_fit import flat_cup, hat_study
+from audio_fit import centre_route, flat_cup, hat_study
 from enclosure import Y, block, tube
 from scene import mesh
 from vendor import CACHE
@@ -61,6 +61,7 @@ if __name__ == "__main__":
     e.rear()
     e.parts["Speaker chamber"] = flat_cup(e.parts["Speaker chamber"])
     payload = {
+        "wire": list(centre_route(8)),
         "hat": {name: mesh(s) for name, s in board().items()},
         "rear": {
             name: [e.groups[name], *mesh(shape)] for name, shape in e.parts.items()

@@ -19,7 +19,7 @@ Read the [print orientation and support guide](PRINTING.md) before slicing. The 
 1. Check the display post depths and the Pi 5 ribbon and power bundle against the [BOM](../../../../BOM.md). Measure the speaker, microphone, cable jacket and moulded connectors. Keep the display film on during dry fitting.
 2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The raised round end duplicates the front-left mount. Fit a spare M3 insert there and trial-fit the FL foot. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
 3. Print one each of Fascia, Clamp, Sleeve-access, Port cover, Audio hatch, Speaker chamber and MEMS saddle in PETG-CF. Use the same spool for FL, FR, RL and RR. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, foot mounts and shelf. Clear supports from all pilot holes and acoustic passages.
-4. Print the [cutting sheet](gaskets.svg) on A4 at actual size. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. Use the revised Ø139.5 / Ø135.6 mm seam gasket. The four M2 fascia pilots now sit on a Ø132.8 mm circle. Use heads up to Ø3.4 × 1.5 mm. The four clamp tabs have 0.35 mm nominal radial clearance in their individual sleeve channels.
+4. For supplier-cut foam, see the [six-ring set and four-ring trial](../../../../BOM.md#four-ring-trial). For hand cutting, print the [cutting sheet](gaskets.svg) on A4 at actual size. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. Use the revised Ø139.5 / Ø135.6 mm seam gasket. The four M2 fascia pilots now sit on a Ø132.8 mm circle. Use heads up to Ø3.4 × 1.5 mm. The four clamp tabs have 0.35 mm nominal radial clearance in their individual sleeve channels.
 5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears, four rear sleeve bosses and four foot seats. M2.5 goes in the two chamber posts. M2 goes in the fascia (4), microphone cradle (2), and amplifier posts (2). Fit two more M2 inserts in the MEMS saddle and two in the sleeve ledges for the cover. Test the cover with two M2 × 6 screws before inserting the Pi.
 
 ## Fastening and feel
@@ -127,6 +127,7 @@ python check.py
 python port_check.py
 python mems.py
 python templates.py
+python gasket_check.py
 python fasteners.py
 python assembly_check.py
 python acoustic_check.py
