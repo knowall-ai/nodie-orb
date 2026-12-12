@@ -1,8 +1,11 @@
-"""Alternative removable Adafruit 6049 carrier, same mounting interface."""
+"""Removable Adafruit 6049 carrier, same mounting interface."""
 
+import json
+from itertools import combinations
+from pathlib import Path
 import vendor
-from check import *
-from export import write_stl
+from vendor import bounds
+from enclosure import OR, X, Y, Z, NZ, block, bolt, build, parts, put, ring, socket, tube
 
 
 def microphone():
@@ -15,11 +18,7 @@ def microphone():
         del vendor.FILES["mems"]
 
 
-def populate():
-    board = microphone()
-    print("microphone bounds", bounds(board), flush=True)
-    for k in ("Mic keeper", "Mic shim", "Mic pad"):
-        del parts[k]
+def saddle():
     adapter = block(-16, 59.8, 33, 32, 3, 10).fuse(block(-8.6, 62, 34, 17.2, 5.6, 7.6))
     for x in (-12.85, 12.85):
         adapter = adapter.cut(tube((x, 59, 38), 1.18, 5))
@@ -31,12 +30,14 @@ def populate():
         bolt("mems " + str(x), (x, 65.1615, 45.92), NZ, 2, 6, "mic")
     put("MEMS saddle", adapter, "mic")
     put("MEMS seal", ring((0, 67.5, 45.93), Z, 3.2, 2.3, 1.87), "mic")
-    return adapter, board
 
 
-def alternate():
+def verify():
+    from check import common, overlap
+    from export import write_stl
+
     build()
-    adapter, board = populate()
+    adapter, board = parts["MEMS saddle"], microphone()
     addon = [k for k in parts if "mems" in k.lower()]
     subjects = {**parts, "6049": board}
     conflicts = []
@@ -70,4 +71,4 @@ def alternate():
 
 
 if __name__ == "__main__":
-    alternate()
+    verify()

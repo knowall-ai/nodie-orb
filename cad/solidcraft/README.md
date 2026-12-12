@@ -1,6 +1,6 @@
 # Nodie Clock-Orb · SolidCraft files
 
-The main README shows the [ported Design B](fit/service/Nodie-B-access.sc) with the [6049 microphone](fit/service/ACCESS.md). The [closed version](fit/service/Nodie-B-service.sc) uses a [USB microphone](fit/service/README.md). These SolidCraft designs contain imported STEP solids. See the [render guide](../../renders/README.md) for the matching images and sources.
+Open [Nodie B](fit/service/Nodie-B-access.sc) for the current build. It contains imported STEP solids including the curved port cover, two feet and the rear flat on the sleeve. See the [build guide](fit/service/README.md) and [render guide](../../renders/README.md).
 
 ## Earlier exterior study
 

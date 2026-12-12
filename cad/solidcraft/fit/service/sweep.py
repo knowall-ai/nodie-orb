@@ -7,7 +7,7 @@ from vendor import CACHE, FILES
 from itertools import combinations
 
 
-def sweep(folder=CACHE, output="sweep-check.json"):
+def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
     objects = json.loads((folder / "assembly.json").read_text())["objects"]
     for k, (v, t) in json.loads((folder / "purchased.json").read_text()).items():
         if k in ("Voice ring", "Active pixels", "Progress arc"):
@@ -25,7 +25,11 @@ def sweep(folder=CACHE, output="sweep-check.json"):
     issues = []
     checks = {}
     for k, (group, v, t) in objects.items():
-        if k.startswith(("Screw hatch", "Screw side")) or group in ("case", "feet"):
+        if k.startswith(("Screw hatch", "Screw side")) or group in (
+            "case",
+            "feet",
+            "cover",
+        ):
             continue
         v = np.asarray(v)
         p = v[np.asarray(t)]

@@ -1,4 +1,8 @@
 {
+  "cover_removed": true,
+  "cover_perimeter_gap_mm": 0.35,
+  "withdrawal_conflicts": [],
+  "insert_tool_diameter_mm": 7,
   "approach_bounds_xyz_mm": {
     "Ethernet": [
       49.6,
@@ -23,38 +27,6 @@
       85.6,
       46.0,
       -13.5
-    ],
-    "HDMI 0": [
-      -18.7,
-      24.5,
-      26.7,
-      -6.7,
-      34.5,
-      83.7
-    ],
-    "HDMI 1": [
-      -5.3,
-      24.5,
-      26.7,
-      6.7,
-      34.5,
-      83.7
-    ],
-    "microSD": [
-      -83.0,
-      24.75,
-      -8.95,
-      -38.6,
-      26.25,
-      2.85
-    ],
-    "Button tool": [
-      -83.0,
-      28.506,
-      5.7,
-      -39.0,
-      30.306,
-      7.5
     ]
   },
   "cooler_hole_centres_xz_mm": [
@@ -68,16 +40,12 @@
     ]
   ],
   "cooler_bore_measured_mm": 3.1,
-  "solid_tests": 21,
+  "solid_tests": 13,
   "intersections": [],
   "proposed_lead_gaps_mm": {
     "Ethernet": 72.39,
     "USB 3 pair": 72.903,
-    "USB 2 pair": 76.173,
-    "HDMI 0": 5.43,
-    "HDMI 1": 18.749,
-    "microSD": 35.659,
-    "Button tool": 31.066
+    "USB 2 pair": 76.173
   },
   "trial_parts": {
     "Power test": {

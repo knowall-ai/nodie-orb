@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pose import TILT, PIVOT, SUPPORTS, screen
+from pose import TILT, PIVOT, screen
 
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 NY, NZ = (0, -1, 0), (0, 0, -1)
@@ -133,12 +133,53 @@ WIRE_XY = (14, 70)
 WIRE_R = 2.1
 
 
+FRONT_FEET = [(-36, 20), (36, 20)]
+DESK_Z = -76
+
+
 def grille_centres():
-    # Symmetric arcs outside the full projected rear foot, in the Ø32 throat.
-    for radius, count, sweep in [(14.55, 16, 102), (11.15, 8, 62.5)]:
+    yield 0, 67
+    for row in range(1, 5):
+        radius, count = 3.6 * row, 6 * row
         for i in range(count):
-            a = math.radians(sweep * (2 * i / (count - 1) - 1))
+            a = math.tau * (i + 0.5 * (row % 2)) / count
             yield radius * math.sin(a), 67 + radius * math.cos(a)
+
+
+def rear_flat():
+    # Fair the lower rear surface into the shell around the outlet field.
+    # Each station follows the round sleeve at the sides and only extends
+    # towards the desk near the centre. The last section shares the bed rim.
+    stations = [
+        (65, 66),
+        (71, 67.1),
+        (77, 68.6),
+        (81, 70.1),
+        (84, 72.2),
+        (87, 73.6),
+        (90, 73.4),
+        (94, 70.2),
+    ]
+    arc = cq.Edge.makeThreePointArc((70, 12.48, 0), (69.5, 52.64, 0), (54, 94, 0))
+    centre = arc.arcCenter()
+    sections = []
+    for y, depth in stations:
+        r = centre.x + math.sqrt(arc.radius() ** 2 - (y - centre.y) ** 2)
+        points = []
+        for i in range(-9, 10):
+            a = math.radians(i * 7)
+            fade = math.cos(math.pi * i / 18) ** 2
+            z = -(r - 0.45) * math.cos(a) - (depth - r + 0.45) * fade
+            points.append((r * math.sin(a), y, z))
+        curve = cq.Edge.makeSpline([cq.Vector(*p) for p in points])
+        sections.append(
+            cq.Wire.assembleEdges([curve, cq.Edge.makeLine(points[-1], points[0])])
+        )
+    skin = cq.Solid.makeLoft(sections)
+    # Keep the original clear bore and merge within the wall thickness.
+    skin = skin.cut(spin([(0, 12.48), (68.3, 12.48), (67.8, 52.64, 52.3, 94), (0, 94)]))
+    below = pitch(block(-80, 50, DESK_Z - 20, 160, 65, 20), TILT)
+    return skin.cut(below)
 
 
 def shell():
@@ -162,13 +203,13 @@ def shell():
     # Duct mouths terminate below the sliding rear assembly.
     duct = block(-19, 49, -73, 38, 36, 26.75).intersect(exterior)
     duct = duct.cut(tube((0, 67, -46), 16, 12, NZ))
-    wall = wall.fuse(duct)
+    wall = wall.fuse(rear_flat()).clean().fuse(duct).clean()
     holes = [tube((x, y, -77), GRILLE_RADIUS, 23, Z) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)
     wall = wall.fuse(mic).cut(tube((0, 67, 47), 2.4, 31, Z))
     # Stem passes through the curved seat. Tapered TPU barb pulls through.
-    for i, (x, y) in enumerate(SUPPORTS, 1):
+    for i, (x, y) in enumerate(FRONT_FEET, 1):
         c = screen((x, y, -66))
         r = math.hypot(c[0], c[2])
         d = (-c[0] / r, 0, -c[2] / r)
@@ -187,11 +228,11 @@ def shell():
             cq.Solid.makeCone(4.65, 2.55, 3.3, barb, d),
         )
         wall = wall.cut(tube(start, 3.25, inside + 1.1, d))
-        if i == 3:
-            wall = wall.cut(tube(barb, 5.2, 9, d))
-        sole = pitch(seat).cut(block(-90, -20, -92, 180, 150, 16))
+        sole = pitch(seat).cut(block(-90, -20, DESK_Z - 16, 180, 150, 16))
         put("Foot " + str(i), pitch(sole, TILT), "feet")
-    put("Sleeve", wall, "case")
+    from panel import fit_cover
+
+    put("Sleeve", fit_cover(wall, exterior), "case")
 
 
 stations = [(x, z) for x in (-37, 37) for z in (-24, 24)]
@@ -256,15 +297,12 @@ def mic(cap):
     # Saddle open towards the display. Pad thickness sets mic preload.
     cradle = block(-16, 62.8, 33.0, 32, 28.7, 10)
     cradle = cradle.cut(block(-9.6, 61, 31, 19.2, 10, 14))
-    # Trim corners outside a 49 mm radius to clear the back opening.
-    keeper = block(-16, 59.8, 33, 32, 3, 10)
     for x in (-12.85, 12.85):
         cradle = socket(cradle, "mic " + str(x), (x, 62.8, 38), Y, 2, "rear", 6)
-        keeper = keeper.cut(tube((x, 59, 38), 1.18, 5))
         bolt("mic " + str(x), (x, 59.8, 38), Y, 2, 8, "mic")
-    put("Mic keeper", keeper, "mic")
-    put("Mic shim", block(-8, 62.8, 34, 16, 1.2, 8), "mic")
-    put("Mic pad", ring((0, 67.5, 46.5), Z, 3.35, 2.4, 1.3), "mic")
+    from mems import saddle
+
+    saddle()
     return cap.fuse(cradle)
 
 
@@ -300,5 +338,7 @@ def build():
 
 
 if __name__ == "__main__":
+    # The cover and mic helpers must share the same part registry.
+    sys.modules["enclosure"] = sys.modules[__name__]
     build()
     print(len(parts), list(parts))

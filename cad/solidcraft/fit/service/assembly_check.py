@@ -22,11 +22,12 @@ stages = {
     "bridge": rear,
     "relief": shoe,
     "entry": rear + shoe,
-    "mic": rear + shoe + ("Mic keeper", "MEMS saddle"),
+    "mic": rear + shoe + ("MEMS saddle",),
     "mems": ("MEMS saddle",),
-    "amp": rear + shoe + ("MEMS saddle", "Mic keeper", "Amp terminal"),
+    "amp": rear + shoe + ("MEMS saddle", "Amp terminal"),
     "hatch": ("Audio hatch", "Sleeve"),
-    "side": ("Sleeve",),
+    "side": ("Sleeve", "Port cover"),
+    "cover": ("Sleeve", "Port cover"),
 }
 
 
@@ -77,7 +78,7 @@ def check(edition):
     # Approach the plate with the completed cable clamp from the inside.
     # Full clamp assembly fits this rectangular corridor above the speaker.
     path = block(-42.05, 42, -4.5, 36.1, 48.5, 15.1)
-    hits = clashes(path, rear + ("MEMS saddle", "Mic keeper"))
+    hits = clashes(path, rear + ("MEMS saddle",))
     if hits:
         issues.append(["shoe approach", hits])
     print(edition, tests, issues, blocked, flush=True)
@@ -89,6 +90,6 @@ def check(edition):
 
 
 if __name__ == "__main__":
-    results = {s: check(s) for s in ("access", "service")}
+    results = {s: check(s) for s in ("access",)}
     assert all(not v["conflicts_in_staged_order"] for v in results.values())
     Path("assembly-check.json").write_text(json.dumps(results, indent=2) + "\n")

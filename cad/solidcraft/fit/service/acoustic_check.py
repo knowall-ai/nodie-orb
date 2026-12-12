@@ -6,9 +6,11 @@ from itertools import combinations
 from pathlib import Path
 
 import cadquery as cq
+from OCP.BRepAdaptor import BRepAdaptor_Surface
 
 from check import common
 from enclosure import (
+    DESK_Z,
     CUP_INNER,
     CUP_OUTER,
     GRILLE_RADIUS,
@@ -38,7 +40,7 @@ def verify(edition):
     pieces = {name.split("/")[-1]: pitch(s.moved(loc), TILT) for s, name, loc, _ in asm}
     sleeve = pieces["Sleeve"]
     centres = list(grille_centres())
-    assert len(centres) == 24
+    assert len(centres) == 61
     holes = [
         (a.x, a.y)
         for r, a, b in cylinders(sleeve)
@@ -49,13 +51,57 @@ def verify(edition):
     web = min(math.dist(a, b) for a, b in combinations(centres, 2)) - 2 * GRILLE_RADIUS
     throat = min(16 - math.dist(p, (0, 67)) - GRILLE_RADIUS for p in centres)
     assert web > 0.85 and throat > 0.15
-    # Probe every complete bore from inside the duct past the outside of the foot.
+    # Probe every complete bore from inside the duct past the outer skin.
     bores = cq.Compound.makeCompound(
         [tube((*p, -80), GRILLE_RADIUS, 31, Z) for p in centres]
     )
     assert common(bores, sleeve) < 1e-4
-    gap = bores.distance(pieces["Foot 3"])
-    assert gap > 0.5, gap
+    # The landing begins behind the entire projected bore field.
+    assert sorted(k for k in pieces if k.startswith("Foot ")) == ["Foot 1", "Foot 2"]
+    contacts = {}
+    for k in ("Foot 1", "Foot 2", "Sleeve"):
+        solid = pitch(pieces[k])
+        assert abs(min(v.z for v in solid.tessellate(0.025, 0.1)[0]) - DESK_Z) < 0.001
+        (sole,) = [
+            f
+            for f in solid.Faces()
+            if f.geomType() == "PLANE"
+            and abs(f.Center().z - DESK_Z) < 0.001
+            and f.normalAt().z < -0.999
+        ]
+        bb = sole.BoundingBox()
+        if k == "Sleeve":
+            margin = (
+                min(v.y for v in pitch(sole, TILT).tessellate(0.01, 0.08)[0])
+                - max(y for x, y in centres)
+                - GRILLE_RADIUS
+            )
+            assert margin > 0.8, margin
+        contacts[k] = dict(
+            width_mm=round(bb.xlen, 2),
+            depth_mm=round(bb.ylen, 2),
+            area_mm2=round(sole.Area(), 2),
+            centre_mm=[round(q, 2) for q in sole.Center().toTuple()],
+        )
+    # Sample the outer edge of each bore at the actual exterior in the STEP.
+    # All exits lie on the revolved skin. Use the circular boundary edges,
+    # sampling the trimmed curved faces, for desk clearance.
+    rims = []
+    for face in sleeve.Faces():
+        if face.geomType() != "CYLINDER":
+            continue
+
+        cylinder = BRepAdaptor_Surface(face.wrapped).Cylinder()
+        if (
+            abs(cylinder.Radius() - GRILLE_RADIUS) > 0.001
+            or abs(cylinder.Axis().Direction().Z()) < 0.999
+        ):
+            continue
+        if face.Center().z < -52:
+            rims.append(
+                min(v.z for v in pitch(face).tessellate(0.01, 0.08)[0]) - DESK_Z
+            )
+    assert len(rims) == len(centres) and min(rims) > 1, rims
     cup = pieces["Speaker chamber"]
     seat = pieces["Audio hatch"]
     gasket = pieces["Chamber gasket"]
@@ -94,7 +140,9 @@ def verify(edition):
         "through_bores": len(centres),
         "hole_diameter_mm": GRILLE_RADIUS * 2,
         "open_area_mm2": round(len(centres) * math.pi * GRILLE_RADIUS**2, 2),
-        "minimum_foot_gap_mm": round(gap, 3),
+        "grille_to_landing_projection_mm": round(margin, 3),
+        "minimum_outlet_desk_gap_mm": round(min(rims), 3),
+        "desk_contacts": contacts,
         "minimum_web_mm": round(web, 3),
         "minimum_throat_edge_mm": round(throat, 3),
         "screwdriver_clear_diameter_mm": 5,
@@ -105,7 +153,7 @@ def verify(edition):
 
 if __name__ == "__main__":
     result = {}
-    for edition in ("service", "access"):
+    for edition in ("access",):
         result[edition] = verify(edition)
         print(edition, result[edition], flush=True)
     Path("acoustic-check.json").write_text(json.dumps(result, indent=2) + "\n")

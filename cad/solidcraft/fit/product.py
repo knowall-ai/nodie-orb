@@ -31,7 +31,12 @@ parser.add_argument('--service',action='store_true',help='Mechanical B revision'
 parser.add_argument('--carrier',action='store_true',help='Audio carrier detail')
 parser.add_argument('--access', action='store_true', help='B with port openings and I2S mic')
 parser.add_argument('--studio', action='store_true', help='Graphite studio pair for the port-access build')
+parser.add_argument('--uncovered', action='store_true', help='Show the USB and Ethernet bank with its cover removed')
 args = parser.parse_args()
+if args.uncovered and (not args.access or args.exploded):
+    parser.error('Use --uncovered with an assembled --access view')
+if args.service or args.carrier:
+    args.access = True
 if args.studio:
     if not args.access or args.rear or args.underside or args.carrier:
         parser.error('Use --studio with B --access, optionally with --exploded')
@@ -85,6 +90,7 @@ if args.tripod:
 if args.service:
     prefix = 'Nodie-access-' if args.access else 'Nodie-service-'
     if args.carrier:suffix='-carrier'
+    if args.uncovered:suffix='-uncovered'
 if args.studio:
     suffix = '-studio' + suffix
 out = args.out or RENDERS / (prefix + args.view + suffix + '.png')

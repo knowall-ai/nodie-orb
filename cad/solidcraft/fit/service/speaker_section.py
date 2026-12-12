@@ -1,4 +1,4 @@
-"""Generate a section and projected foot clearance from the access build meshes."""
+"""Generate a section and circular grille from the access build meshes."""
 
 import json
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 import trimesh as tm
-from shapely.geometry import MultiPoint, Point, box
+from shapely.geometry import Point, box
 from shapely.ops import polygonize, unary_union
 
 from enclosure import GRILLE_RADIUS, grille_centres
@@ -117,7 +117,6 @@ for k, c in [
     ("Magnet pad", "#fa9c47"),
     ("Speaker chamber", blue),
     ("Chamber gasket", "#fa9c47"),
-    ("Foot 3", "#465765"),
 ]:
     section(k, c)
 for k in o:
@@ -150,19 +149,13 @@ for x in [-10, 0, 10]:
 ax.text(
     0, -30, "3968", ha="center", va="center", color="white", weight="bold", fontsize=11
 )
-ax2 = axes([0.60, 0.16, 0.357, 0.56], (-22, 22), (-23, 18))
+ax2 = axes([0.60, 0.16, 0.357, 0.56], (-22, 22), (-19, 19))
 ax2.add_patch(Circle((0, 0), 16, ec=blue, fc="#dfebf0", lw=1.2))
-foot = mesh("Foot 3")
-outline = MultiPoint(foot.vertices[:, :2] - [0, 67]).convex_hull
-patch(ax2, outline, "#ccd1d6", "#81909d", 0.85)
 g = [(x, y - 67) for x, y in grille_centres()]
 for x, y in g:
     p = Point(x, y).buffer(GRILLE_RADIUS, quad_segs=60)
     patch(ax2, p, green)
-    assert not p.intersects(outline)
     patch(ax2, p, "none", ink, 0.6)
-ax2.text(0, -8.6, "Rear foot", ha="center", color=ink, fontsize=11, weight="bold")
-ax2.text(0, -11.1, "projected outline", ha="center", color=muted, fontsize=10)
 text(0.04, 0.115, "The rim rests on foam around a 34 mm opening.", 11, "bold")
 text(
     0.04,
@@ -171,8 +164,8 @@ text(
     10.5,
     c=muted,
 )
-text(0.606, 0.115, "All 24 outlets clear the rear foot.", 11, "bold", green)
-text(0.606, 0.069, "Two arcs of Ø2.5 holes inside the Ø32 duct.", 10.5, c=muted)
+text(0.606, 0.115, "61 outlets in a circular pattern.", 11, "bold", green)
+text(0.606, 0.069, "Ø2.5 holes on four rings plus a centre hole.", 10.5, c=muted)
 fig.savefig(
     Path(__file__).resolve().parents[4] / "renders" / "Nodie-B-speaker-section.png"
 )

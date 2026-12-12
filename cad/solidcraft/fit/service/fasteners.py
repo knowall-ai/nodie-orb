@@ -71,7 +71,7 @@ def audit(edition, display):
         family = name.split()[1]
         engagement[family] = min(depth, engagement.get(family, depth))
     assert not threads, threads
-    assert len(screws) == {"access": 32, "service": 30}[edition]
+    assert len(screws) == 34
     return {
         "screws": len(screws),
         "receivers": dict(sorted(counts.items())),
@@ -81,5 +81,5 @@ def audit(edition, display):
 
 if __name__ == "__main__":
     screen = pitch(placed("screen"))
-    result = {edition: audit(edition, screen) for edition in ("service", "access")}
+    result = {edition: audit(edition, screen) for edition in ("access",)}
     Path("fasteners.json").write_text(json.dumps(result, indent=2) + "\n")

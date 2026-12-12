@@ -1,23 +1,29 @@
-# Which images match the CAD?
+# Nodie B render guide
 
-Use the filenames below for the two current Design B assemblies. The two versions share the front assembly, feet, speaker chamber and hatch. The port openings and mic mount differ.
+The current [STEP](../cad/solidcraft/fit/service/Nodie-B-access.step) and [SolidCraft](../cad/solidcraft/fit/service/Nodie-B-access.sc) describe one enclosure. All current views use the same meshes. CadQuery exports the mechanical parts and SolidCraft imports the STEP. Blender Cycles renders the assembly with supplier geometry. The Pi mesh skips details under 1 mm. The portrait is a texture from the concept art. The grey block reserves space for the cooler.
 
-| Image family | Geometry | What to look for |
-|---|---|---|
-| [Nodie-access-B-studio](Nodie-access-B-studio.png) and [studio exploded](Nodie-access-B-studio-exploded.png) | [Ported STEP](../cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](../cad/solidcraft/fit/service/Nodie-B-access.sc) | Dark studio, three feet, Adafruit 6049 mic. The assembled perspective hides the third foot and most of the top. |
-| Other `Nodie-access-B` images | Same ported assembly | [USB bank](Nodie-access-B.png), [rear and card slot](Nodie-access-B-rear.png), [underside](Nodie-access-B-underside.png), [exploded](Nodie-access-B-exploded.png) on a light background. |
-| `Nodie-service-B` images | [Closed STEP](../cad/solidcraft/fit/service/Nodie-B-service.step) · [SolidCraft](../cad/solidcraft/fit/service/Nodie-B-service.sc) | No Pi port windows. The USB microphone and extension use simplified envelopes. |
-| [Speaker section](Nodie-B-speaker-section.png) | [Section script](../cad/solidcraft/fit/service/speaker_section.py) | Cuts through the ported assembly meshes and plots the common grille pattern. This is a geometric check. Actual sound leakage has yet to be measured. |
+| View | Details |
+|---|---|
+| [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, two feet and audio parts. The assembly leans back 5° on the desk. |
+| [Closed](Nodie-access-B.png) and [open](Nodie-access-B-uncovered.png) | The open rendering hides only the cover and its two screws. |
+| [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | Check the flat behind the 61 speaker outlets. |
+| [Audio module](Nodie-access-B-carrier.png) and [speaker section](Nodie-B-speaker-section.png) | The cup, seals, driver and path to the grille. |
+| [Power cutaway](Nodie-power-route.png) | Wiring is omitted from the studio views. The diagram projects the proposed lead onto a CAD section through its clamp. The plug is a clearance envelope. |
 
-## How to reproduce the views
+## Reproduce the renders
 
-The CadQuery generators produce both the mechanical STEP and the matching render meshes. SolidCraft imports the STEP solids. Blender Cycles reads the meshes and adds the supplier models, materials and lights. The [scene builder](../cad/solidcraft/fit/service/scene.py) omits sub-millimetre Pi details. The [layout](../cad/solidcraft/fit/service/render.py) separates parts along the display axis for the exploded view, removing the assembled 5° tilt. The camera, projection and lighting also change.
+Run the [geometry export](../cad/solidcraft/fit/service/README.md#rebuild-and-inspect) first. From that service directory use a separate Python 3.11 environment with bpy 4.5 LTS.
 
-The portrait is a texture sampled from earlier concept art. The orange ring and arc are display graphics. The cooler block, amplifier terminal and USB mic are space allowances. Wiring is omitted. Use the CAD and [fit reports](../cad/solidcraft/fit/service/README.md#rebuild-and-inspect) for dimensions.
-
-1. Follow the [closed build](../cad/solidcraft/fit/service/README.md#rebuild-and-inspect) and [ported build](../cad/solidcraft/fit/service/ACCESS.md#regenerate) instructions. Rebuild both caches after a shared geometry change.
-2. Compare the STEP data sections and the corresponding `assembly.json` files against the previous build. The closed meshes use `/tmp/ndfit` and the ported meshes use its `access` subdirectory. Both use the same `purchased.json`.
-3. Re-render every view of a changed assembly, including side views where the speaker chamber is visible through the openings. Regenerate the speaker section after changes to the sound path.
+```sh
+python clearance.py
+python ../product.py B --access --width 1080 --samples 7
+python ../product.py B --access --uncovered --width 1080 --samples 7
+python ../product.py B --access --rear --width 1010 --samples 7
+python ../product.py B --access --underside --width 1150 --samples 8
+python ../product.py B --access --carrier --width 1000 --samples 7
+python ../product.py B --access --studio --width 1470 --samples 10
+python ../product.py B --access --studio --exploded --width 2350 --samples 8
+```
 
 ## Earlier images
 

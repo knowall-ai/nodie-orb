@@ -1,15 +1,12 @@
 """Measure proposed jacket against final meshes. Run with the bpy environment."""
 
-import json, sys
+import json
 import bpy  # noqa: F401 - registers mathutils in the standalone Python package
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from pathlib import Path
 
-folder = Path("/tmp/ndfit")
-access = "--access" in sys.argv
-if access:
-    folder /= "access"
+folder = Path("/tmp/ndfit/access")
 a = json.loads((folder / "assembly.json").read_text())
 purchased = json.loads((folder / "purchased.json").read_text())
 objects = {k: v[1:] for k, v in a["objects"].items()}
@@ -23,7 +20,7 @@ for name, (v, t) in objects.items():
     distance = min(bvh.find_nearest(pt)[3] for pt in pts) - 2.5
     result[name] = round(distance, 3)
 print(sorted(result.items(), key=lambda s: s[1])[:10])
-Path("access-lead-check.json" if access else "lead-check.json").write_text(
+Path("access-lead-check.json").write_text(
     json.dumps(
         dict(
             sampled_gaps_mm=dict(sorted(result.items(), key=lambda s: s[1])[:14]),

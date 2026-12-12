@@ -29,12 +29,9 @@ def common(a, b):
 
 
 def reserves():
-    put("USB microphone", block(-9.15, 64, 24.3, 18.3, 7, 22.2), "mic")
-    put("Mic receptacle", block(-10, 60, 1.3, 20, 14, 23), "mic")
     put("Cooler space", block(-37.75, 30.6, -24.25, 63.5, 13.7, 42.5), "cooler")
     put("Amp terminal", block(24.9, 69.4, 4, 8, 10, 7), "amp")
     put("USB power plug", block(-33.3, 25.34, 26.2, 12, 7, 17), "lead")
-    put("USB mic elbow", block(49.55, 28.6, -9, 14, 8, 14), "lead")
 
 
 def cable():
@@ -57,6 +54,10 @@ def cable():
 def check():
     build()
     reserves()
+    from mems import microphone
+
+    parts["6049"] = microphone()
+    groups["6049"] = "mic"
     boxes = {k: bounds(v) for k, v in parts.items()}
     report = {"conflicts": [], "thread_contacts": [], "tested": 0, "bought": {}}
 
@@ -84,8 +85,7 @@ def check():
             if overlap(b, bb) and not (k == "Cooler space" and n == "pi")
         ]
         if n == "pi":
-            # Between Y24 and Y44 the sleeve bore is >=66.65. The Pi
-            # and its metal casings remain within R59. Clamp ears start
+            # The Pi and its metal casings remain within R59. Clamp ears start
             # outside Z +/-37 in this interval and the ring ends at Y17.3.
             assert all(
                 24 < b[1]
@@ -95,7 +95,10 @@ def check():
                 < 59
                 for b in bbs
             )
-            pairs = [(k, j) for k, j in pairs if k not in ("Sleeve", "Clamp")]
+            # The cover ledges start at X49.2 above Z26 or below Z-32.
+            # Check every protruding port through the full insertion sweep.
+            assert all(b[3] < 49.2 or (-32 < b[2] and b[5] < 26) for b in bbs)
+            pairs = [(k, j) for k, j in pairs if k not in ("Clamp", "Sleeve")]
         print("testing", n, len(pairs), flush=True)
         sv = placed(n).Solids()
         assert len(sv) == len(bbs)
@@ -121,7 +124,9 @@ def check():
             maxr = max(maxr, math.hypot(x, z))
     report["max_rear_radius"] = round(maxr, 3)
     report["hatch_throat_radial_gap"] = round(51.9 - maxr, 3)
-    report["floor_clearance"] = round(bounds(pitch(parts["Sleeve"]))[2] + 76, 3)
+    report["rear_landing_desk_gap_mm"] = round(
+        min(v.z for v in pitch(parts["Sleeve"]).tessellate(0.025, 0.1)[0]) - DESK_Z, 3
+    )
     print("rear radius", maxr, flush=True)
     Path("validation.json").write_text(json.dumps(report, indent=2) + "\n")
     assert not report["conflicts"] and maxr < 51.2

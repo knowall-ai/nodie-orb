@@ -19,25 +19,25 @@
     "solids": 1,
     "volume_mm3": 6735.2
   },
-  "Foot 3": {
+  "Port cover": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 3164.2
+    "volume_mm3": 26486.47
   },
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 123418.71
+    "volume_mm3": 132200.12
   },
   "Speaker chamber": {
     "closed": true,
     "solids": 1,
     "volume_mm3": 10687.38
   },
-  "Mic keeper": {
+  "MEMS saddle": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 933.77
+    "volume_mm3": 1598.02
   },
   "Cable shoe": {
     "closed": true,

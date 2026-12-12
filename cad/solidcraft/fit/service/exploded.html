@@ -26,64 +26,36 @@ footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66
 </style>
 <header>
 <div><small>Nodie Orb &nbsp; / &nbsp; B &nbsp; · &nbsp; 96.3 mm &nbsp; · &nbsp; 5°</small><h1>Inside the rounded shell</h1></div>
-<nav><a href="?access">Show ported version</a><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-B-speaker-section.png">Sound path</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
+<nav><a href="../../../../renders/Nodie-access-B-studio.png">Assembled</a><a href="../../../../renders/Nodie-access-B-underside.png">Underside</a><a href="../../../../renders/Nodie-access-B-uncovered.png">Ports</a><a href="../../../../renders/Nodie-power-route.png">Power lead</a><a href="../../../../renders/Nodie-B-speaker-section.png">Sound path</a><a href="../../../../renders/Nodie-access-B-studio-exploded.png">Full-size render</a></nav>
 </header>
 <figure id="diagram">
-<img src="../../../../renders/Nodie-service-B-exploded.png" alt="Exploded Nodie B with display at left, Pi and sleeve in the centre, three feet below and audio module on the right">
+<img src="../../../../renders/Nodie-access-B-studio-exploded.png" alt="Exploded Nodie B with the front display, Pi, two feet, shell, curved port cover, speaker assembly and rear hatch">
 </figure>
 <div id="key"></div>
 <p aria-live="polite" id="info"></p>
-<footer><span>Digital fit study · Cooler and USB microphone shown as allowances. Wiring omitted.</span>
-<nav><a href="Nodie-B-service.sc">SolidCraft</a><a href="Nodie-B-service.step">STEP</a><a href="validation.json">Overlap report</a></nav></footer>
+<footer><span>Digital fit study · Grey block shows cooler clearance. See the power lead drawing for cable routing.</span>
+<nav><a href="Nodie-B-access.sc">SolidCraft</a><a href="Nodie-B-access.step">STEP</a><a href="port-check.json">Port clearances</a></nav></footer>
 <script>
-const access=new URLSearchParams(location.search).has('access')
 const items=[
- ['Display and fascia',10,48,'The Ø126 Waveshare display sits on a soft ring. The portrait and orange ring are screen content.'],
- ['Retaining ring',23,43,'Four M4 screws fasten the clamp to the display. Four M2 screws secure the fascia. Side screws enter the four brass inserts.'],
- ['Pi 5 and spacers',37,49,'The Pi sits on four 14 mm spacers. Withdraw the front module to access the ports.'],
- ['Cooler allowance',46,46,'This block reserves 63.5 × 42.5 × 13.7 mm. Check fan, clip and cable clearance with the real cooler.'],
- ['Sleeve',59,29,'The sleeve carries the top microphone inlet, bottom duct, three foot sockets and four rear mounting bosses.'],
- ['Flexible feet',62,76,'Each flexible barb pulls through its own curved seat. Fit the three feet after inserting the front and rear modules.'],
- ['USB microphone',73,16,'The keeper presses a shim against the microphone. An alternative saddle takes the Adafruit 6049 I²S microphone.'],
- ['I²S amplifier',71,41,'Two M2 screws secure Adafruit 3006 to the back. Check the green terminal block and leads on the board you receive.'],
- ['Speaker chamber',77,39,'Two M2.5 screws clamp the chamber to brass inserts. Seal the lead opening and place a continuous gasket under the cup lip.'],
- ['40 mm driver',77,55,'The 3968 driver faces a 32 mm duct. Two arcs of grille holes clear the rear foot. Check the rim seal and magnet pad before fitting the mic.'],
- ['Power clamp',84,30,'Feed the USB-C plug through the open hatch. Mark the cable and tighten the jaw off the hatch, then mount the shoe from outside. The fixed mic cradle blocks one driver path.'],
- ['Rear hatch',92,15,'Four M3 screws hold the hatch to the sleeve. The attached shelf slides out with the audio components.']
+ ['Display and fascia',12,50,'The Ø126 Waveshare display sits on a soft ring. The portrait and orange ring are screen content.'],
+ ['Retaining ring',24,40,'Four M4 screws fasten the clamp to the display. Four M2 screws secure the fascia. Side screws enter the four brass inserts.'],
+ ['Pi 5 and spacers',36,51,'Fit the card before closing. Feed the supply lead through the hatch and plug it into the top edge of the board.'],
+ ['Cooler allowance',45,49,'This block reserves 63.5 × 42.5 × 13.7 mm. Check fan, clip and cable clearance with the real cooler.'],
+ ['Sleeve',57,29,'The sleeve includes the microphone inlet, circular grille and a flat area behind the grille that rests on the desk.'],
+ ['Front feet',56,75,'Two TPU stems push into the curved seats, 72 mm apart. Both soles and the rear flat must touch the desk.'],
+ ['I²S microphone',72,14,'Align the seal on the Adafruit 6049 with the small top inlet.'],
+ ['I²S amplifier',69,42,'Two M2 screws secure Adafruit 3006. Check terminal and lead clearance.'],
+ ['Speaker chamber',74,39,'Two M2.5 screws clamp the chamber to brass inserts. Seal the lead opening and place a continuous gasket under the cup lip.'],
+ ['40 mm driver',74,55,'The 3968 driver faces a 32 mm duct with 61 outlets. Check the rim seal and magnet pad before fitting the mic.'],
+ ['Power clamp',80,31,'Pass the unplugged supply lead through the hatch and trial-fit it to the Pi. Tighten the jaw off the hatch, then mount the shoe from outside.'],
+ ['Rear hatch',89,21,'Four M3 screws hold the hatch to the sleeve. The attached shelf slides out with the audio components.'],
+ ['Port cover',68,63,'Two M2 × 6 screws hold the panel in brass inserts. Remove it to use the four USB-A ports and Ethernet.']
 ]
-if(access){
-  document.querySelector('h1').textContent='Inside the ported shell'
-  const base='../../../../renders/Nodie-access-B'
-  const diagram=document.querySelector('#diagram img')
-  diagram.src=base+'-studio-exploded.png'
-  diagram.alt='Exploded ported Nodie B with the blue I²S mic above the speaker chamber on the right'
-  const [toggle,assembled,underside,detail,,full]=document.querySelectorAll('header nav a')
-  toggle.href='exploded.html'
-  toggle.textContent='Show closed version'
-  assembled.href=base+'-studio.png'
-  underside.href=base+'-underside.png'
-  detail.href=base+'.png'
-  detail.textContent='Port bank'
-  full.href=diagram.src
-  document.querySelector('footer span').textContent='Digital fit study · Grey block shows cooler clearance. Wiring omitted.'
-  const [design,step,report]=document.querySelectorAll('footer nav a')
-  design.href='Nodie-B-access.sc'
-  step.href='Nodie-B-access.step'
-  report.href='port-check.json'
-  report.textContent='Port clearances'
-  items[2][3]='Four 14 mm spacers support the Pi. The right opening exposes USB and Ethernet. The top slot serves both micro-HDMI sockets.'
-  items[4][0]='Ported sleeve'
-  items[6]=['I²S microphone',73,20,'The blue Adafruit 6049 board sits on a two-screw saddle. Align the seal over the board’s acoustic port and under the small top inlet.']
-}
-// Percent coordinates on the wider studio shot, in the same order as the parts list.
-const studioPins=[[12,50],[24,40],[36,44],[45,39],[57,29],[59,76],
-                  [73,20],[68,46],[74,39],[74,55],[80,26],[89,16]]
 function select(index){
   document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===index)))
   document.getElementById('info').textContent=items[index][3]
 }
-items.forEach(([label,defaultX,defaultY],index)=>{
-  const [x,y]=access ? studioPins[index] : [defaultX,defaultY]
+items.forEach(([label,x,y],index)=>{
   const n=String(index+1).padStart(2,'0')
   for(const id of ['diagram','key']){
     const button=document.createElement('button')
@@ -104,6 +76,6 @@ items.forEach(([label,defaultX,defaultY],index)=>{
     document.getElementById(id).append(button)
   }
 })
-select(access ? 6 : 8)
+select(12)
 </script>
 </html>

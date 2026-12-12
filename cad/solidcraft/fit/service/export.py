@@ -14,12 +14,13 @@ rigid = [
     "Clamp",
     "Sleeve",
     "Audio hatch",
-    "Mic keeper",
+    "MEMS saddle",
+    "Port cover",
     "Speaker chamber",
     "Cable shoe",
     "Cable jaw",
 ]
-flex = ["Foot 1", "Foot 2", "Foot 3"]
+flex = ["Foot 1", "Foot 2"]
 soft = [
     "Edge seal",
     "Face gasket",
@@ -28,8 +29,7 @@ soft = [
     "Wire seal",
     "Duct seal",
     "Magnet pad",
-    "Mic shim",
-    "Mic pad",
+    "MEMS seal",
     "Jacket liner",
 ]
 
@@ -45,14 +45,16 @@ def write_stl(name, s):
         "MEMS saddle": 90,
         "Fascia": 90,
         "Clamp": 90,
-        "Mic keeper": 90,
-        "Sleeve": -90,
         "Sleeve access": -90,
         "Audio hatch": -90,
     }.get(name)
+    if name == "Port cover":
+        s = s.rotate((0, 0, 0), (0, 1, 0), -90)
     if degrees:
         s = s.rotate((0, 0, 0), (1, 0, 0), degrees)
-    s = s.translate((0, 0, -s.BoundingBox().zmin))
+    # The rear annulus is exactly at Y94. A spline bounding box can overshoot it.
+    lift = 94 if name == "Sleeve access" else -s.BoundingBox().zmin
+    s = s.translate((0, 0, lift))
     s.exportStl(
         str(path),
         tolerance=0.025,
@@ -61,6 +63,8 @@ def write_stl(name, s):
         parallel=False,
     )
     t = trimesh.load_mesh(path)
+    if name == "Sleeve access":
+        assert abs(t.bounds[0, 2]) < 0.001 and abs(t.extents[2] - 81.52) < 0.001
     print(path, t.is_volume, len(t.faces), flush=True)
     return dict(
         closed=bool(t.is_volume),
@@ -71,7 +75,13 @@ def write_stl(name, s):
 
 def make():
     build()
-    assembly = cq.Assembly(name="Nodie_B_mechanical")
+    from mems import microphone
+    import shutil
+
+    folder = CACHE / "access"
+    folder.mkdir(exist_ok=True)
+    shutil.copyfile(CACHE / "purchased.json", folder / "purchased.json")
+    assembly = cq.Assembly(name="Nodie_B_removable_cover")
     models = {}
     checks = {}
     Path("print").mkdir(exist_ok=True)
@@ -81,10 +91,10 @@ def make():
         if k in flex:
             checks[k] = write_stl(k, part)
         if k in rigid:
-            checks[k] = write_stl(k, s)
-    assembly.export("Nodie-B-service.step", exportType="STEP")
+            checks[k] = write_stl("Sleeve access" if k == "Sleeve" else k, s)
+    assembly.export("Nodie-B-access.step", exportType="STEP")
     print("STEP exported", len(parts), flush=True)
-    solids = cq.importers.importStep("Nodie-B-service.step").val().Solids()
+    solids = cq.importers.importStep("Nodie-B-access.step").val().Solids()
     print("round trip", len(solids), flush=True)
     assert len(solids) == len(parts) and all(
         s.isValid() and s.Volume() > 0 for s in solids
@@ -110,7 +120,8 @@ def make():
     reserves()
     for k, s in parts.items():
         models[k] = [groups[k], *mesh(s)]
-    (CACHE / "assembly.json").write_text(
+    models["6049"] = ["mic", *mesh(microphone())]
+    (folder / "assembly.json").write_text(
         json.dumps({"objects": models, "wire": list(cable())}, separators=(",", ":"))
     )
     assert all(item["closed"] and item["solids"] == 1 for item in checks.values())

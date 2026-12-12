@@ -25,12 +25,11 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "6049": blue,
         "speaker": lip,
         "Sleeve": shell,
+        "Port cover": shell,
         "Clamp": grey,
         "Fascia": shell,
         "Audio hatch": shell,
         "Cooler space": metal,
-        "USB microphone": grey,
-        "Mic receptacle": rubber,
         "Speaker chamber": grey,
         "Wire seal": rubber,
         "Chamber gasket": rubber,
@@ -58,6 +57,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "pi": (-87, 30, 0),
         "cooler": (-26, 37, 0),
         "case": (73, 51, 0),
+        "cover": (73, 51, 0),
         "feet": (73, 51, -35),
         "mic": (174, 68, 48),
         "amp": (139, 82, 0),
@@ -66,7 +66,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "rear": (298, 92, 0),
     }
     for name, (group, v, t) in data.items():
-        if group == "lead":
+        if group == "lead" or (args.uncovered and group == "cover"):
             continue
         if args.carrier and group not in ("rear", "cable", "amp", "mic", "speaker"):
             continue
@@ -90,8 +90,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
                 z += 48
                 if name.startswith("Screw bridge"):
                     z += 11
-            if name == "Foot 3":
-                x += 29
+            if group == "cover":
+                distance = 0.94 if name.startswith("Screw") else 0.76
+                ob.location += rot @ Vector((distance, 0, -0.26))
             if name.startswith("Screw hatch"):
                 x += 22
             if name.startswith("Screw display"):
