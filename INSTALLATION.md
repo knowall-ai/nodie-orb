@@ -1,15 +1,15 @@
-# Nodie Clock-Orb — Software Installation
+# Set up Nodie Orb
 
-Setting up the Raspberry Pi 5 so the orb boots straight into the Nodie web client, with the round
-display and audio working. For the **physical** build (printing & assembly) see
-**[the B assembly guide](cad/solidcraft/fit/service/README.md)**; for parts see **[BOM.md](BOM.md)**.
+Configure the Raspberry Pi 5 to open Nodie full-screen at startup. Test the round display and audio before you close the enclosure. This setup uses a separate host for voice services, with or without the optional AI HAT+ 2.
+
+[Build guide](BUILD.md) · [Parts list](BOM.md) · [Audio wiring](cad/solidcraft/fit/service/AUDIO.md)
 
 Insert the microSD before fitting the front assembly. The panel on the right exposes only USB-A and Ethernet. Set up SSH and networking in Raspberry Pi Imager before closing the case.
 
 ## 1. Flash Raspberry Pi OS
 1. Install **Raspberry Pi OS Desktop (64-bit, Trixie or Bookworm)** with Raspberry Pi Imager.
-2. In Imager's settings, preset: hostname `nodie-orb`, your user, Wi-Fi, locale, and enable SSH.
-3. Boot, then update:
+2. Set the hostname to `nodie-orb` in Imager. Configure your user, Wi-Fi and locale, then enable SSH.
+3. Boot the Pi and update its packages.
    ```bash
    sudo apt update && sudo apt full-upgrade -y
    sudo reboot
@@ -28,13 +28,13 @@ dtoverlay=vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c
 
 Reboot and verify the full 720 × 720 image, touch position and backlight before fastening the display.
 
-## 3. Design B audio bench test
+## 3. Audio bench test
 
-Test while the electronics are accessible. The [access sleeve](cad/solidcraft/fit/service/ACCESS.md) uses Adafruit 3006 and 6049 so all four USB-A ports stay available.
+Test while the electronics are accessible. The amplifier and microphone connect over I²S, leaving [all four USB-A ports](cad/solidcraft/fit/service/ACCESS.md) free.
 
-See the [exploded audio harness](renders/Nodie-audio-exploded.png) and [fit limits](cad/solidcraft/fit/service/AUDIO.md). The eight conductors at the proposed inline disconnect carry two supplies, two grounds, two clocks and two data signals. Split both clocks on the hatch side. Tie SEL to microphone ground at the board. A full-width GPIO socket must also break out display power and ground on the Pi side.
+See the [exploded audio harness](renders/Nodie-audio-exploded.png) and [fit limits](cad/solidcraft/fit/service/AUDIO.md). The eight conductors at the inline disconnect carry two supplies, two grounds, two clocks and two data signals. Split both clocks on the hatch side. Tie SEL to microphone ground at the board. A full-width GPIO socket must also break out display power and ground on the Pi side.
 
-Use [Adafruit’s amp wiring](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/raspberry-pi-wiring), [mic wiring](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/raspberry-pi-wiring-test) and [6049 pin labels](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts). This is a proposed shared-clock harness. The two data signals must stay separate.
+Use [Adafruit’s amp wiring](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/raspberry-pi-wiring), [mic wiring](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/raspberry-pi-wiring-test) and [6049 pin labels](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts). The microphone and amplifier share both clocks. Keep their data signals separate.
 
 | Pi 5 physical pin | Signal | Adafruit 3006 | Adafruit 6049 |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Use [Adafruit’s amp wiring](https://learn.adafruit.com/adafruit-max98357-i2s-c
 
 Use the other 5 V pin (2) and a ground such as 6 for the display, subject to its supplied harness. Keep the shared clock wires short and secure both branches. Connect the speaker across the two amplifier outputs. Keep both speaker leads separate from ground.
 
-Start with the single overlay below as in Adafruit's microphone guide. Confirm it exists in the [Pi overlay list](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and the installed image. This pairing still needs simultaneous playback and capture verification on the actual Pi.
+Start with the single overlay below as in Adafruit's microphone guide. Confirm it exists in the [Pi overlay list](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and the installed image. Verify simultaneous playback and capture on the Pi with the live check below.
 
 ```ini
 dtoverlay=googlevoicehat-soundcard
@@ -74,35 +74,35 @@ cd nodie
 npm ci
 cp .env.example .env
 ```
-Edit `.env` to point at Black Panther:
+Set the voice server in `.env`. Replace `black-panther` with the hostname or IP address of your server.
 ```ini
 ASSISTANT_NAME=Nodie
-VOICE_MODE=realtime                 # Unmute realtime backend on Black Panther
-UNMUTE_BACKEND_HOST=black-panther   # hostname/IP of Black Panther on your LAN
+VOICE_MODE=realtime
+UNMUTE_BACKEND_HOST=black-panther
 UNMUTE_BACKEND_PORT=8767
 AVATAR_ENABLED=true
 ```
-Run and open it:
+Start the client and open `http://127.0.0.1:8095` on the Pi.
 ```bash
 npm run web                          # serves http://127.0.0.1:8095
 ```
 
 ## 5. Kiosk autostart
-Launch Chromium full-screen on boot, pointed at the local client. A simple user-level approach
-(`~/.config/wayfire.ini` autostart, or a `systemd --user` service) that:
-1. starts the web server (`npm run web`) in the background, then
-2. opens the kiosk once it's up:
+Use your desktop’s autostart settings or a `systemd --user` service to launch the clock at login.
+
+1. Start `npm run web` in the `nodie` directory.
+2. Once the client responds on port 8095, launch Chromium in kiosk mode.
    ```bash
    chromium-browser --kiosk --noerrdialogs --disable-infobars \
      --app=http://127.0.0.1:8095
    ```
-Also: hide the cursor (`unclutter -idle 0.5`) and disable screen blanking (`xset s off` /
-`wlr-randr`), so the clock face stays lit.
+
+Hide the idle cursor and disable screen blanking in your desktop settings so the clock stays visible.
 
 ## 6. First run & checks
-- Powers up into the client on the round screen.
-- Display + touch OK; audio **out** (she speaks) and **in** (she hears).
-- She connects to Black Panther and responds when you say *"Nodie…"*.
+- Restart the Pi and check that the clock fills the round screen.
+- Test touch input, speaker output and microphone pickup.
+- Say “Nodie” and check that you hear a reply from your voice server.
 
 ## Updating
 ```bash
@@ -115,6 +115,6 @@ sudo apt update && sudo apt full-upgrade -y
 |---|---|
 | Blank/garbled screen | wrong DSI overlay or not using the Pi 5 DSI cable |
 | No touch | SDA/SCL jumpers, or I2C disabled |
-| No / quiet audio | wrong default sink/source; check `alsamixer` |
-| She doesn't respond | `UNMUTE_BACKEND_HOST` wrong, Black Panther down, or LAN/firewall |
+| No / quiet audio | wrong default input or output device. Check `alsamixer` |
+| She doesn't respond | `UNMUTE_BACKEND_HOST` wrong, voice server offline, or LAN/firewall |
 | Pi throttles / reboots | Active Cooler not fitted, or rear vents blocked |

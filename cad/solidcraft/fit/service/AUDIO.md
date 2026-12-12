@@ -1,6 +1,6 @@
 # Nodie Orb audio harness
 
-[Wiring table](../../../../INSTALLATION.md#3-design-b-audio-bench-test) · [Parts list](../../../../BOM.md) · [Pi 5 harness STEP](audio-pi.step) · [AI HAT+ 2 harness study STEP](audio-hat.step)
+[Wiring table](../../../../INSTALLATION.md#3-audio-bench-test) · [Parts list](../../../../BOM.md) · [Pi 5 harness STEP](audio-pi.step) · [AI HAT+ 2 harness STEP](audio-hat.step)
 
 [![Exploded Pi audio wiring with the removable hatch connector separated](../../../../renders/Nodie-audio-exploded.png)](../../../../renders/Nodie-audio-exploded.png)
 
@@ -8,15 +8,15 @@ The drawing separates the Pi, the GPIO plug and the two halves of the inline con
 
 ## Optional AI HAT+ 2
 
-[![Optional Raspberry Pi AI HAT+ 2 between the Pi cooler and the proposed audio connector](../../../../renders/Nodie-optional-HAT-audio.png)](../../../../renders/Nodie-optional-HAT-audio.png)
+[![Optional Raspberry Pi AI HAT+ 2 between the Pi cooler and the low-profile audio connector](../../../../renders/Nodie-optional-HAT-audio.png)](../../../../renders/Nodie-optional-HAT-audio.png)
 
-The [HAT cutaway](../../../../renders/Nodie-optional-HAT-cutaway.png) and [exploded assembly](../../../../renders/Nodie-optional-HAT-exploded.png) use the same one-piece sleeve as the Pi-only build. The curved wall extends 8 mm further back. Both builds have a centred USB-C socket, a 5° tilt and a speaker chamber with a flat side. The complete circular seal stays at its base.
+The [HAT cutaway](../../../../renders/Nodie-optional-HAT-cutaway.png) and [exploded assembly](../../../../renders/Nodie-optional-HAT-exploded.png) use the same one-piece sleeve as the Pi-only build. Both builds have a centred USB-C socket, a 5° tilt and a speaker chamber with a flat side. The complete circular seal stays at its base.
 
-**Mounting proposal for the shared display posts.** The ordinary Pi fasteners occupy the four HAT mounting holes. Power off and disconnect the supply. Keep the four 14 mm plain spacers between the display posts and the Pi. For the HAT build replace the four M2.5 × 18 screws with M2.5 × 35 screws and place four plain 16 mm spacers between the Pi and HAT. Retain both the Active Cooler and HAT heatsink. Fit the stacking header and route the PCIe ribbon before closing up. The through-screws run from the HAT through both boards and both plain spacers into the metal display posts. Omit the kit’s threaded spacers for this through-mount.
+**Mount both boards on the display posts.** The Pi and HAT share four mounting holes. Power off and disconnect the supply. Keep the four 14 mm plain spacers between the display posts and the Pi. For the HAT build replace the four M2.5 × 18 screws with M2.5 × 35 screws and place four plain 16 mm spacers between the Pi and HAT. Retain both the Active Cooler and HAT heatsink. Fit the stacking header and route the PCIe ribbon before closing up. The through-screws run from the HAT through both boards and both plain spacers into the metal display posts. Omit the kit’s threaded spacers for this through-mount.
 
-Measure the assembled stack and blind threads first. Nominal grip is 14 + 1.276 + 16 + 1.6 = 32.876 mm. The [mounting check](hat_mount.py) found 2.124 mm of engagement and 0.776 mm to the modelled bottom of each post before any washers. Check for bottoming, secure engagement, screw head clearance, electrical isolation and board flex. Stop if any board bows, the fan rubs or the header does not seat. The stacking hardware and display power take-off still need a physical trial.
+Measure the assembled stack and blind threads first. Nominal grip is 14 + 1.276 + 16 + 1.6 = 32.876 mm. The [mounting check](hat_mount.py) found 2.124 mm of engagement and 0.776 mm to the modelled bottom of each post before any washers. Check for bottoming, secure engagement, screw head clearance, electrical isolation and board flex. Stop if any board bows, the fan rubs or the header does not seat. Dry-fit the stacking hardware and display power connection before tightening the screws.
 
-The HAT uses a PCIe ribbon for data. The drawing omits that ribbon to show the proposed audio plug on the stacking header. [Raspberry Pi's assembly guide](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) describes the mounting sequence. The board outline and mounting points follow the dimensional drawing. Pin projection, fin detail and connector shapes are illustrative. Check exposed pin length, display power access and ribbon routing with the hardware before relying on this layout.
+The HAT uses a PCIe ribbon for data. The drawing omits that ribbon to show the audio plug on the stacking header. [Raspberry Pi's assembly guide](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) describes the mounting sequence. The board outline and mounting points follow the dimensional drawing. Pin projection, fin detail and connector shapes are illustrative. Check exposed pin length, display power access and ribbon routing with the hardware before relying on this layout.
 
 **Inspect the stack.** Import the [optional STEP overlay](AI-HAT-2-overlay.step) at the origin of the [main assembly](Nodie-B-access.step). Hide the four `Screw board` M2.5 × 18 parts. The overlay includes the drawing-based HAT, heatsink envelope, header, spacers and screws. These are purchased parts. The cutaway and exploded view show the heads and spacers, with long shanks omitted for clarity.
 
@@ -26,7 +26,7 @@ The [clearance check](hat-check.json) found 8.87 mm from the HAT board to the ch
 
 The [Pi 5 assembly](../../../../renders/Nodie-access-B-studio-exploded.png) and [optional HAT assembly](../../../../renders/Nodie-optional-HAT-exploded.png) show the same four bundles as the close-ups. The inline connector separates the audio wiring at the rear hatch. The purple USB-C extension stays attached to the hatch and plugs directly into the Pi. Switch off and unplug power before opening the hatch. Support the hatch, separate the audio connector by its housings and unplug the USB-C extension from the Pi before lifting the hatch away.
 
-The [exploded render script](exploded_audio.py) draws the USB-C, microphone and amplifier cables through the sleeve. Only the rendering removes a section of wall. Each render checks the cable meshes against the uncut sleeve and one another. Those checks cover the illustration. The assembled checks below use separate paths. The orange pair bypasses the lifted chamber in these views. In the assembled device, feed it through the chamber seal. Use the [assembled harness](audio_harness.py) for clearance checks and measure wire lengths on a trial build.
+The [exploded render script](exploded_audio.py) draws the USB-C, microphone and amplifier cables through the sleeve. Only the rendering removes a section of wall. Each render checks the cable meshes against the uncut sleeve and one another. Those checks cover the illustration. The assembled checks below use separate paths. The orange pair bypasses the lifted chamber in these views. In the assembled device, feed it through the chamber seal. Use the [assembled harness](audio_harness.py) for clearance checks and measure wire lengths during dry fitting.
 
 - **Green** carries eight conductors from the GPIO header to the disconnect. Reserve separate take-offs for the display on pins 2 and 6. The inline join is on the port-cover side. Check that the latch is reachable through the opening before final assembly.
 - **Blue** routes the mic bundle around the outside of the cradle. Lay the individual wires flat at the rear edge of the mic PCB. Leave the acoustic port, seal and screw heads clear.
@@ -53,7 +53,7 @@ Both harness checks load the same complete [enclosure STEP](Nodie-B-access.step)
 
 ## Before committing to a full print
 
-1. Measure the connector bodies including latches, crimp tails and wire bends. The study allows a 50.8 × 5.08 mm side-exit socket projecting 10 mm from its seat, and a 12 × 9 × 16 mm mated inline pair. No connector part number has been verified. A conventional upright jumper may exceed this space. Confirm pin engagement on the actual HAT stack.
+1. Measure the connector bodies including latches, crimp tails and wire bends. The enclosure allows a 50.8 × 5.08 mm side-exit socket projecting 10 mm from its seat, and a 12 × 9 × 16 mm mated inline pair. No connector part number has been verified. A conventional upright jumper may exceed this space. Confirm pin engagement on the actual HAT stack.
 2. Measure the insulated bundles. The assumed outside diameters are 3.7 mm for the trunk, 2.9 mm for the mic and 3.0 mm for the amp. Keep the mic solder row within 1.13 mm above the pads. Use the speaker test piece to check the insulated pair and the wire seal.
 3. With power removed, trial fit the complete harness and verify hatch removal, strain relief and service slack. Check the latch, actual crimps, solder joints, bend radii and wire movement. The static check excludes the display leads, fan wires, service loops and actual PCIe ribbon sweep. Ensure the fan spins freely and no lead is trapped. Test capture and playback together.
 
@@ -70,7 +70,7 @@ python audio_fit.py standard hat
 python reference.py --audio
 ```
 
-The exploded assemblies also require the right-angle plug snapshot generated by `power_section.py` during the service export. The last command writes the current-depth assembly with purchased components and colour-coded audio envelopes to `local/B-access-with-audio.step`. The USB-C jacket is a separate clearance check. Use the [render environment](../../../../renders/README.md#rendering-workflow) with bpy 4.5, Lato and rsvg-convert to generate the labelled diagram.
+The exploded assemblies also require the right-angle plug snapshot generated by `power_section.py` during the service export. The last command writes the assembly with purchased components and colour-coded audio envelopes to `local/B-access-with-audio.step`. The USB-C jacket is a separate clearance check. Use the [render environment](../../../../renders/README.md#rendering-workflow) with bpy 4.5, Lato and rsvg-convert to generate the labelled diagram.
 
 ```sh
 python audio_view.py ../../../../renders/Nodie-audio-exploded 1840 12

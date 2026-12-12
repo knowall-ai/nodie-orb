@@ -1,4 +1,4 @@
-# Desk stability of Nodie B
+# Nodie Orb desk stability
 
 These estimates cover the Pi-only assembly. Weigh the HAT and its hardware before estimating stability with the optional board. The four [keyed feet](README.md#fit-the-four-feet) place the rear support line 58 mm behind the front pair. A steady pull straight back at the USB-C socket needs an estimated **3.77 N** to start lifting the front pair if grip permits. No physical push, friction or cable test has been performed.
 

@@ -262,7 +262,7 @@ def labels():
         text(
             34,
             584,
-            "Proposed GPIO connection above the HAT. Check exposed pin length before assembly. PCIe ribbon omitted.",
+            "The audio plug sits above the HAT. Check exposed pin length before assembly. PCIe ribbon omitted.",
             13,
             "#d0dae6",
             "normal",
@@ -291,7 +291,7 @@ def labels():
         text(
             42,
             585,
-            "Cable colours mark proposed routes. Plug sizes are estimates. Shell and speaker chamber removed for clarity.",
+            "Colours identify the audio cables. Plug sizes are estimates. Shell and speaker chamber removed for clarity.",
             13,
             "#d0dae6",
             "normal",

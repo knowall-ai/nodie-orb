@@ -1,17 +1,17 @@
-# Printing Design B with minimal supports
+# Print Nodie Orb with minimal supports
 
-For Nodie B, see the [MK3S+ PrusaSlicer projects and SD-card files](../../../../print/MK3S/README.md). Use the matching fascia, clamp, sleeve and [seam gasket](gaskets.svg) from this set. The four rim screws moved outwards and the new tabs need matching grooves in the sleeve.
+Start with the [MK3S+ PrusaSlicer projects and SD-card files](../../../../print/MK3S/README.md). Use the matching fascia, clamp, sleeve and [seam gasket](gaskets.svg) from this set. Align the four clamp tabs with the grooves in the sleeve.
 
-**Keep the orientation in the [current STLs](print).** Put the small rear rim of the sleeve on the bed with the wide display end facing up. Add a 3 mm brim around the rear rim. The 140 mm front fascia is slightly narrower than the curved sleeve, which reaches about 146 mm across. Check bed clearance in the slicer.
+**Keep the orientation in the [supplied STLs](print).** Put the small rear rim of the sleeve on the bed with the wide display end facing up. Add a 3 mm brim around the rear rim. The 140 mm front fascia is slightly narrower than the curved sleeve, which reaches about 146 mm across. Check bed clearance in the slicer.
 
 Use local supports around the port window and interior ledges. The main areas to inspect are the port roofs, inside mounting bosses, speaker duct and microphone inlet. For a clean finish inspect every support interface in the preview. Keep contacts off the curved outer wall where possible. Make sure supports can be removed through an open end or a window. A build-plate-only rule can miss the roofs of openings.
 
 ## What to print first
 
 1. Print the [insert and foot coupon](print/Pilot-coupon.stl) on plate 00. Test the front-left foot from plate 01 on the raised end before printing the sleeve. Check both pins seat and the M3 screw holds without bottoming out.
-2. Print the [USB-C socket trial](print/Power-test.stl). Check the [mount and plug fit](../../../../BOM.md#rear-usb-c-power) on the actual extension.
-3. Print the [speaker trial](print/Speaker-test.stl) and [cup](print/Speaker-chamber.stl). Inspect the short bridge in the arch and the horizontal insert holes. Try a Ø32 mm gauge through the arch without forcing it. Check solder tabs, cone clearance, pad compression and wire exit with the actual driver. The supplier drawing and STEP disagree on depth.
-4. Test the display, ribbon, audio and cooling on the bench before the main print. See [assembly order](README.md#close-and-service), [port access](ACCESS.md) and [audio test](../../../../INSTALLATION.md#3-design-b-audio-bench-test).
+2. Print the [USB-C socket sample](print/Power-test.stl). Check the [mount and plug fit](../../../../BOM.md#rear-usb-c-power) on the actual extension.
+3. Print the [speaker sample](print/Speaker-test.stl) and [cup](print/Speaker-chamber.stl). Inspect the short bridge in the arch and the horizontal insert holes. Try a Ø32 mm gauge through the arch without forcing it. Check solder tabs, cone clearance, pad compression and wire exit with the actual driver. The supplier drawing and STEP disagree on depth.
+4. Test the display, ribbon, audio and cooling on the bench before the main print. See [assembly order](README.md#close-and-service), [port access](ACCESS.md) and [audio test](../../../../INSTALLATION.md#3-audio-bench-test).
 
 ## Part orientation and finish
 

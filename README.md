@@ -2,50 +2,49 @@
   <a href="https://github.com/knowall-ai/nodie"><img src="renders/title.svg" width="740" alt="Nodie Orb"></a>
 </p>
 
-# Nodie Clock-Orb
+# Nodie Orb
 
-A 3D-printed desk clock for **[Nodie](https://github.com/knowall-ai/nodie)**, KnowAll’s voice assistant. A Raspberry Pi 5 runs the web client on a 4″ round touchscreen. When you call Nodie, the clock gives way to her portrait and orange voice ring.
-
-## Current prototype · Design B
-
-The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet) print in the same PETG-CF as the shell. The front pair sit 72 mm apart. The rear pair sit 64 mm apart, leaving the circular speaker grille clear.
+Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. Call **[Nodie](https://github.com/knowall-ai/nodie)** and the clock face gives way to her portrait, framed by an orange voice ring. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
 
 <p align="center">
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
 </p>
 
-**Use one set of print files for either build.** The curved sleeve is 8 mm deeper to accommodate the optional AI HAT+ 2. Use the matching hatch, speaker chamber, port cover and feet from this revision. The sleeve measures 89.52 mm on the print bed.
+[Parts and suppliers](BOM.md) · [Print files](print/MK3S/README.md) · [Build guide](BUILD.md) · [Software setup](INSTALLATION.md) · [CAD](cad/README.md)
 
-[Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
+## Inside Nodie Orb
 
-### Exploded view with the optional AI HAT+ 2
+A Raspberry Pi 5 sits behind the display. It runs the Nodie web client in kiosk mode and connects to a separate host for speech recognition and synthesis. A small opening at the top feeds the microphone. The speaker fires down through the circular grille between the rear feet. There’s no camera.
+
+**One enclosure, with or without the AI HAT+ 2.** Both configurations use the same eleven printed parts. The optional HAT mounts above the Active Cooler on 16 mm spacers. The [mounting guide](cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) covers the longer screws, PCIe ribbon and low-profile audio connector.
+
+### Exploded view
 
 [![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
 
-- **Power** — Follow the purple USB-C extension from the right-angle plug on the Pi 5 to the female socket on the rear hatch. It bypasses the HAT and the audio connector.
-- **Audio** — Green runs from the GPIO header to the hatch disconnect. Blue continues to the microphone and yellow to the amplifier. The orange pair connects the amplifier to the speaker.
+The **purple USB-C lead** connects the rear socket directly to the Pi. The **green cable** connects the GPIO header to the removable rear hatch. From there, blue leads to the microphone and yellow to the amplifier. The orange pair connects the amplifier to the speaker.
 
-The USB-C, microphone and amplifier cables pass through the hollow body. The side wall is cut away in the image so you can follow them. The exploded lengths are illustrative. For the installed layout, see the [USB-C cutaway](#how-the-usb-c-power-lead-connects) and [audio harness checks](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing).
+The cables run inside the shell. The exploded view opens the side wall and stretches the cables so you can trace their paths. The [audio guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) shows how to route them during assembly.
 
-**The AI HAT+ 2 is optional.** It sits above the Pi 5 Active Cooler. The rear shell is continuous and the speaker chamber has a flat side facing the GPIO connector. The [mounting and clearance notes](cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) cover the proposed 16 mm spacers, through-screws and low-profile audio plug. Check the stack on real hardware before printing the sleeve. The illustration omits the PCIe ribbon. [Optional HAT STEP overlay](cad/solidcraft/fit/service/AI-HAT-2-overlay.step) · [Clearance report](cad/solidcraft/fit/service/hat-check.json)
+### Optional AI HAT+ 2
+
+The flat side of the speaker chamber leaves room for the audio plug on the HAT’s stacking header. The PCIe ribbon connects the HAT to the Pi and is hidden in this view. [HAT mounting hardware](BOM.md#fasteners-and-soft-parts) · [STEP overlay](cad/solidcraft/fit/service/AI-HAT-2-overlay.step) · [Clearance report](cad/solidcraft/fit/service/hat-check.json)
 
 [![Optional AI HAT+ 2 cutaway showing the Pi, Active Cooler, HAT and orange USB-C extension. The one-piece sleeve continues over the optional board.](renders/Nodie-optional-HAT-cutaway.png)](renders/Nodie-optional-HAT-cutaway.png)
 
-[HAT audio detail](renders/Nodie-optional-HAT-audio.png) · [Pin assignments](INSTALLATION.md#3-design-b-audio-bench-test)
+[HAT audio detail](renders/Nodie-optional-HAT-audio.png) · [Pin assignments](INSTALLATION.md#3-audio-bench-test)
 
 ### Standard Pi 5 build
 
-The two cutaways below show the Pi 5 alone. The centred USB-C socket and flat-sided speaker chamber stay in the same position with either board stack. The audio plug connects directly to the Pi header. [Standard assembly](renders/Nodie-access-B-studio-exploded.png) · [Pi audio detail](renders/Nodie-audio-exploded.png)
+Without the HAT, the audio plug fits directly onto the Pi’s GPIO header. The USB-C socket, speaker chamber and cable routes stay inside the same rounded shell. [Standard assembly](renders/Nodie-access-B-studio-exploded.png) · [Pi audio detail](renders/Nodie-audio-exploded.png)
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
-The pale faces show solid plastic exposed by the section cut. Orange marks the proposed right-angle USB-C extension. The amplifier comes away with the cut section of the rear hatch. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
+The pale edges show where the cut passes through solid plastic. Orange marks the internal USB-C lead. The amplifier mounts on the part of the hatch removed in this view. [See the cooler on the Pi](renders/Nodie-Pi5-cooler.png) · [Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
 
-[Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
+## Ports and power
 
-### One enclosure with a removable cover
-
-Undo two M2 × 6 screws and lift the curved panel straight out to use Ethernet or the four USB-A sockets. Leave the panel off while cables are connected. Fit the microSD before closing the case. The power button and both micro-HDMI sockets are internal. The small top hole feeds the microphone.
+A curved panel on the right hides four USB-A sockets and an Ethernet port. Undo two M2 × 6 screws and lift the panel straight out. Leave it off while cables are connected. Install the microSD card before closing the case. The power button and both micro-HDMI sockets are inside.
 
 | Cover fitted | Cover removed | Rear hatch | Grille and feet |
 |---|---|---|---|
@@ -59,33 +58,38 @@ Plug the power supply into the **rear USB-C socket**. A short extension stays co
 |---|---|
 | [![Two exposed M3 pan heads beside the USB-C socket](renders/Nodie-USB-C-detail.png)](renders/Nodie-USB-C-detail.png) | [![Two horizontal slots in the flat hatch beside the USB-C opening](renders/Nodie-USB-C-slots.png)](renders/Nodie-USB-C-slots.png) |
 
-The two M3 × 6 mm pan-head screws bear directly on the flat hatch. The slots accommodate **17–19 mm** between screw centres. The four screws around the edge of the hatch stay flush.
+The socket flange sits in a pocket on the **inside** of the rear hatch. Two M3 × 6 mm pan-head screws hold it in place from outside. Their heads sit up to 1.8 mm above the surface. Horizontal slots accept **17–19 mm screw centres**. The four screws around the edge of the hatch sit just below the surface.
 
-The preview assumes the socket projects 2 mm, leaving 0.2 mm between the plug housing and the screw heads. The spacing and projection of the [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) still need measuring. The [earlier socket sample](https://github.com/knowall-ai/nodie-orb/blob/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/cad/solidcraft/fit/service/print/Power-test.stl) fits the earlier mounting pattern.
-
-The cutaway keeps the rear hatch in place so you can see how the socket mounts. The orange lead loops across the board to a 90° plug on the Pi. The [routing diagram](renders/Nodie-power-route.png) shows the full loop from a second angle. The 250 mm length includes both connector bodies in this illustration. Check the actual plug direction, bend radius and slack before closing the hatch.
+The orange lead loops over the Pi to a right-angle plug. Check the [Pimoroni CAB0909 on the socket sample](BOM.md#rear-usb-c-power) before printing the hatch. The model allows just 0.2 mm between the plug housing and screw heads with a 2 mm socket projection. Check that the plug seats fully and the lead clears the fan.
 
 [![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
 
 [![Cutaway showing the USB-C plug on the Pi and the extension fitted to the rear socket](renders/Nodie-power-route.png)](renders/Nodie-power-route.png)
 
-### Speaker and microphone
+## Speaker and microphone
 
-The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve. A [foam duct seal](BOM.md#speaker-duct-seal) closes the gap between the speaker shelf and the passage to keep sound directed towards the grille. [Foam templates and a three-ring trial](BOM.md#three-ring-trial) · [Four grooved O-ring seats and test plate](cad/solidcraft/fit/service/ring-test/).
+The 40 mm speaker sits in a removable chamber on the rear hatch. A foam ring seals the speaker shelf to a single 32 mm sound passage. Sound leaves through 61 holes in the curved grille. The [four keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet) keep the grille clear of the desk.
+
+The Adafruit 6049 microphone and the amplifier share the Pi’s I²S clock lines, leaving all four USB-A ports free. [Audio assembly](cad/solidcraft/fit/service/README.md#speaker-and-microphone) · [Wiring](INSTALLATION.md#3-audio-bench-test) · [Foam seals](cad/solidcraft/fit/service/gaskets.svg) · [Optional O-ring test plate](cad/solidcraft/fit/service/ring-test/)
 
 [![Speaker section and circular grille](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
 
-## How it works
+## Build your own
 
-The Pi runs Chromium in kiosk mode. The microphone and amplifier share the I²S clock lines. The web client connects to the voice services on a separate host for speech recognition and synthesis. The top inlet feeds the microphone. There is no camera.
+| Specification | Nodie Orb |
+|---|---|
+| Display | 4″ round touchscreen, 720 × 720 pixels |
+| Enclosure | 140 mm face, about 146 mm at the widest point, 104.3 mm deep excluding the USB-C socket |
+| Stance | 5° tilt, four keyed feet spaced 72 mm apart at the front and 64 mm at the rear |
+| Construction | PETG with carbon fibre, machine screws and brass heat-set inserts |
+| Printing | Four MK3S+ plates, including fit samples. PrusaSlicer estimates 344 g and 25 h 26 min. Only the sleeve needs supports. |
 
-## Build it
+1. Choose your [parts and mounting hardware](BOM.md). Check the display cable pack and measure the speaker depth.
+2. [Set up the Pi](INSTALLATION.md) and test the display, microphone and speaker while the boards are accessible.
+3. Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the USB-C socket, speaker and inserts before printing the large parts.
+4. Follow the [assembly guide](BUILD.md). Check cable slack, cooling, audio and [desk stability](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable) with the case closed.
 
-**Digital prototype.** Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Verify cable fit, seals, cooling, sound and grip on a physical build. See the [stability estimates and cable pull check](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable).
-
-1. Check the [parts list and sourcing notes](BOM.md). Confirm the display cable bundle and measure the USB-C adapter.
-2. [Bench-test the display and audio](INSTALLATION.md) before closing the case.
-3. [Print the fit samples](print/MK3S/README.md) and follow the [build sequence](BUILD.md).
+[Design checks](cad/solidcraft/fit/service/README.md#what-was-checked) cover CAD clearances and sliced print files. Physical assembly and performance remain unverified.
 
 ## Design files
 
@@ -97,11 +101,14 @@ The Pi runs Chromium in kiosk mode. The microphone and amplifier share the I²S 
 | [Renders](renders/README.md) | Assembly, cutaways, part details and rendering instructions |
 | [Audio check](scripts/audio_check.py) | Playback and microphone test |
 
-## Contributing & security
-See **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[SECURITY.md](SECURITY.md)**.
+## Contributing and security
+
+[Contribution guide](CONTRIBUTING.md) · [Security and microphone privacy](SECURITY.md)
 
 ## Licence
+
 **[MIT](LICENSE)** © 2026 Ben Weeks.
 
 ## Credits
+
 Part of the KnowAll **Nodie** project. The screen portrait comes from concept artwork. The enclosure views are rendered from CAD. Nodie's likeness © KnowAll AI.

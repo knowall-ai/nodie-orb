@@ -1,4 +1,4 @@
-# Design B · Serviceable prototype
+# Nodie Orb assembly and service
 
 [Port cover and fit samples](ACCESS.md) · [MK3S+ PrusaSlicer files](../../../../print/MK3S/README.md)
 
@@ -8,18 +8,18 @@
 
 The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
-The [HAT mounting check](hat_mount.py) verifies a solid 3.25 mm radial band around the full circumference of the new 8 mm section. The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 104.3 mm including lip and hatch, or 106.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 78) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
+The 140 mm fascia holds the display. The curved sleeve encloses the Pi 5 and the [optional AI HAT+ 2](AUDIO.md#optional-ai-hat-2). Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 104.3 mm including lip and hatch, or 106.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 78) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
 
-**Prototype status.** This is a digital fit check. No physical print, wiring test, cooling test or load test has been performed. Remove the side panel for USB-A and Ethernet. The microSD, power button and micro-HDMI sockets are internal. The rear socket accepts a removable USB-C supply. The hole at the top feeds the microphone. No camera is fitted.
+**Port access.** Remove the side panel for USB-A and Ethernet. The microSD, power button and micro-HDMI sockets are internal. The rear socket accepts a removable USB-C supply. The hole at the top feeds the microphone. No camera is fitted.
 
 ## Before printing the shell
 
 Read the [print orientation and support guide](PRINTING.md) before slicing. The sleeve needs local supports. The 140 mm measurement is the fascia diameter. Allow about 146 mm for the widest part of the sleeve, plus brim and printer clearance.
 
 1. Check the display post depths and the Pi 5 ribbon and power bundle against the [BOM](../../../../BOM.md). Measure the speaker, microphone, cable jacket and moulded connectors. Keep the display film on during dry fitting.
-2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The raised round end duplicates the front-left mount. Fit a spare M3 insert there and trial-fit the FL foot. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
+2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The raised round end duplicates the front-left mount. Fit a spare M3 insert there and trial-fit the FL foot. Test the actual inserts, pull resistance and fastener head sizes. Adjust the pilot diameters if the inserts do not fit.
 3. Print one each of Fascia, Clamp, Sleeve-access, Port cover, Audio hatch, Speaker chamber and MEMS saddle in PETG-CF. Use the same spool for FL, FR, RL and RR. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, foot mounts and shelf. Clear supports from all pilot holes and acoustic passages.
-4. Print the [standard six-ring pattern](gaskets.svg) or [three-ring pattern](gaskets-trial.svg) on A4 at actual size. Read the [trial checks](../../../../BOM.md#three-ring-trial) before omitting or combining rings. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. The standard set uses the Ø139.5 / Ø135.6 mm seam gasket. The four M2 fascia pilots now sit on a Ø132.8 mm circle. Use heads up to Ø3.4 × 1.5 mm. The four clamp tabs have 0.35 mm nominal radial clearance in their individual sleeve channels.
+4. Print the [standard six-ring pattern](gaskets.svg) or [three-ring pattern](gaskets-trial.svg) on A4 at actual size. Read the [trial checks](../../../../BOM.md#three-ring-trial) before omitting or combining rings. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. The standard set uses the Ø139.5 / Ø135.6 mm seam gasket. The four M2 fascia pilots sit on a Ø132.8 mm circle. Use heads up to Ø3.4 × 1.5 mm. The four clamp tabs have 0.35 mm nominal radial clearance in their individual sleeve channels.
 5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears, four rear sleeve bosses and four foot seats. M2.5 goes in the two chamber posts. M2 goes in the fascia (4), microphone cradle (2), and amplifier posts (2). Fit two more M2 inserts in the MEMS saddle and two in the sleeve ledges for the cover. Test the cover with two M2 × 6 screws before inserting the Pi.
 
 ## Fastening and feel
@@ -50,19 +50,19 @@ The driver faces down. Its Ø34 mm rim gasket surrounds a short arch with at lea
 
 With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
 
-**Use the updated [hatch](print/Audio-hatch.stl), [cup](print/Speaker-chamber.stl) and [speaker test piece](print/Speaker-test.stl) together.** The ribbed chamber mounting posts are 51.8 mm apart. Check the 11 mm bridge and both insert pilots on the [speaker sample](print/Speaker-test.stl) first. Use the matching sleeve, feet and curved cover.
+The [cup](print/Speaker-chamber.stl) bolts to two ribbed posts on the [hatch](print/Audio-hatch.stl), 51.8 mm apart. Check the 11 mm bridge and both insert pilots on the [speaker sample](print/Speaker-test.stl) first. Check both ears of the cup sit flat on the posts.
 
 1. Print the cup with the flat roof on the bed and the opening up. Use continuous solid perimeters across the 1.6 mm wall. Dry-fit the assembly on the sample first. Fit two M2.5 brass inserts into the posts. Measure the driver including its solder tabs and check that the insulated leads and joints fit within the Ø41.2 cup. The nominal Ø40 flange has only 0.6 mm radial clearance. Do not trap a wire under either gasket.
 2. Seat the driver face down on the 1 mm rim gasket, clear of the cone. Set the outer closed-cell gasket (Ø44.4 outside, Ø41.2 inside, 0.8 installed) on the cup lip. Use the [cutting sheet](gaskets.svg). The cup roof sits 27 mm above the seated driver rim. Choose a foam pad that applies light pressure to the magnet with both ears seated. Allow about 2 mm installed for the 25 mm driver or 6 mm for the 21 mm version. Verify the actual gap.
 3. Feed the two speaker leads through the Ø4.2 opening in the roof. Lower the cup before installing the microphone, USB-C socket or amplifier. Keep the pad centred. Tighten the two M2.5 × 8 screws evenly into their inserts using a shaft up to Ø5. The ears must seat on both posts with the foam compressed evenly. Check the leads clear the cone, the cup sits flat and the driver cannot rattle.
 4. Seal around and between the insulated leads at the roof with removable, electronics-compatible neutral-cure silicone. Follow the manufacturer's curing instructions. The CAD shows the filled opening as a solid seal. Leave a service loop outside the cup so the chamber can be removed with the leads attached. Fit the Ø36/32 duct ring (0.75 installed) under the shelf. Keep the grille and microphone port clear.
-5. Fit the amplifier with two M2 × 6 screws. Check terminal and header clearance. Connect the speaker pair to the amplifier outputs. Route the amp power, ground, clock, word-select and data leads following the [wiring guide](../../../../INSTALLATION.md#3-design-b-audio-bench-test).
+5. Fit the amplifier with two M2 × 6 screws. Check terminal and header clearance. Connect the speaker pair to the amplifier outputs. Route the amp power, ground, clock, word-select and data leads following the [wiring guide](../../../../INSTALLATION.md#3-audio-bench-test).
 
-See the [audio wiring study](AUDIO.md) for the exploded view, harness STEP overlays and checks against the USB-C lead, cooler, speaker cup and shell. The low-profile socket and inline disconnect still need physical verification.
+See the [audio wiring guide](AUDIO.md) for the exploded view, harness STEP overlays and checks against the USB-C lead, cooler, speaker cup and shell. Check the low-profile socket and inline connector against the available space before crimping the wires.
 
 ### Power and mic holder
 
-1. Check the [provisional socket dimensions](../../../../BOM.md#rear-usb-c-power) against the actual extension. With power disconnected, seat the female end from inside the [socket coupon](print/Power-test.stl). Confirm 17–19 mm screw centres. Start both M3 × 6 slotted pan heads from outside into the socket’s metal threads. Centre the port, then tighten evenly against the flat face. Allow 4.6 mm of usable thread depth plus bottom clearance. Test the supply plug with the socket loose and again when mounted. It should seat just as far and clear both [exposed heads](../../../../renders/Nodie-USB-C-detail.png). The assumed 3.4 mm nose projects 2 mm through the 1.4 mm wall. Check for movement when unplugging. Stop if the screws bind, the body rocks or the supply plug cannot fully seat.
+1. Check the [estimated socket dimensions](../../../../BOM.md#rear-usb-c-power) against the actual extension. With power disconnected, seat the female end from inside the [socket coupon](print/Power-test.stl). Confirm 17–19 mm screw centres. Start both M3 × 6 slotted pan heads from outside into the socket’s metal threads. Centre the port, then tighten evenly against the flat face. Allow 4.6 mm of usable thread depth plus bottom clearance. Test the supply plug with the socket loose and again when mounted. It should seat just as far and clear both [exposed heads](../../../../renders/Nodie-USB-C-detail.png). The assumed 3.4 mm nose projects 2 mm through the 1.4 mm wall. Check for movement when unplugging. Stop if the screws bind, the body rocks or the supply plug cannot fully seat.
 2. Attach the microphone board to the loose [6049 saddle](MEMS-saddle.step) with two M2 × 6 screws. Secure the saddle to the cradle with two M2 × 8 screws. Align the acoustic port under the inlet and fit the MEMS seal. Test shared I²S playback and recording on the bench.
 
 ## Fit the four feet
@@ -89,6 +89,8 @@ See the [audio wiring study](AUDIO.md) for the exploded view, harness STEP overl
 
 ## What was checked
 
+These results come from CAD and slicer checks. Physical assembly, wiring, cooling and load tests remain unverified. The [HAT mounting check](hat_mount.py) confirms a continuous 3.25 mm band of material around the shell at the board stack.
+
 | Check | Result and limits |
 |---|---|
 | [STEP and hardware](validation.json) | The mechanical STEP re-imported as 90 valid solids, including assumed socket components. The check uses supplier references. A clearance block protects space for the cooler. The [separate cooler check](cooler-check.json) tests the shaped reference against the board and enclosure. |
@@ -113,7 +115,7 @@ Buy the [SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5)
 
 ## Rebuild and inspect
 
-The common 8 mm rear extension is set in [depth.py](depth.py). The remaining dimensions are in [enclosure.py](enclosure.py), [panel.py](panel.py) and [pose.py](../pose.py). SolidCraft imports the mechanical STEP. The supplier STEP files remain under their own terms. [vendor.py](vendor.py) records the sources and hashes. Use Python 3.12 and SolidCraft CLI 0.61 from this directory. Keep the temporary cache at /tmp/ndfit local and refresh it when changing supplier revisions.
+Set the rear shell depth allowance in [depth.py](depth.py). The remaining dimensions are in [enclosure.py](enclosure.py), [panel.py](panel.py) and [pose.py](../pose.py). SolidCraft imports the mechanical STEP. The supplier STEP files remain under their own terms. [vendor.py](vendor.py) records the sources and hashes. Use Python 3.12 and SolidCraft CLI 0.61 from this directory. Keep the temporary cache at /tmp/ndfit local and refresh it when changing supplier revisions.
 
 ```sh
 python -m pip install cadquery==2.8.0 trimesh==5.2.4 matplotlib shapely rtree

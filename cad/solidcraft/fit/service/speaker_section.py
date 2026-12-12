@@ -38,7 +38,7 @@ def text(x, y, t, size=11, w="regular", c=ink):
     fig.text(x, y, t, fontsize=size, color=c, weight=w, va="center")
 
 
-text(0.04, 0.925, "Nodie B    /    Speaker mount and sound path", 22, "bold")
+text(0.04, 0.925, "Nodie Orb    /    Speaker mount and sound path", 22, "bold")
 text(
     0.04,
     0.865,

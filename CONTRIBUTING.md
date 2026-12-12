@@ -1,4 +1,4 @@
-# Contributing to Nodie Clock-Orb
+# Contributing to Nodie Orb
 
 Thanks for your interest! This is an open hardware + docs project for a 3D-printed Nodie desk
 device. Contributions of all sizes are welcome — a cleaner CAD module, a build you've printed, a
@@ -9,7 +9,7 @@ fix to the wiring notes, a better speaker mount, or just a photo of yours on a s
 - **CAD** — edit the [CadQuery source](cad/solidcraft/fit/service/enclosure.py) and follow the [rebuild and inspection guide](cad/solidcraft/fit/service/README.md#rebuild-and-inspect).
 - **Docs** — tighten BUILD.md / INSTALLATION.md, fix part links in BOM.md, add gotchas.
 - **Software** — the clock-idle → wake-to-Nodie front-end lives in the main
-  [`nodie`](https://github.com/knowall-ai/nodie) repo; open issues/PRs there for the client itself.
+  [`nodie`](https://github.com/knowall-ai/nodie) repo. Open issues/PRs there for the client itself.
 
 ## Ground rules
 - **Keep it parametric.** Name dimensions in millimetres and identify estimates in the source.
@@ -20,7 +20,7 @@ fix to the wiring notes, a better speaker mount, or just a photo of yours on a s
 
 ## Workflow
 1. Fork and branch (`feature/...` or `fix/...`).
-2. Make the change; if it's CAD, export and eyeball the affected STL.
+2. For CAD changes, export and inspect each affected STL.
 3. Open a PR describing the change, your test (printed? previewed?), and any new parameters.
 4. A maintainer reviews for printability and fit.
 

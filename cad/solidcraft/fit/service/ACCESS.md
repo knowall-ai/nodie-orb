@@ -1,6 +1,6 @@
-# Nodie B · Removable side panel
+# Nodie Orb side panel and fit samples
 
-[Assembly](README.md) · [STEP](Nodie-B-access.step) · [SolidCraft](Nodie-B-access.sc) · [BOM](../../../../BOM.md) · [Audio wiring](../../../../INSTALLATION.md#3-design-b-audio-bench-test)
+[Assembly](README.md) · [STEP](Nodie-B-access.step) · [SolidCraft](Nodie-B-access.sc) · [BOM](../../../../BOM.md) · [Audio wiring](../../../../INSTALLATION.md#3-audio-bench-test)
 
 ## Side cover
 
@@ -20,7 +20,7 @@ See [print orientation and supports](PRINTING.md) and the [socket fit check](../
 
 Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and keyed foot retention. Then use these two cut sections from the hatch before printing the large parts. Reuse the speaker chamber on the full build.
 
-| Trial | Parts | Acceptance check |
+| Fit sample | Parts | Acceptance check |
 |---|---|---|
 | Front left foot | [Pilot coupon](print/Pilot-coupon.stl) and [FL foot](print/Foot-FL.stl) | Fit a spare M3 insert to the raised circular end, then check that the pins seat freely and the screw stays below the sole. |
 | Rear USB-C | [Power sample](print/Power-test.stl) | Check the socket has 17–19 mm screw centres and fit the panel socket from inside. Seat both M3 × 6 pan heads on the flat exterior and check the plug housing clears them. Test screw retention, full plug travel and unplugging before printing the hatch. |

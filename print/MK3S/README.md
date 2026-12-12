@@ -1,4 +1,4 @@
-# Nodie B on the Prusa MK3S+
+# Print Nodie Orb on the Prusa MK3S+
 
 The same plates serve the Pi 5 alone and the [optional AI HAT+ 2](../../cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2). Print all eleven parts and three fit samples in **Prusament PETG Carbon Fiber** on four plates. The [four keyed feet](../../cad/solidcraft/fit/service/README.md#fit-the-four-feet) print alongside the clamp and port cover. The rear hatch nests inside the fascia. These positions keep the visible faces flat and the speaker duct clear.
 
@@ -6,7 +6,7 @@ The same plates serve the Pi 5 alone and the [optional AI HAT+ 2](../../cad/soli
 
 ## Start with the fit plate
 
-1. [Download the four SD-card files](Nodie-B-MK3S-PETG-CF-SD.zip). Extract to a fresh folder, preview in PrusaSlicer and copy to the SD card. Use the matching fascia, clamp, sleeve, feet and [revised seam gasket](../../cad/solidcraft/fit/service/gaskets.svg) together. Earlier rim screw positions differ.
+1. [Download the four SD-card files](Nodie-B-MK3S-PETG-CF-SD.zip). Extract to a fresh folder, preview in PrusaSlicer and copy to the SD card. Use the matching fascia, clamp, sleeve, feet and [seam gasket](../../cad/solidcraft/fit/service/gaskets.svg) together.
 2. Print **00-FIT** first. Check the inserts, [power socket and speaker](../../cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) on the samples. Fit the socket in the 17–19 mm slots. Check that the plug clears both exposed M3 × 6 pan heads before plate 02. Keep the speaker chamber and mic saddle.
 3. Print **01-FEET**. Try the FL foot on the raised end of the pilot coupon with a spare 5 mm long M3 insert and one M3 × 10 screw. Check the keyed pins, head recess and fit. Keep all four feet.
 4. Use **02-FACE** for the fascia and hatch. Both print without supports. Check the [11 mm speaker bridge and USB-C slots](../../cad/solidcraft/fit/service/PRINTING.md#rear-hatch-without-supports) on the samples first.
@@ -24,4 +24,4 @@ The same plates serve the Pi 5 alone and the [optional AI HAT+ 2](../../cad/soli
 
 PrusaSlicer 2.9.4 estimated the totals before rounding individual times. The plates use 0.20 mm layers, 15% grid infill and three perimeters, except for plate 02 which uses four to reinforce the insert bosses. Only the sleeve uses supports, about 4.68 g excluding the brim and skirt. The sleeve has 6 mm support spacing and a 35° threshold. The nozzle and bed start at 260 °C and 85 °C, then run at 265 °C and 90 °C. The sleeve stands on the rear rim.
 
-All four projects were sliced and the 14 meshes checked against the [source STLs](../../cad/solidcraft/fit/service/print). Physical fit, first-layer adhesion and support removal still need a trial. Re-slice after any geometry or material change.
+All four projects were sliced and the 14 meshes checked against the [source STLs](../../cad/solidcraft/fit/service/print). Check first-layer adhesion on each plate. Inspect the sleeve after support removal and dry-fit the parts before installing the electronics. Re-slice after any geometry or material change.

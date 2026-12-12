@@ -51,7 +51,7 @@ def profile(box, colour):
     ax.add_patch(Rectangle((y, z), y1 - y, z1 - z, fc=colour, ec=ink, lw=0.85))
 
 
-caption(0.04, 0.92, "Nodie    /    Removable USB-C power", 22, w="bold")
+caption(0.04, 0.92, "Nodie Orb    /    Rear USB-C power", 22, w="bold")
 caption(
     0.04,
     0.858,
@@ -162,7 +162,7 @@ if preview:
             cmap=matplotlib.colors.ListedColormap([color]),
             zorder=3,
         )
-    caption(0.691, 0.836, "Proposed 250 mm extension", 12, ink, "bold")
+    caption(0.691, 0.836, "250 mm USB-C extension", 12, ink, "bold")
 for i, (title, body) in enumerate(
     [
         (
