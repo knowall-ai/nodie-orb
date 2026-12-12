@@ -99,12 +99,25 @@ Use the same foam assortment as the other seals. The flat duct ring measures **3
 
 The [STEP check](cad/solidcraft/fit/service/gasket_check.py) confirms that the free ring footprint sits on both faces when centred. At the narrowest point the whole 1 mm width is used, with no groove to retain the ring. The 0.75 mm gap requires 25% squeeze. The silicone can spread or roll as the hatch slides in. Try one on the empty assembly first. Stop if the hatch resists, and check for displacement, even contact and buzz before relying on it. Keep the foam ring as the baseline.
 
+### Four stock O-rings
+
+The [grooved seat trial](cad/solidcraft/fit/service/ring-test/) uses one ring at each location. These are selections visible in the Amazon UK listings supplied for the prototype. Verify the selected variant before ordering, as the links may open on a different size. The dimensions below are outside diameter × inside diameter × round section in mm.
+
+| Location | Size | Candidate |
+|---|---|---|
+| Speaker rim | 40 × 36 × 2 | [Mandouer nitrile](https://www.amazon.co.uk/dp/B0G8DTR2XP) |
+| Chamber rim | 45 × 41 × 2 | [Mandouer nitrile, select 45 × 41](https://www.amazon.co.uk/dp/B0G8DTR2XP) |
+| Duct inlet | 36 × 34 × 1 | [Sourcing Map silicone](https://www.amazon.co.uk/dp/B08F1YG24S) |
+| Mic inlet | 6 × 4 × 1 | [uxcell silicone, select 6 × 4](https://www.amazon.co.uk/dp/B08F23TSMG) |
+
+Use the [test plate](cad/solidcraft/fit/service/ring-test/Seal-test.3mf) first. The standard hatch and sleeve still use foam. The trial retains the small magnet pad and wire seal and requires the display and seam checks below.
+
 ### Three-ring trial
 
 Use the [three-ring A4 template](cad/solidcraft/fit/service/gaskets-trial.svg) and [dimensions](cad/solidcraft/fit/service/gasket-trial.csv) for a reversible trial. Print at 100% and verify the 100 mm reference line. Keep the magnet pad and speaker wire seal. The [standard dimensions](cad/solidcraft/fit/service/gasket-sizes.csv) and [full-size template](cad/solidcraft/fit/service/gaskets.svg) remain available for all six rings.
 
 - Keep the duct ring and microphone ring. These close the gaps around the speaker outlet and microphone inlet.
-- Try mounting the display directly to the clamp with all four M4 posts seated. The model has a 0.55 mm gap at the front lip and 0.45 mm minimum clearance to the fascia. Check all around the screen before and during a gentle touch test. Refit the display ring if the module moves, flexes, buzzes, touches the fascia or admits unwanted light or dust. This restores the four-ring trial.
+- Try mounting the display directly to the clamp with all four M4 posts seated. The model has a 0.55 mm gap at the front lip and 0.45 mm minimum clearance to the fascia. Check all around the screen before and during a gentle touch test. Refit the display ring if the module moves, flexes, buzzes, touches the fascia or admits unwanted light or dust. This brings the foam count to four.
 - Try one **44.4 mm OD × 34 mm ID** flat foam washer in place of the separate driver and chamber rings. Both sit on the same shelf. The [STEP check](cad/solidcraft/fit/service/gasket_check.py) verifies the nominal installed envelope. The two contact zones have different heights. For example, 1.2 mm soft foam would compress about 17% under the driver and 33% under the cup. Check the material and actual driver before choosing stock.
 - Dry-fit without the outer seam ring. The shoulder and four side screws locate the two parts. Expect the 0.48 mm seam to remain visible. Refit the ring if the joint moves, clicks, leaks light or buzzes. Do not tighten the screws to close the gap.
 
