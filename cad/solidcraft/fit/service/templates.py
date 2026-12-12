@@ -38,7 +38,7 @@ if __name__ == "__main__":
     ):
         row = [title, 1, od, id_, t, "Confirm uncompressed foam thickness"]
         sizes.append(row)
-        if title in ("Display", "Duct", "MEMS"):
+        if title in ("Duct", "MEMS"):
             trial.append(row)
         for dia in (od, id_):
             svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
@@ -96,14 +96,20 @@ if __name__ == "__main__":
     # Keep the 100 mm calibration line and use independent centres for each
     # seal since the required stock thickness varies.
     trial_svg = [svg[0], '<rect width="210" height="297" fill="white"/>', svg[1]]
-    trial_labels = []
-    for row, (x, y) in zip(
-        trial[1:-1], [(78, 78), (104, 182), (169, 182), (38, 182)], strict=True
-    ):
+    trial_labels = [
+        (20, 22, "Nodie Orb   /   Three-ring trial"),
+        (20, 32, "Print A4 at 100%. Check 100 mm between ticks."),
+        (
+            20,
+            40,
+            "Use flat foam. Values are installed gaps. Select stock by compression.",
+        ),
+    ]
+    for row, (x, y) in zip(trial[1:-1], [(104, 86), (169, 86), (38, 86)], strict=True):
         title, _, od, inner, gap, _ = row
         for dia in (od, inner):
             trial_svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
-        tx, ty = (150, 78) if title == "Display" else (x - 18, 211)
+        tx, ty = x - 18, 118
         trial_labels.append((tx, ty, title))
         if title == "Driver and chamber":
             trial_labels.extend(
@@ -113,31 +119,29 @@ if __name__ == "__main__":
             trial_labels.append((tx, ty + 6, f"{gap} mm installed"))
     trial_svg.extend(
         [
-            '<rect x="20" y="232" width="14" height="6"/>',
-            '<path d="M20 255v5m0 -2.5h100m0 -2.5v5"/></g>',
+            '<rect x="20" y="150" width="14" height="6"/>',
+            '<path d="M20 186v5m0 -2.5h100m0 -2.5v5"/></g>',
             '<g font-family="sans-serif" font-size="3.4">',
         ]
     )
     trial_labels.extend(
         [
-            (144, 23, "Nodie Orb"),
-            (144, 30, "Four-ring trial"),
             (
                 39,
-                236,
+                154,
                 "Magnet pad 14 x 6 mm. Measure the gap before choosing pad stock.",
             ),
-            (20, 266, "A4 at 100%. Check 100 mm between ticks."),
             (
                 20,
-                274,
-                "Ring labels give compressed gaps. Use separate foam grades as required.",
+                168,
+                "Use the standard display ring if the screen moves, flexes or touches the fascia.",
             ),
             (
                 20,
-                282,
-                "Test both speaker seals and check the bare case seam for rattles.",
+                175,
+                "Check the case seam for rattles and both speaker rims for even contact.",
             ),
+            (20, 197, "100 mm"),
         ]
     )
     trial_svg.extend(f'<text x="{x}" y="{y}">{s}</text>' for x, y, s in trial_labels)

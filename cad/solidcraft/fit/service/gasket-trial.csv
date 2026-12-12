@@ -1,5 +1,4 @@
 Part,Qty,OD mm,ID mm,Installed gap mm,Notes
-Display,1,124.8,120.4,0.55,Confirm uncompressed foam thickness
 Duct,1,36,32,0.75,Confirm uncompressed foam thickness
 MEMS,1,6.4,4.6,1.87,Confirm uncompressed foam thickness
 Driver and chamber,1,44.4,34,1.0 at driver / 0.8 at cup,Single flat foam washer for compression trial only
