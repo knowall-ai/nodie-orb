@@ -19,6 +19,24 @@ full-screen on a **Raspberry Pi 5** behind a **4″ round touchscreen**.
 
 The round 140 mm enclosure leans back **5°** on three removable feet with **72 mm** between the front centres. The rounded back houses a removable audio module. A split clamp holds the power lead, which plugs directly into the Pi inside.
 
+### Port access with the case closed
+
+<p align="center">
+  <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie Design B with the orange voice ring, angled touchscreen and side port opening"></a>
+</p>
+
+[![Exploded view of the same ported Nodie showing the display, Pi 5, three feet, microphone, speaker chamber and rear hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
+
+The small blue board above the speaker chamber is the Adafruit 6049 I²S microphone. The grey block beside the Pi marks the space reserved for the cooler. Wiring is omitted. Open the [interactive parts guide](cad/solidcraft/fit/service/exploded.html) locally and choose **Show ported version** to inspect the parts.
+
+The [access version](cad/solidcraft/fit/service/ACCESS.md) exposes Ethernet, USB-A, micro-HDMI, microSD and the power button. The I²S mic leaves all four USB-A ports available. Try the [speaker and cable samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before a full print.
+
+[Parts and UK suppliers](BOM.md) · [Access STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Access SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [Wiring and audio test](INSTALLATION.md#3-design-b-audio-bench-test)
+
+[USB side](renders/Nodie-access-B.png) · [Card side](renders/Nodie-access-B-rear.png) · [Underside grille](renders/Nodie-access-B-underside.png) · [Exploded view on a light background](renders/Nodie-access-B-exploded.png)
+
+### Closed sleeve with USB microphone
+
 [Parts and UK suppliers](BOM.md) · [Assembly and checks](cad/solidcraft/fit/service/README.md) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-service.sc) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-service.step) · [Print files](cad/solidcraft/fit/service/print)
 
 | Assembled | Rear and underside | Audio module |
@@ -34,18 +52,6 @@ Open the [interactive parts guide](cad/solidcraft/fit/service/exploded.html) loc
 The microphone sits under the small inlet at the top. The closed version uses a USB microphone and the port-access version uses an Adafruit 6049 I²S mic. A [removable speaker chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) encloses the back of the driver. The cone faces a sealed duct leading to 24 grille holes around the rear foot. Test the seals and mic pickup on the physical build.
 
 [![Speaker section and grille clearance](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
-
-### Port access with the case closed
-
-The [access version](cad/solidcraft/fit/service/ACCESS.md) opens the sleeve for Ethernet, USB-A, micro-HDMI, microSD and the power button. The Adafruit I²S mic leaves the USB ports available. Power still enters on the fixed rear lead. Try the [speaker and cable samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before a full print.
-
-[![Port access and MEMS version, exploded](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
-
-[Assembled studio view](renders/Nodie-access-B-studio.png) · [Light background](renders/Nodie-access-B-exploded.png) · [Underside grille](renders/Nodie-access-B-underside.png)
-
-The little blue board above the speaker chamber is the Adafruit 6049 microphone. The grey block next to the Pi marks the space reserved for the cooler. Open the [interactive guide](cad/solidcraft/fit/service/exploded.html) locally and choose **Show ported version** to inspect the parts.
-
-[USB side](renders/Nodie-access-B.png) · [Card side](renders/Nodie-access-B-rear.png) · [Access STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Access SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [Wiring and audio test](INSTALLATION.md#3-design-b-audio-bench-test)
 
 ## What it is
 - **Idles as a clock** — a clean round clock face, always-on.
