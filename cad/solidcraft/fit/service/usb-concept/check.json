@@ -1,0 +1,10 @@
+{
+  "slide_mm": 44,
+  "slide_step_mm": 1,
+  "installed_blocked_by_mm": 1.5,
+  "carrier_to_sleeve_mm": 0.751,
+  "checked_pairs": 55,
+  "plug_to_hatch_mm": 1.0,
+  "socket_to_chamber_mm": 5.026,
+  "step_solids": 7
+}
