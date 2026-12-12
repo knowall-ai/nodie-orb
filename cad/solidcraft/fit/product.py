@@ -27,7 +27,16 @@ parser.add_argument('--power', action='store_true', help="Show the proposed DC l
 parser.add_argument('--moulded', action='store_true', help="B with integral feet")
 parser.add_argument('--exploded', action='store_true', help="Separate B along its axis")
 parser.add_argument('--underside', action='store_true', help="Tilt B for a rear underside inspection")
+parser.add_argument('--service',action='store_true',help='Mechanical B revision')
+parser.add_argument('--carrier',action='store_true',help='Audio carrier detail')
 args = parser.parse_args()
+if args.carrier:
+    args.service=True
+    args.angle=-34
+if args.service:
+    args.tripod=True
+    if args.view!='B' or args.power:
+        parser.error('Select B and a service view')
 if args.power:
     if args.exploded or args.underside:
         parser.error('Use --power alone')
@@ -61,6 +70,9 @@ if args.tripod:
     prefix = 'Nodie-tripod-'
     if args.power or args.exploded:
         suffix = '-power' if args.power else '-exploded'
+if args.service:
+    prefix = 'Nodie-service-'
+    if args.carrier:suffix='-carrier'
 out = args.out or RENDERS / (prefix + args.view + suffix + '.png')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -237,6 +249,9 @@ def obj(name, vertices, faces, mat):
 
 
 def import_model(letter, xoffset):
+    if args.service:
+        from service.render import setup
+        return setup(args,obj,assign,material,shell,inside,metal,lip,rubber)
     model = 'B-tripod' if args.tripod else 'B-moulded' if args.moulded else 'Round-'+letter if args.rounded else letter
     with tempfile.TemporaryDirectory() as temp:
         path = (args.snapshots or Path(temp)) / f'fit{model}.json'
@@ -292,7 +307,7 @@ def import_model(letter, xoffset):
 
 
 def reflection_card(offset):
-    if args.rear or args.exploded:
+    if args.rear or args.exploded or args.carrier:
         return
     # A flagged strip light below the lens appears only in glossy reflections.
     a = math.radians(args.angle)
@@ -387,6 +402,10 @@ if args.power:
     camera.data.ortho_scale = 1.95
     point_to(camera, (.055,0,0))
     sweep.location.z = -.17
+if args.carrier:
+    camera.data.ortho_scale=1.42
+    camera.location=(0,-7,2.1)
+    point_to(camera,(0,0,0))
 scene.use_nodes = True
 tree = scene.node_tree
 glare = tree.nodes.new('CompositorNodeGlare')

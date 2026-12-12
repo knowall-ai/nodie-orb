@@ -1,0 +1,57 @@
+{
+  "Fascia": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 43771.01
+  },
+  "Clamp": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 25001.9
+  },
+  "Foot 1": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 6735.16
+  },
+  "Foot 2": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 6735.2
+  },
+  "Foot 3": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 3164.2
+  },
+  "Sleeve": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 123363.62
+  },
+  "Driver bridge": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 1113.87
+  },
+  "Mic keeper": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 933.77
+  },
+  "Cable shoe": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 3375.38
+  },
+  "Cable jaw": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 1220.35
+  },
+  "Audio hatch": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 43095.36
+  }
+}

@@ -1,6 +1,8 @@
 # Nodie Orb · two audio layouts
 
-## Selected design · B with three ball feet
+> For the latest build, use the [serviceable B enclosure](service/README.md). The studies below use earlier dimensions and power hardware.
+
+## Earlier design · B with three ball feet
 
 [![Nodie B, three feet and split cable insert](../../../renders/Nodie-tripod-B-underside.png)](../../../renders/Nodie-tripod-B-underside.png)
 

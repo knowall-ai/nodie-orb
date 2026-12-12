@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodie Orb · B / Parts guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1540px;background:#f6f6f4;color:#20242b;font:16px/1.45 system-ui,sans-serif;padding:2.5vw}
+header,footer,nav{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}header{margin-bottom:1.1em}
+h1{font-size:clamp(24px,2.5vw,40px);letter-spacing:-.04em;line-height:1.15;margin:.18em 0 0}
+small{font-weight:650;letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:#51535c}
+a{color:#244355;font-size:14px;font-weight:600;text-underline-offset:4px}
+figure{margin:0;position:relative}
+img{width:100%;display:block;border-radius:16px}
+button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.pin{position:absolute;transform:translate(-50%,-50%);height:clamp(19px,2.1vw,34px);aspect-ratio:1;border-radius:50%;background:#16202bf0;color:white;font-size:clamp(10px,1vw,14px);border:1.5px solid #ffffffcf;font-weight:600;padding:0;box-shadow:0 1px 6px #0002}
+#key{display:grid;grid-template-columns:repeat(4,1fr);gap:5px 10px;margin:1.1em 0}
+#key button{display:flex;align-items:center;gap:.7em;text-align:left;padding:.55em .7em;background:white;border-radius:7px;font-size:14px}
+#key b{font:600 12px ui-monospace,monospace;color:#62758a}
+#key [aria-pressed=true],.pin[aria-pressed=true]{background:#ff812e;color:#17191d}
+#key [aria-pressed=true] b{color:#17191d}
+#info{min-height:3em;margin:0 0 .9em}
+footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66}
+@media(max-width:740px){#key{grid-template-columns:repeat(2,1fr);gap:5px}#key button{font-size:12px}nav{gap:.75em}.pin{height:16px;font-size:9px}#info{font-size:14px}body{padding:4vw}}
+</style>
+<header>
+<div><small>Nodie Orb &nbsp; / &nbsp; B &nbsp; · &nbsp; 96.3 mm &nbsp; · &nbsp; 5°</small><h1>Inside the rounded shell</h1></div>
+<nav><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
+</header>
+<figure id="diagram">
+<img src="../../../../renders/Nodie-service-B-exploded.png" alt="Exploded Nodie B with display at left, Pi and sleeve in the centre, three feet below and audio module on the right">
+</figure>
+<div id="key"></div>
+<p aria-live="polite" id="info"></p>
+<footer><span>Digital fit study · Cooler and USB microphone shown as allowances. Wiring omitted.</span>
+<nav><a href="Nodie-B-service.sc">SolidCraft</a><a href="Nodie-B-service.step">STEP</a><a href="validation.json">Overlap report</a></nav></footer>
+<script>
+const items=[
+ ['Display and fascia',10,48,'The Ø126 Waveshare display sits on a soft ring. The portrait and orange ring are screen content.'],
+ ['Retaining ring',23,43,'Four M4 screws fasten the clamp to the display. Four M2 screws secure the fascia. Side screws enter the four brass inserts.'],
+ ['Pi 5 and spacers',37,49,'The Pi sits on four 14 mm spacers. Withdraw the front module to access the ports.'],
+ ['Cooler allowance',46,46,'This block reserves 63.5 × 42.5 × 13.7 mm. Check fan, clip and cable clearance with the real cooler.'],
+ ['Sleeve',59,29,'The sleeve carries the top microphone inlet, bottom duct, three foot sockets and four rear mounting bosses.'],
+ ['Flexible feet',62,76,'Each flexible barb pulls through its own curved seat. Fit the three feet after inserting the front and rear modules.'],
+ ['USB microphone',73,16,'The keeper presses a shim against the microphone. An alternative saddle takes the Adafruit 6049 I²S microphone.'],
+ ['I²S amplifier',74,39,'Two M2 screws secure Adafruit 3006 to the back. Check the green terminal block and leads on the board you receive.'],
+ ['Speaker and bridge',75,56,'The 3968 driver faces down. Measure the driver depth and cut the pad so the bridge holds the magnet gently.'],
+ ['Power clamp',82,30,'Feed the USB-C plug through the open hatch. Fit the split shoe and jaw around the jacket, then connect directly to the Pi.'],
+ ['Rear hatch',92,15,'Four M3 screws hold the hatch to the sleeve. The attached shelf slides out with the audio components.']
+]
+function select(index){
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===index)))
+  document.getElementById('info').textContent=items[index][3]
+}
+items.forEach(([label,x,y],index)=>{
+  const n=String(index+1).padStart(2,'0')
+  for(const id of ['diagram','key']){
+    const button=document.createElement('button')
+    button.dataset.index=index
+    button.setAttribute('aria-label',n+' '+label)
+    if(id==='diagram'){
+      button.className='pin'
+      button.textContent=n
+      button.style.left=x+'%'
+      button.style.top=y+'%'
+      button.title=label
+    }else{
+      const number=document.createElement('b')
+      number.textContent=n
+      button.append(number,label)
+    }
+    button.onclick=()=>select(index)
+    document.getElementById(id).append(button)
+  }
+})
+select(9)
+</script>
+</html>

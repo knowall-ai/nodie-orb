@@ -17,24 +17,23 @@ full-screen on a **Raspberry Pi 5** behind a **4″ round touchscreen**.
 
 ## Current prototype · Design B
 
-The 94 mm deep rounded enclosure tilts back **5°** on three separate ball feet. The two front feet are **72 mm apart**. The discrete speaker faces down and a USB microphone sits under the top inlet.
+The round 140 mm enclosure leans back **5°** on three removable feet with **72 mm** between the front centres. The rounded back houses a removable audio module. A split clamp holds the power lead, which plugs directly into the Pi inside.
 
-[Parts list](BOM.md) · [Assembly notes and checks](cad/solidcraft/fit/README.md) · [SolidCraft](cad/solidcraft/fit/B-tripod.sc) · [STEP](cad/solidcraft/fit/B-tripod.step)
+[Parts and UK suppliers](BOM.md) · [Assembly and checks](cad/solidcraft/fit/service/README.md) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-service.sc) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-service.step) · [Print files](cad/solidcraft/fit/service/print)
 
-| Assembled | Three feet and rear panel | Proposed USB-C lead |
+| Assembled | Rear and underside | Audio module |
 |---|---|---|
-| [![Front](renders/Nodie-tripod-B.png)](renders/Nodie-tripod-B.png) | [![Underside](renders/Nodie-tripod-B-underside.png)](renders/Nodie-tripod-B-underside.png) | [![Power cutaway](renders/Nodie-tripod-B-power.png)](renders/Nodie-tripod-B-power.png) |
+| [![Front](renders/Nodie-service-B.png)](renders/Nodie-service-B.png) | [![Underside](renders/Nodie-service-B-underside.png)](renders/Nodie-service-B-underside.png) | [![Audio module](renders/Nodie-service-B-carrier.png)](renders/Nodie-service-B-carrier.png) |
 
-[![Exploded view of the selected B assembly](renders/Nodie-tripod-B-exploded.png)](renders/Nodie-tripod-B-exploded.png)
+[![Exploded view of Design B](renders/Nodie-service-B-exploded.png)](renders/Nodie-service-B-exploded.png)
 
-The renders use the SolidCraft geometry with illustrative electronics and screen artwork. Open [the parts guide](cad/solidcraft/fit/exploded.html) locally after cloning to explore the assembly. The orange lead in the cutaway connects directly to the Pi. Verify the real cable, mountings, airflow and loaded stability before printing. The assembly includes the electronic components.
+Open the [interactive parts guide](cad/solidcraft/fit/service/exploded.html) locally after cloning. The renders use supplier geometry for the Waveshare display, Pi 5, speaker and amp. The cooler and USB mic show space allowances. There is also a [STEP-checked I²S mic mount](cad/solidcraft/fit/service/MEMS-saddle.step). Check actual connectors, speaker depth, fixings and cable bends before a full print. This prototype has yet to be built and tested.
 
 ## What it is
 - **Idles as a clock** — a clean round clock face, always-on.
 - **Wakes to Nodie** — say her name and the clock gives way to her voice-ring / face.
 - **Hands-free** — speaker + microphone for natural conversation.
-- **Optional camera** — a Pi Camera Module 3 behind a small top aperture so she can *see* and do
-  face recognition / presence ("who's here") when enabled. Entirely optional and omittable.
+- **Camera** — the earlier camera concept would require a different case. Design B uses the top inlet for audio.
 
 ## Earlier concept art
 | Clock idle | Exploded | Section |
@@ -54,7 +53,7 @@ Black Panther. No Alexa, no rooting, no cloud account.
 ## Build it
 | Doc | What's in it |
 |---|---|
-| **[BOM.md](BOM.md)** | Design B quantities, supplier links and pricing notes |
+| **[BOM.md](BOM.md)** | Design B quantities, supplier links and STEP evidence |
 | **[BUILD.md](BUILD.md)** | Earlier OpenSCAD build guide |
 | **[INSTALLATION.md](INSTALLATION.md)** | Software: OS, display/camera/audio drivers, Nodie client, kiosk |
 

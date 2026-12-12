@@ -1,6 +1,6 @@
 # Nodie Clock-Orb — OpenSCAD v2 build guide
 
-> For the 5° SolidCraft design B, see the [prototype notes](cad/solidcraft/fit/README.md) and [BOM](BOM.md). The 12° pose, foot sockets and fixings below belong to the older OpenSCAD design.
+> For the 5° SolidCraft design B, see the [prototype notes](cad/solidcraft/fit/service/README.md) and [BOM](BOM.md). The 12° pose, foot sockets and fixings below belong to the older OpenSCAD design.
 
 How to build the round desktop Nodie endpoint: a Raspberry Pi 5 + Waveshare 4″ DSI Round
 touchscreen in a 3D-printed enclosure, running the Nodie web client in kiosk mode pointed at the

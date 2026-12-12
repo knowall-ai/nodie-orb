@@ -1,50 +1,60 @@
-# Nodie Orb · Bill of materials
+# Nodie Orb B · Parts for one serviceable prototype
 
-For one [rounded B prototype](cad/solidcraft/fit/README.md) with a 5° back tilt, three separate ball feet and discrete audio. See the [exploded view](renders/Nodie-tripod-B-exploded.png), [power route](renders/Nodie-tripod-B-power.png) and [STEP assembly](cad/solidcraft/fit/B-tripod.step).
+[Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-service-B-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-service.step) · [Print files](cad/solidcraft/fit/service/print)
 
-**Check the display bundle first.** [The Pi Hut](https://thepihut.com/products/4-dsi-round-touch-display) lists 15-pin ribbons. [Waveshare’s Pi 5 instructions](https://www.waveshare.com/wiki/4-DSI-TOUCH-C) specify a 22-pin, 200 mm opposite-direction FFC and a separate GPIO power lead. Confirm both are supplied for your revision or order them separately.
+## Where to buy in the UK
 
-## Electronics and cables
+**Start with The Pi Hut for the Pi, display, cooler and supply.** Its [payment FAQ](https://thepihut.com/pages/faqs) lists Bitcoin. Buy the exact speaker, amp and microphone from Adafruit or a distributor. [The Pi Hut’s amp](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) showed sold out when checked. I couldn't verify a single UK shop or Amazon basket covering every exact part. [Pimoroni](https://shop.pimoroni.com/pages/frequently-asked-questions) is another source for Pi hardware, though I couldn't confirm Bitcoin there.
 
-UK prices are indicative single-unit listings including VAT where shown. Check the selected variant, stock, VAT and delivery before ordering. The five priced lines total **£113.66**. Add the Pi, storage, speaker, cables, hardware and printed parts for a complete quote.
+**Order the display and speaker before committing to the full print.** Check the display cable pack and measure the speaker from rim to magnet. The [speaker drawing, page 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) gives 21 ± 0.5 mm. The supplier STEP measures 25 mm. The bridge allows either depth with a different foam pad.
 
-| Qty | Part | Reference and fit | Guide price |
-|---:|---|---|---:|
-| 1 | Round touchscreen | [Waveshare 4-DSI-TOUCH-C](https://thepihut.com/products/4-dsi-round-touch-display) · 4″, 720 × 720, DSI. Check the [Ø126 mm drawing](https://files.waveshare.com/wiki/4-DSI-TOUCH-C/4-dsi-touch-c-20250726.pdf) against the board revision. | £86.40 |
-| 1 | Computer | [Raspberry Pi 5](https://thepihut.com/products/raspberry-pi-5) · 4 GB suggested for a web kiosk. RAM choice is open. [Board drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf) | Choose RAM |
-| 1 | USB-C supply | [Raspberry Pi 27 W, UK plug](https://thepihut.com/products/raspberry-pi-27w-usb-c-power-supply) · [5.1 V, 5 A profile](https://www.raspberrypi.com/products/27w-power-supply/). The attached lead plugs directly into the Pi. | £11.50 |
-| 1 | Active Cooler | [Pi 5 Active Cooler SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5) | £4.80 |
-| 1 | Boot storage | [32 GB A2 microSD](https://thepihut.com/collections/raspberry-pi-sd-cards) suggested | Check price |
-| 1 each | Display leads | 22-pin FFC and GPIO power harness as above | Check bundle |
-| 1 | Downward-facing speaker | [Adafruit 3968](https://www.adafruit.com/product/3968) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3968/9745251) · 4 Ω, nominal Ø40 mm. CAD allows Ø40.2 × 21.5 mm per [drawing, p. 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4). | Check price |
-| 1 | Mono I²S amplifier | [Adafruit 3006](https://www.adafruit.com/product/3006) · [The Pi Hut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) · MAX98357A, 19.4 × 17.8 mm. Check terminal height. | £5.70 |
-| 1 | USB microphone | [Adafruit 3367](https://www.adafruit.com/product/3367) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3367/6623861) · 22.2 × 18.3 × 7 mm beneath the top inlet | £5.26 |
-| 1 | USB-A extension | Short flexible male-to-female lead for the microphone. Test the socket against the 20 × 14 × 24 mm space and measure the cable path. | Size after fit test |
-| 1 set | Audio wiring | Amplifier power, ground, three I²S signals and a two-conductor speaker lead. Confirm GPIO access with the display harness fitted. | Cut to fit |
+**Indicative subtotals from the linked listings below.** The display (£84.70), cooler (£4.80) and UK supply (£11.50) total **£101.00**. Adafruit listed the speaker ($4.95), amp ($5.95) and either USB mic ($5.95) or MEMS mic ($8.95) for **US$16.85 or US$19.85**. Add the Pi, storage, cables, hardware, prints, delivery and applicable import charges.
 
-## Optional detachable USB-C inlet
+### Electronics
 
-The CAD uses a fixed lead. To prototype a detachable inlet, try **one [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html)**. The male end goes into the Pi and the female end bolts to a revised back plate. DataPro lists a 6-inch cable, USB-PD up to 20 V / 5 A, included mounting screws and a maximum panel thickness of 2.5 mm. The plate is nominally 2.5 mm.
+Each line has quantity one unless stated. **STEP** links identify the exact manufacturer files used in the [fit checks](cad/solidcraft/fit/service/validation.json). A drawing or space allowance still requires measurement. Amazon UK search links are shopping aids only. Verify product IDs, variants, stock, VAT and delivery before paying.
 
-**Check before ordering.** The current insert has no socket mounting holes. Obtain the drawing and confirm the flange, screw spacing, speaker clearance, plug projection and usable cable length. The direct lead takes about 148 mm beyond the plug. A nominal 152 mm extension may include both connectors. Test Pi 5 power negotiation, voltage under load and both plug orientations with the intended supply before adopting it.
+| Part | Supplier / UK source | Fit evidence and selection | Amazon UK |
+|---|---|---|---|
+| 4″ 720 × 720 touchscreen | [Waveshare 4-DSI-TOUCH-C, WAV-24603](https://thepihut.com/products/4-dsi-round-touch-display) | [STEP ZIP](https://files.waveshare.com/wiki/4-DSI-TOUCH-C/4-DSI-TOUCH-C_3d.zip) · Ø126 module, 75 × 75 M4 pattern. Choose the DSI C version. | [Search](https://www.amazon.co.uk/s?k=Waveshare+24603+4-DSI-TOUCH-C) |
+| Computer | [Raspberry Pi 5](https://thepihut.com/products/raspberry-pi-5) · [Pimoroni](https://shop.pimoroni.com/products/raspberry-pi-5) | [STEP ZIP](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-010083-CA-1-rpi-5%203D%20STEP%20-%20No%20Graphics%20small%20file.zip) · 4 GB suggested for kiosk use | [Search](https://www.amazon.co.uk/s?k=Raspberry+Pi+5+4GB+board) |
+| Display FFC and GPIO power cable, one each | [Waveshare instructions](https://www.waveshare.com/wiki/4-DSI-TOUCH-C) · check display bundle first | For Pi 5 check for 22-pin, 200 mm opposite-contact FFC and separate 5 V/GND harness. The Pi Hut pack description mentions 15-pin cables. Check both connector ends and contact pitch. | [FFC search](https://www.amazon.co.uk/s?k=22+pin+FFC+200mm+opposite+contacts) |
+| Power supply | [Raspberry Pi 27 W USB-C UK](https://thepihut.com/products/raspberry-pi-27w-usb-c-power-supply) | [Power profiles](https://www.raspberrypi.com/products/27w-power-supply/) · attached lead, allow 12 × 7 × 17 mm projecting plug and Ø5 cable, both unverified | [UK plug listing](https://www.amazon.co.uk/Raspberry-Pi-USB-C-Power-Supply/dp/B0CQ5DB9JY) |
+| Active Cooler | [Raspberry Pi SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5) | [Mechanical drawing](https://pip-assets.raspberrypi.com/categories/993-raspberry-pi-active-cooler/documents/RP-008187-DS-1-raspberry-pi-active-cooler-mechanical-drawing.pdf) · 63.5 × 42.5 × 13.7 allowance only, check fan and clips | [Search](https://www.amazon.co.uk/s?k=SC1148+Raspberry+Pi+5) |
+| Boot storage | [32 GB A2 microSD](https://thepihut.com/collections/raspberry-pi-sd-cards) | Insert before closing. Check card access with front withdrawn. | [Search](https://www.amazon.co.uk/s?k=Raspberry+Pi+32GB+A2+microSD) |
+| Speaker, Ø40, 4 Ω, 5 W | [Adafruit 3968](https://www.adafruit.com/product/3968) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3968/9745251) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3968%20Speaker%2040mm) · measure depth and check solder tabs | [Search](https://www.amazon.co.uk/s?k=Adafruit+3968+speaker) |
+| I²S mono amplifier | [Adafruit 3006 MAX98357A](https://www.adafruit.com/product/3006) · [The Pi Hut](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/3006%20MAX98357) · 12.7 mm mounting centres. Check terminal block separately. | [Search](https://www.amazon.co.uk/s?k=Adafruit+3006+MAX98357A) |
+| Audio harness | [Stranded hookup wire](https://www.adafruit.com/product/1970) · [GPIO leads](https://thepihut.com/search?q=jumper+wires) | Power, ground, clock, word select and data to amp. Two insulated conductors from amp outputs to speaker. Allow slack for disassembly. | [Search](https://www.amazon.co.uk/s?k=flexible+stranded+hookup+wire+jumper+leads) |
 
-[Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm) is a 25 cm right-angle alternative. Pimoroni mentions Pi 5 PD support for its current batch. Confirm the 5 A rating before considering this part. Neither adapter is in the priced subtotal.
+### Choose one microphone
 
-## Fabrication and mounting
+| Route | Purchase | Fit and remaining work |
+|---|---|---|
+| **Preferred for STEP coverage** | [Adafruit 6049 ICS-43434](https://www.adafruit.com/product/6049) · [Amazon UK search](https://www.amazon.co.uk/s?k=Adafruit+6049+ICS-43434) | [Manufacturer STEP](https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/6049%20I2S%20MEMS%20Microphone) · [tested saddle](cad/solidcraft/fit/service/MEMS-saddle.step). Add 2 M2 × 6 screws and 2 M2 inserts, a seal and flying leads. Replaces the USB keeper, pad, shim and extension. Verify simultaneous I²S input and output on the Pi before choosing this route. |
+| **USB, shown in the assembly** | [Adafruit 3367](https://www.adafruit.com/product/3367) · [DigiKey UK](https://www.digikey.co.uk/en/products/detail/adafruit-industries-llc/3367/6623861) · [Amazon UK search](https://www.amazon.co.uk/s?k=Adafruit+3367+microphone) | No verified STEP. Space reserved for 18.3 × 7 × 22.2 mm mic. Needs one [short right-angle USB-A extension](https://www.amazon.co.uk/s?k=short+right+angle+USB+A+male+female+extension). Check orientation, 20 × 14 × 23 mm female housing and 14 × 8 × 14 mm plug projection before buying. |
 
-| Qty | Part | Specification or remaining check |
+### Fasteners and soft parts
+
+Dimensions in mm. Lengths measured under the head. These are nominal CAD sizes. Match the supplier's head, insert and pilot drawings to the [test coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl) before buying a full set. Hardware links are UK searches. The parts have simplified geometry in the assembly and no verified supplier STEP.
+
+| Qty | Item | Location / limit |
 |---:|---|---|
-| 1 each | Collar, bezel, rounded sleeve, back plate and display clamp | Matte charcoal PETG suggested. Verify the seam, retention and panel attachment before printing. |
-| 2 front + 1 rear | Separate feet | Flexible TPU suggested. Ø25 mm ball blanks with curved seats and Ø15 mm soles. Front centres are 72 mm apart. Use the correct saddle for each position. Bond and test on a sample first. |
-| 1 pair | Split cable insert | Left and right halves for the 22 × 13 mm rear opening. Measure the cable before using the nominal Ø5.4 mm bore. |
-| 1 | Cable strain relief | Select after measuring the lead. The clearance insert alone cannot retain the cable under pull. |
-| 4 | M2.5 risers and matching fixing sets | CAD assumes a 13.6 mm rise above the display posts. Confirm both thread ends, stack height and screw engagement. |
-| 4 | M4 clamp fixings | 75 × 75 mm display mounting pattern. Verify thread depth before choosing lengths. Check the supplied screw pack first. |
-| 1 each | Speaker baffle, throat and amp shelf | Ø34 mm sound opening. Dry-fit the speaker surround and terminals. |
-| 1 set | Mesh, acoustic seals and retention | Trim mesh to the vent area. Prototype the speaker seal, mic clip, amp attachment and cover fixings. |
+| 4 | [M4 × 6](https://www.amazon.co.uk/s?k=M4+x+6+low+profile+screws) | Display posts, head ≤ Ø7.8 × 2.2 |
+| 4 | [M2.5 × 18](https://www.amazon.co.uk/s?k=M2.5+x+18+low+profile+screws) | Pi to display, head ≤ Ø4.5 × 1.65. Check blind depth before tightening. |
+| 4 | [14 mm unthreaded M2.5 spacers](https://www.amazon.co.uk/s?k=M2.5+14mm+unthreaded+spacer) | Nominal Ø4.84 outside, Ø2.64 bore. Cut tube to length if needed. |
+| 4 + 4 | [M3 × 10 and M3 × 8](https://www.amazon.co.uk/s?k=M3+8mm+10mm+low+profile+screws) | Side ears and rear hatch respectively, head ≤ Ø5.8 × 1.9 |
+| 2 | [M2.5 × 8](https://www.amazon.co.uk/s?k=M2.5+x+8+low+profile+screws) | Speaker bridge, head ≤ Ø4.8 × 1.8 |
+| 8 | [M2 × 8](https://www.amazon.co.uk/s?k=M2+x+8+small+head+machine+screws) | 4 fascia, 2 mic, 2 cable shoe. Use ≤ Ø3.4 heads on fascia to leave 0.2 radial clearance at the mouth. |
+| 2 + 2 | [M2 × 6 and M2 × 10](https://www.amazon.co.uk/s?k=M2+6mm+10mm+low+profile+screws) | Amp and cable jaw respectively. General M2 head ≤ Ø3.8 × 1.5. |
+| 12 + 2 + 8 | [Brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
+| 1 set | [Compliant foam sheet](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Cut to [A4 gasket pattern](cad/solidcraft/fit/service/gaskets.svg). Select stock by compressed thickness. |
+| 1 | [Split silicone sleeve](https://www.amazon.co.uk/s?k=thin+wall+silicone+tubing+5mm+ID) | Cable liner, 11 long, nominal Ø6.3 outside, Ø5 inside. Size for grip on the measured jacket and test under pull. |
+| 8 rigid + 3 flexible | [PETG](https://www.amazon.co.uk/s?k=matte+charcoal+PETG+filament) and [TPU](https://www.amazon.co.uk/s?k=black+flexible+TPU+filament) | [Individual STLs](cad/solidcraft/fit/service/print). Use one mic holder only. The coupon is a separate test print. |
 
-## Prototype checks
+The USB build uses **30 screws and 22 inserts**. The MEMS route uses **32 screws and 24 inserts**. The [hardware inventory](cad/solidcraft/fit/service/hardware.json) gives the USB assembly counts.
 
-- Feed the unplugged supply lead through the loose rear plate and sleeve, plug into the Pi, then fit the insert halves around the cable. This leaves a fixed lead. The [clearance estimate](cad/solidcraft/fit/B-tripod.power.json) assumes a 5 mm cable and a 12 × 7 × 17 mm projecting plug. Confirm bend radius and strain relief on real hardware.
-- The [CAD checks](cad/solidcraft/fit/B-tripod.checks.json) cover component envelopes. Verify the assembly sequence, cable routing, cooler airflow, speaker isolation and tipping resistance with the loaded unit. The STEP includes the electronics and screen artwork. Export individual case parts for printing.
-- [Route A](cad/solidcraft/fit/speakerphone.md) uses an EMEET OfficeCore M0 and a deeper enclosure. It is a separate alternative. The optional [Camera Module 3](https://thepihut.com/products/raspberry-pi-camera-module-3) would need a Pi 5 camera ribbon, mount and aperture. Neither accessory is included in this B build. See [camera privacy](SECURITY.md).
+### Rear USB-C and alternatives
+
+The unplugged supply lead passes through the loose hatch and connects directly to the Pi. A removable shoe and jaw grip its jacket through a liner. There is **no detachable rear socket**. [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html) and [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm) would require a redesigned hatch, verified connector STEP and a Pi power test. Leave both off this order.
+
+The [speakerphone design](cad/solidcraft/fit/speakerphone.md) and optional camera belong to other concepts. Neither is included in this enclosure.

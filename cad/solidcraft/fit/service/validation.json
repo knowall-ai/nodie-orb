@@ -1,0 +1,71 @@
+{
+  "conflicts": [],
+  "thread_contacts": [
+    [
+      "Screw display 0 M4x6",
+      "screen",
+      7.3428
+    ],
+    [
+      "Screw display 1 M4x6",
+      "screen",
+      7.3428
+    ],
+    [
+      "Screw display 2 M4x6",
+      "screen",
+      7.3428
+    ],
+    [
+      "Screw display 3 M4x6",
+      "screen",
+      7.3428
+    ],
+    [
+      "Screw board 0 M2.5x18",
+      "screen",
+      3.0945
+    ],
+    [
+      "Screw board 1 M2.5x18",
+      "screen",
+      3.0945
+    ],
+    [
+      "Screw board 2 M2.5x18",
+      "screen",
+      3.0945
+    ],
+    [
+      "Screw board 3 M2.5x18",
+      "screen",
+      3.0945
+    ]
+  ],
+  "tested": 294,
+  "bought": {
+    "screen": {
+      "solids": 1,
+      "candidate_pairs": 17,
+      "sha256": "8fbd9fc049e70864248af4b87fa3432308a9c953ba23cd5f3444a4c4fbd26b7d"
+    },
+    "pi": {
+      "solids": 2689,
+      "candidate_pairs": 4,
+      "sha256": "6841637b4cfa97637bf34b529bfe896f24d9634b2c40b57a156781f55d88f06f"
+    },
+    "amp": {
+      "solids": 17,
+      "candidate_pairs": 36,
+      "sha256": "bdc3c4c3dcbb7402eb73427a87efb1fe99a8b674fa7217ac56fc2315b027ec93"
+    },
+    "speaker": {
+      "solids": 5,
+      "candidate_pairs": 10,
+      "sha256": "171b0f00f335666e2da564579751df88a5433335fbae7fd2364da591588d4370"
+    }
+  },
+  "max_rear_radius": 50.934,
+  "hatch_throat_radial_gap": 0.966,
+  "floor_clearance": 5.517
+}

@@ -1,0 +1,26 @@
+{
+  "source": [
+    "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/main/6049%20I2S%20MEMS%20Microphone/6049%20I2S%20MEMS%20Microphone.step",
+    "17d7d91b8570a6b23339977a5fd00869c6564865680c249838bebdea22e6578c"
+  ],
+  "solid_count": 83,
+  "bounds": [
+    -8.255,
+    62.6215,
+    43.3175,
+    8.255,
+    75.3215,
+    45.92
+  ],
+  "interference": [],
+  "adapter": {
+    "closed": true,
+    "solids": 1,
+    "volume_mm3": 1598.02
+  },
+  "port_xyz": [
+    0,
+    67.5,
+    45.85
+  ]
+}
