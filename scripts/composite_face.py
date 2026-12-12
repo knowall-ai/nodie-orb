@@ -49,6 +49,6 @@ ImageDraw.Draw(gloss).ellipse([cx-rx*0.8,cy-ry*1.05,cx+rx*0.8,cy-ry*0.2],fill=40
 gloss=gloss.filter(ImageFilter.GaussianBlur(40))
 out=Image.composite(Image.new("RGB",(W,Hh),(255,255,255)),out,gloss)
 d=ImageDraw.Draw(out)
-d.text((cx-20,cy+ry*0.72),"nod.ie",fill=(150,150,155))
+d.text((cx,cy+ry*0.72),"Nodie",anchor="mt",fill=(150,150,155))
 
 out.save(OUT); print("wrote",OUT,out.size)
