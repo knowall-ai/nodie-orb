@@ -34,7 +34,7 @@ args = parser.parse_args()
 if args.access:
     args.service = True
     args.snapshots = args.snapshots or Path('/tmp/ndfit/access')
-    if args.angle is None:
+    if args.angle is None and not args.underside:
         args.angle = 118 if args.rear else -66
 if args.carrier:
     args.service=True

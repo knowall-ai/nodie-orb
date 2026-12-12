@@ -12,21 +12,23 @@ This version keeps the 5° tilt, three separate feet and 72 mm front stance. It 
 
 ## Print small parts first
 
-Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexible stem retention. Then use these two cut sections from the hatch before printing the large parts. Reuse the bridge, shoe and jaw on the full build.
+Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexible stem retention. Then use these two cut sections from the hatch before printing the large parts. Reuse the speaker chamber, shoe and jaw on the full build.
 
 | Trial | Parts | Acceptance check |
 |---|---|---|
 | Rear lead | [Power sample](print/Power-test.stl), [shoe](print/Cable-shoe.stl), [jaw](print/Cable-jaw.stl) | Pass the unplugged USB-C plug through the 18 × 12 opening. Fit four M2 inserts in the shoe. Attach with two M2 × 8 screws and clamp with two M2 × 10 screws around the split liner. Check the jacket can be retained without marking it. Measure the plug projection, lead diameter and relaxed bend. |
-| Speaker | [Speaker sample](print/Speaker-test.stl), [bridge](print/Driver-bridge.stl), [gasket pattern](gaskets.svg) | Install two M2.5 inserts. Lay the driver on its 1 mm gasket. Measure the gap to the bridge, then fit a compliant pad with light preload and two M2.5 × 8 screws. The cone must move freely and the rim must stay seated. Check terminal and solder clearance. |
+| Speaker | [Speaker sample](print/Speaker-test.stl), [chamber](print/Speaker-chamber.stl), [gasket pattern](gaskets.svg) | Install two M2.5 inserts. Lay the driver on its 1 mm gasket. Measure the gap to the chamber roof, then fit a compliant pad with light preload and two M2.5 × 8 screws. The cone must move freely and the rim must stay seated. Check terminal and solder clearance. |
 
 The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. Both samples are disposable. Do not count them as final assembly parts.
+
+Follow the [speaker assembly and sealing steps](README.md#speaker-and-microphone). Fit the new hatch and chamber together. The cup replaces the flat bridge and uses wider post spacing. The [revised underside grille](../../../../renders/Nodie-access-B-underside.png) leaves all 24 openings clear of the rear foot in CAD.
 
 ## Build one complete set
 
 Follow the [assembly sequence](README.md#assemble-the-front) with the [MEMS mic option](README.md#assemble-the-rear). Use 32 screws and 24 inserts as specified in the [BOM](../../../../BOM.md). Print one of each item in the following groups.
 
 - **Rigid front and body** · [Fascia](print/Fascia.stl), [Clamp](print/Clamp.stl), [Sleeve access](print/Sleeve-access.stl)
-- **Rigid rear module** · [Audio hatch](print/Audio-hatch.stl), [Driver bridge](print/Driver-bridge.stl), [MEMS saddle](print/MEMS-saddle.stl), [Cable shoe](print/Cable-shoe.stl), [Cable jaw](print/Cable-jaw.stl)
+- **Rigid rear module** · [Audio hatch](print/Audio-hatch.stl), [Speaker chamber](print/Speaker-chamber.stl), [MEMS saddle](print/MEMS-saddle.stl), [Cable shoe](print/Cable-shoe.stl), [Cable jaw](print/Cable-jaw.stl)
 - **Flexible feet** · [Left](print/Foot-1.stl), [Right](print/Foot-2.stl), [Rear](print/Foot-3.stl)
 
 Leave out the plain Sleeve, Mic keeper, USB mic, extension, shim and USB mic pad. Use the smaller MEMS seal. Route the two I²S clock branches clear of the fan and external plug paths. Insert the card before closing and confirm the [audio test](../../../../scripts/audio_check.py) with the actual speaker and mic.
@@ -46,7 +48,7 @@ The [port report](port-check.json) records seven straight approaches and two coo
 
 The Raspberry Pi [small STEP](https://pip.raspberrypi.com/categories/892-raspberry-pi-5) provides the USB and Ethernet casings, microSD holder, button and two Ø3.1 cooler holes. The imported solids omit the micro-HDMI sockets, so their centres come from the [official board drawing](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008347-DS-1-raspberry-pi-5-mechanical-drawing.pdf). The [Active Cooler drawing](https://pip.raspberrypi.com/categories/993-raspberry-pi-active-cooler) supplies a 63.5 × 42.5 × 13.7 allowance. A nominal Ø3 cylinder on each clip axis clears the enclosure. The actual hooks, thermal interface, air path and connector mouldings require inspection. The grey block in the exploded image represents this allowance.
 
-The [extraction check](access-sweep-check.json) projects the rigid meshes along the sleeve axis. The [power check](access-lead-check.json) samples the proposed Ø5 lead and leaves 1.463 mm to the shell. The closest hard clamp surface is 0.648 mm from the jacket before fitting the liner. Actual cable stiffness and the shared audio harness are outside those checks. The STEP and SolidCraft files contain 78 mechanical bodies including simplified hardware. The supplier models are available in a separate local assembly.
+The [extraction check](access-sweep-check.json) projects the rigid meshes along the sleeve axis. The [power check](access-lead-check.json) samples the proposed Ø5 lead and leaves 1.463 mm to the shell. The closest hard clamp surface is 0.648 mm from the jacket before fitting the liner. Actual cable stiffness and the shared audio harness are outside those checks. The STEP and SolidCraft files contain 80 mechanical bodies including simplified hardware. The supplier models are available in a separate local assembly.
 
 ## Regenerate
 
@@ -66,5 +68,6 @@ The final command writes `local/B-access-with-references.step` with the Waveshar
 python clearance.py --access
 python ../product.py B --access --samples 10 --width 1080
 python ../product.py B --access --rear --samples 10 --width 1080
+python ../product.py B --access --underside --width 1150 --samples 12
 python ../product.py B --access --exploded --samples 9 --width 2260
 ```

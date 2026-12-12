@@ -31,7 +31,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "Cooler space": metal,
         "USB microphone": grey,
         "Mic receptacle": rubber,
-        "Driver bridge": grey,
+        "Speaker chamber": grey,
+        "Wire seal": rubber,
+        "Chamber gasket": rubber,
         "Amp terminal": green,
     }
     data = a["objects"]
@@ -58,9 +60,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "case": (73, 51, 0),
         "feet": (73, 51, -35),
         "mic": (174, 68, 48),
-        "amp": (158, 82, 0),
-        "speaker": (178, 67, -11),
-        "cable": (239, 80, 0),
+        "amp": (139, 82, 0),
+        "speaker": (192, 67, -30),
+        "cable": (250, 80, 0),
         "rear": (298, 92, 0),
     }
     for name, (group, v, t) in data.items():
@@ -79,6 +81,15 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         ob.rotation_euler.z = yaw
         if args.exploded:
             x, y, z = layout[group]
+            if name in (
+                "Speaker chamber",
+                "Wire seal",
+                "Magnet pad",
+                "Chamber gasket",
+            ) or name.startswith("Screw bridge"):
+                z += 48
+                if name.startswith("Screw bridge"):
+                    z += 11
             if name == "Foot 3":
                 x += 29
             if name.startswith("Screw hatch"):

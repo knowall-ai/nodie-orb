@@ -22,8 +22,9 @@ if __name__ == "__main__":
         (78, 78, 124.8, 120.4, 0.55, "Display"),
         (38, 182, 39.9, 34, 1, "Speaker"),
         (104, 182, 36, 32, 0.75, "Duct"),
-        (163, 182, 6.7, 4.8, 1.3, "USB mic"),
-        (163, 211, 6.4, 4.6, 1.87, "MEMS"),
+        (169, 182, 44.4, 41.2, 0.8, "Chamber"),
+        (158, 227, 6.7, 4.8, 1.3, "USB mic"),
+        (158, 247, 6.4, 4.6, 1.87, "MEMS"),
     ):
         for dia in (od, id_):
             svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
@@ -44,7 +45,7 @@ if __name__ == "__main__":
     )
     labels.extend(
         [
-            (18, 239, "Magnet pad 2 mm"),
+            (18, 239, "Magnet pad 2 mm nominal"),
             (83, 239, "USB mic shim 1.2 mm"),
             (20, 266, "Check 100 mm between ticks. Print A4 at 100%."),
             (

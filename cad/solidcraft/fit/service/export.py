@@ -15,7 +15,7 @@ rigid = [
     "Sleeve",
     "Audio hatch",
     "Mic keeper",
-    "Driver bridge",
+    "Speaker chamber",
     "Cable shoe",
     "Cable jaw",
 ]
@@ -24,6 +24,8 @@ soft = [
     "Edge seal",
     "Face gasket",
     "Driver gasket",
+    "Chamber gasket",
+    "Wire seal",
     "Duct seal",
     "Magnet pad",
     "Mic shim",
@@ -64,7 +66,9 @@ def make():
             checks[k] = write_stl(k, part)
         if k in rigid:
             a = (
-                90
+                180
+                if k == "Speaker chamber"
+                else 90
                 if k in ("Fascia", "Clamp", "Mic keeper", "Sleeve")
                 else -90
                 if k == "Audio hatch"

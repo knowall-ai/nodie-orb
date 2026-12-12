@@ -29,6 +29,12 @@ The round 140 mm enclosure leans back **5°** on three removable feet with **72 
 
 Open the [interactive parts guide](cad/solidcraft/fit/service/exploded.html) locally after cloning. The renders use supplier geometry for the Waveshare display, Pi 5, speaker and amp. The cooler and USB mic show space allowances. There is also a [STEP-checked I²S mic mount](cad/solidcraft/fit/service/MEMS-saddle.step). Check actual connectors, speaker depth, fixings and cable bends before a full print. This prototype has yet to be built and tested.
 
+### Speaker and microphone
+
+The microphone sits under the small inlet at the top. The closed version uses a USB microphone and the port-access version uses an Adafruit 6049 I²S mic. A [removable speaker chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) encloses the back of the driver. The cone faces a sealed duct leading to 24 grille holes around the rear foot. Test the seals and mic pickup on the physical build.
+
+[![Speaker section and grille clearance](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
+
 ### Port access with the case closed
 
 The [access version](cad/solidcraft/fit/service/ACCESS.md) opens the sleeve for Ethernet, USB-A, micro-HDMI, microSD and the power button. The Adafruit I²S mic leaves the USB ports available. Power still enters on the fixed rear lead. Try the [speaker and cable samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before a full print.

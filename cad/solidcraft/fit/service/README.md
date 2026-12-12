@@ -14,9 +14,9 @@ The 140 mm fascia holds the display. Four side screws join its clamp to the curv
 
 1. Check the display post depths and the Pi 5 ribbon and power bundle against the [BOM](../../../../BOM.md). Measure the speaker, microphone, cable jacket and moulded connectors. Keep the display film on during dry fitting.
 2. Print the [pilot coupon](print/Pilot-coupon.stl) in the intended rigid material. The three small bores are Ø3.2, 3.8 and 4.2 for the insert trials. The thin end has a Ø6.5 hole for a flexible foot stem. Test the actual inserts, pull resistance and fastener head sizes. Revise the CAD for the chosen printer and hardware.
-3. Print one each of Fascia, Clamp, Sleeve, Audio hatch, Driver bridge, Cable shoe and Cable jaw in PETG. Add Mic keeper for USB **or** MEMS saddle for I²S. Print Foot 1, 2 and 3 in flexible TPU. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, snap features and shelf. Clear supports from all pilot holes and acoustic passages.
+3. Print one each of Fascia, Clamp, Sleeve, Audio hatch, Speaker chamber, Cable shoe and Cable jaw in PETG. Add Mic keeper for USB **or** MEMS saddle for I²S. Print Foot 1, 2 and 3 in flexible TPU. Dimensions are mm. Inspect the slicer preview for supports under the bosses, ducts, snap features and shelf. Clear supports from all pilot holes and acoustic passages.
 4. Print the [cutting sheet](gaskets.svg) on A4 at actual size. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. The front screw envelopes extend to radius 67 at the mouth. Use reduced Ø3.4 mm heads there to gain 0.2 mm radial clearance.
-5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears and four rear sleeve bosses. M2.5 goes in the two bridge posts. M2 goes in the fascia (4), microphone cradle (2), amplifier posts (2) and cable shoe (4). Add two M2 inserts to the optional MEMS saddle.
+5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears and four rear sleeve bosses. M2.5 goes in the two chamber posts. M2 goes in the fascia (4), microphone cradle (2), amplifier posts (2) and cable shoe (4). Add two M2 inserts to the optional MEMS saddle.
 
 ## Fastening and feel
 
@@ -38,11 +38,25 @@ After exporting both STEP assemblies, run `python fasteners.py` in the CAD envir
 
 [![Audio hatch with cable shoe, microphone holder, amplifier and speaker](../../../../renders/Nodie-service-B-carrier.png)](../../../../renders/Nodie-service-B-carrier.png)
 
-1. Fit the amplifier to the two M2 posts with M2 × 6 screws. Confirm the terminal block, header and wires clear the bridge. Connect both speaker leads to the amplifier outputs. Route the amp power, ground, clock, word-select and data leads to the Pi using the [Adafruit guide](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp). Leave enough wire to open the unit.
-2. Seat the driver face down on the Ø34 opening with the 1 mm gasket on its rim. Keep the cone free. The distance from the seated rim to the bridge is 27 mm. Use the measured magnet height to choose the pad, about 2 mm installed for a 25 mm driver or 6 mm for a 21 mm driver. Retain the bridge with two M2.5 × 8 screws. Centre the duct seal on the underside of the shelf.
-3. With the supply unplugged, pass the intact USB-C plug from outside through the loose 18 × 12 rear opening. Mount the shoe inside using two M2 × 8 screws from outside. Fit a split compliant liner around the jacket and close the jaw with two M2 × 10 screws. Leave it adjustable for initial routing. Test driver access with the microphone holder removed. Never force the moulding through the opening.
-4. **USB option.** Seat the microphone in the top cradle with its port facing the inlet. Fit the shim, keeper and two M2 × 8 screws. Position the annular pad above the port. Connect the USB-A extension and check it does not lever the microphone out of alignment.
-5. **I²S option.** Omit the USB mic, extension, shim, pad and keeper. Use the [6049 saddle](MEMS-saddle.step) with the same two keeper screws. Mount the board with two M2 × 6 screws, align the acoustic port under the inlet and use the MEMS seal. Confirm the pinout, channel selection, clock sharing and Linux capture/playback configuration on the bench before enclosure assembly.
+### Speaker and microphone
+
+[![Section through the 40 mm driver, sealing cup and grille](../../../../renders/Nodie-B-speaker-section.png)](../../../../renders/Nodie-B-speaker-section.png)
+
+The front of the cone faces the desk. A gasket on the driver rim directs sound through a 34 mm opening into a 32 mm duct. The underside grille has two arcs of 16 and 8 holes around the rear foot. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
+
+**Use the updated [hatch](print/Audio-hatch.stl), [cup](print/Speaker-chamber.stl) and [speaker test piece](print/Speaker-test.stl) together.** The post spacing changed from 47.8 to 51.8 mm. The old flat bridge will not fit. Replace the sleeve too for the new grille. The three feet are unchanged.
+
+1. Print the cup with the flat roof on the bed and the opening up. Use continuous solid perimeters across the 1.6 mm wall. Dry-fit the assembly on the sample first. Fit two M2.5 brass inserts into the posts. Measure the driver including its solder tabs and check that the insulated leads and joints fit within the Ø41.2 cup. The nominal Ø40 flange has only 0.6 mm radial clearance. Do not trap a wire under either gasket.
+2. Seat the driver face down on the 1 mm rim gasket, clear of the cone. Set the outer closed-cell gasket (Ø44.4 outside, Ø41.2 inside, 0.8 installed) on the cup lip. Use the [cutting sheet](gaskets.svg). The cup roof sits 27 mm above the seated driver rim. Choose a foam pad that applies light pressure to the magnet with both ears seated. Allow about 2 mm installed for the 25 mm driver or 6 mm for the 21 mm version. Verify the actual gap.
+3. Feed the two speaker leads through the Ø4.2 opening in the roof. Lower the cup before installing the microphone, cable clamp or amplifier. Keep the pad centred. Tighten the two M2.5 × 8 screws evenly into their inserts using a shaft up to Ø5. The ears must seat on both posts with the foam compressed evenly. Check the leads clear the cone, the cup sits flat and the driver cannot rattle.
+4. Seal around and between the insulated leads at the roof with removable, electronics-compatible neutral-cure silicone. Follow the manufacturer's curing instructions. The CAD shows the filled opening as a solid seal. Leave a service loop outside the cup so the chamber can be removed with the leads attached. Fit the Ø36/32 duct ring (0.75 installed) under the shelf. Keep the grille and microphone port clear.
+5. Fit the amplifier with two M2 × 6 screws. Check terminal and header clearance. Connect the speaker pair to the amplifier outputs. Route the amp power, ground, clock, word-select and data leads following the [wiring guide](../../../../INSTALLATION.md#3-design-b-audio-bench-test).
+
+### Power and mic holder
+
+1. With the supply unplugged, pass the intact USB-C plug from outside through the loose 18 × 12 rear opening. Mount the shoe inside using two M2 × 8 screws from outside. Fit a split compliant liner around the jacket and close the jaw with two M2 × 10 screws. Leave it adjustable for initial routing. Test driver access with the microphone holder removed. Never force the moulding through the opening.
+2. **USB option.** Seat the microphone in the top cradle with its port facing the inlet. Fit the shim, keeper and two M2 × 8 screws. Position the annular pad above the port. Connect the USB-A extension and check it does not lever the microphone out of alignment.
+3. **I²S option.** Omit the USB mic, extension, shim, pad and keeper. Use the [6049 saddle](MEMS-saddle.step) with the same two keeper screws. Mount the board with two M2 × 6 screws, align the acoustic port under the inlet and use the MEMS seal. Confirm the pinout, channel selection, clock sharing and Linux capture/playback configuration on the bench before enclosure assembly.
 
 ## Close and service
 
@@ -56,11 +70,12 @@ After exporting both STEP assemblies, run `python fasteners.py` in the CAD envir
 
 | Check | Result and limits |
 |---|---|
-| [STEP interference report](validation.json) | 294 candidate solid intersections tested. Eight nominal screw contacts in threaded display posts, zero other detected overlaps. The Pi to cooler interface is excluded. The display, Pi 5, 3968 speaker and 3006 amp use supplier STEP geometry. |
-| [Extraction check](sweep-check.json) | Six supplier pairs have disjoint solid bounding boxes. Projected triangles were tested along the insertion axis against the bore, pads, rear boss regions and duct limits with feet and closure screws removed. The internal carrier reaches radius 50.934 in the 51.9 throat. The hatch flange itself has 0.5 radial gap. This tests the USB version without loose wiring, tool paths, deformation or print tolerances. |
+| [STEP interference report](validation.json) | 309 candidate solid intersections tested. Eight nominal screw contacts in threaded display posts, zero other detected overlaps. The Pi to cooler interface is excluded. The display, Pi 5, 3968 speaker and 3006 amp use supplier STEP geometry. |
+| [Extraction check](sweep-check.json) | Six supplier pairs have disjoint solid bounding boxes. Projected triangles were tested along the insertion axis against the bore, pads, rear boss regions and duct limits with feet and closure screws removed. The internal carrier reaches radius 51.1 in the 51.9 throat. The hatch flange itself has 0.5 radial gap. This tests the USB version without loose wiring, tool paths, deformation or print tolerances. |
+| [Speaker chamber and grille](acoustic-check.json) | Full Ø2.5 passages through both exported sleeves. The nearest bore edge clears the nominal rear foot by 0.632 mm. The CAD checks continuous gasket lands, roof closure with the wire seal fitted and Ø5 tool access with the hatch out. Confirm print shrinkage, seal compression and foot deformation under load. |
 | [Cable check](lead-check.json) | 501 centreline samples for a hypothetical Ø5 lead. Smallest nominal gap to the hard jaw is 0.648 before fitting the liner. USB mouldings, mic, terminal block and cooler use allowance boxes. FFC, fan and audio wiring still need routing trials. |
 | [Optional mic](mems-check.json) | The 83-solid Adafruit 6049 STEP and its mount were checked separately against the mechanical parts. No interference found. Pins, solder joints and wires require inspection. |
-| [Print checks](print-checks.json) | Eleven closed, single-volume parts in the USB set. The alternate saddle and test coupon have separate mesh checks in their generators. The STEP round trip and SolidCraft import yielded 75 mechanical bodies. The assembly includes fasteners and seals. Print individual STLs only. |
+| [Print checks](print-checks.json) | Eleven closed, single-volume parts in the USB set. The alternate saddle and test coupon have separate mesh checks in their generators. The STEP round trip and SolidCraft import yielded 77 mechanical bodies. The assembly includes fasteners and seals. Print individual STLs only. |
 
 ## Rebuild and inspect
 
@@ -87,7 +102,9 @@ For Blender Cycles use a separate Python 3.11 environment after generating the m
 python -m pip install bpy==4.5.3 'numpy<2'
 python clearance.py
 python ../product.py B --service --width 1240
-python ../product.py B --service --underside --width 1150
-python ../product.py B --service --carrier --width 1080
+python ../product.py B --service --underside --width 1150 --samples 12
+python ../product.py B --service --carrier --width 1080 --samples 12
 python ../product.py B --service --exploded --width 2260 --samples 9
 ```
+
+After generating both assemblies, run `python acoustic_check.py` in the CAD environment. Run `python speaker_section.py` with Matplotlib, Shapely 2 and Rtree installed to recreate the cross-section from the access meshes.

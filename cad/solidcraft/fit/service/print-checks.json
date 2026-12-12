@@ -27,12 +27,12 @@
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 123363.62
+    "volume_mm3": 123418.81
   },
-  "Driver bridge": {
+  "Speaker chamber": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 1113.87
+    "volume_mm3": 10687.38
   },
   "Mic keeper": {
     "closed": true,
@@ -52,6 +52,6 @@
   "Audio hatch": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 43095.36
+    "volume_mm3": 43333.17
   }
 }

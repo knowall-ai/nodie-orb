@@ -42,7 +42,7 @@
       3.0945
     ]
   ],
-  "tested": 294,
+  "tested": 309,
   "bought": {
     "screen": {
       "solids": 1,
@@ -61,11 +61,11 @@
     },
     "speaker": {
       "solids": 5,
-      "candidate_pairs": 10,
+      "candidate_pairs": 15,
       "sha256": "171b0f00f335666e2da564579751df88a5433335fbae7fd2364da591588d4370"
     }
   },
-  "max_rear_radius": 50.934,
-  "hatch_throat_radial_gap": 0.966,
+  "max_rear_radius": 51.1,
+  "hatch_throat_radial_gap": 0.8,
   "floor_clearance": 5.517
 }

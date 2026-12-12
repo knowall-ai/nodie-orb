@@ -124,6 +124,23 @@ def front():
         bolt("board " + str(i), (x, 27.676, z), NY, 2.5, 18, "pi", (2.25, 1.65))
 
 
+GRILLE_RADIUS = 1.25
+CUP_OUTER = 22.2
+CUP_INNER = 20.6
+POST_X = 25.9
+POST_Y = 66
+WIRE_XY = (14, 70)
+WIRE_R = 2.1
+
+
+def grille_centres():
+    # Symmetric arcs outside the full projected rear foot, in the Ø32 throat.
+    for radius, count, sweep in [(14.55, 16, 102), (11.15, 8, 62.5)]:
+        for i in range(count):
+            a = math.radians(sweep * (2 * i / (count - 1) - 1))
+            yield radius * math.sin(a), 67 + radius * math.cos(a)
+
+
 def shell():
     arc = (69.5, 52.64, 54, 94)
     exterior = spin([(0, 12.48), (70, 12.48), arc, (0, 94)])
@@ -146,12 +163,7 @@ def shell():
     duct = block(-19, 49, -73, 38, 36, 26.75).intersect(exterior)
     duct = duct.cut(tube((0, 67, -46), 16, 12, NZ))
     wall = wall.fuse(duct)
-    holes = [
-        tube((x, y, -77), 1.25, 23, Z)
-        for y in (70, 74, 78, 82)
-        for x in range(-14, 15, 4)
-        if math.hypot(x, y - 67) < 16
-    ]
+    holes = [tube((x, y, -77), GRILLE_RADIUS, 23, Z) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)
     wall = wall.fuse(mic).cut(tube((0, 67, 47), 2.4, 31, Z))
@@ -210,17 +222,30 @@ def rear():
 
 
 def sound(cap):
-    # Shelf and speaker posts remain inside the circular hatch silhouette.
-    seat = block(-22, 45.5, -45.5, 44, 46, 3.5).cut(tube((0, 67, -47), 17, 8, Z))
-    for x in (-1, 1):
-        seat = seat.fuse(tube((23.9 * x, 67, -43), 3.4, 29, Z))
-        seat = seat.fuse(block(20.45 if x > 0 else -24, 63.8, -43, 3.55, 6.4, 3))
-        seat = socket(seat, "bridge " + str(x), (23.9 * x, 67, -14), NZ, 2.5, "rear", 6)
-    bridge = block(-27.4, 63.5, -14, 54.8, 7, 3)
-    for x in (-23.9, 23.9):
-        bridge = bridge.cut(tube((x, 67, -15), 1.4, 6, Z))
-        bolt("bridge " + str(x), (x, 67, -11), NZ, 2.5, 8, "speaker")
-    put("Driver bridge", bridge, "speaker")
+    # Seat and widened bosses stay inside the removable hatch silhouette.
+    seat = block(-22.6, 44.3, -45.5, 45.2, 47.2, 3.5).cut(tube((0, 67, -47), 17, 8, Z))
+    limit = tube((0, 55, 0), 51.10, 22, Y)
+    # The cup roof replaces the flat bridge and still seats on metal inserts.
+    cup = tube((0, 67, -41.2), CUP_OUTER, 30.2, Z).cut(
+        tube((0, 67, -42), CUP_INNER, 28, Z)
+    )
+    for side in (-1, 1):
+        x = side * POST_X
+        wing = block(21 if side > 0 else -29.1, POST_Y - 3.25, -45.5, 8.1, 6.5, 3.5)
+        post = tube((x, POST_Y, -43), 3.2, 29, Z)
+        seat = seat.fuse(wing.fuse(post).intersect(limit))
+        seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, 2.5, "rear", 6)
+        lug = block(
+            18 if side > 0 else -POST_X, POST_Y - 3.45, -14, POST_X - 18, 6.9, 3
+        )
+        lug = lug.fuse(tube((x, POST_Y, -14), 3.45, 3, Z))
+        cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), 1.4, 6, Z))
+        bolt("bridge " + str(side), (x, POST_Y, -11), NZ, 2.5, 8, "speaker")
+    cup = cup.cut(tube((*WIRE_XY, -15), WIRE_R, 6, Z))
+    put("Speaker chamber", cup, "speaker")
+    # Installed closed-cell foam and cured sealant envelopes. Wire omitted.
+    put("Chamber gasket", ring((0, 67, -42), Z, CUP_OUTER, CUP_INNER, 0.8), "speaker")
+    put("Wire seal", tube((*WIRE_XY, -14), WIRE_R, 3, Z), "speaker")
     put("Magnet pad", block(-7, 64, -16, 14, 6, 2), "speaker")
     put("Driver gasket", ring((0, 67, -42), Z, 19.95, 17, 1), "speaker")
     put("Duct seal", ring((0, 67, -46.25), Z, 18, 16, 0.75), "speaker")

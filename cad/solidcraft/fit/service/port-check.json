@@ -68,7 +68,7 @@
     ]
   ],
   "cooler_bore_measured_mm": 3.1,
-  "solid_tests": 20,
+  "solid_tests": 21,
   "intersections": [],
   "proposed_lead_gaps_mm": {
     "Ethernet": 72.39,
@@ -88,7 +88,7 @@
     "Speaker test": {
       "closed": true,
       "solids": 1,
-      "volume_mm3": 5672.59
+      "volume_mm3": 5908.31
     }
   }
 }

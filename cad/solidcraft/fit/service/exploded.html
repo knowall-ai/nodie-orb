@@ -26,7 +26,7 @@ footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66
 </style>
 <header>
 <div><small>Nodie Orb &nbsp; / &nbsp; B &nbsp; · &nbsp; 96.3 mm &nbsp; · &nbsp; 5°</small><h1>Inside the rounded shell</h1></div>
-<nav><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
+<nav><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-B-speaker-section.png">Sound path</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
 </header>
 <figure id="diagram">
 <img src="../../../../renders/Nodie-service-B-exploded.png" alt="Exploded Nodie B with display at left, Pi and sleeve in the centre, three feet below and audio module on the right">
@@ -44,9 +44,10 @@ const items=[
  ['Sleeve',59,29,'The sleeve carries the top microphone inlet, bottom duct, three foot sockets and four rear mounting bosses.'],
  ['Flexible feet',62,76,'Each flexible barb pulls through its own curved seat. Fit the three feet after inserting the front and rear modules.'],
  ['USB microphone',73,16,'The keeper presses a shim against the microphone. An alternative saddle takes the Adafruit 6049 I²S microphone.'],
- ['I²S amplifier',74,39,'Two M2 screws secure Adafruit 3006 to the back. Check the green terminal block and leads on the board you receive.'],
- ['Speaker and bridge',75,56,'The 3968 driver faces down. Measure the driver depth and cut the pad so the bridge holds the magnet gently.'],
- ['Power clamp',82,30,'Feed the USB-C plug through the open hatch. Fit the split shoe and jaw around the jacket, then connect directly to the Pi.'],
+ ['I²S amplifier',71,41,'Two M2 screws secure Adafruit 3006 to the back. Check the green terminal block and leads on the board you receive.'],
+ ['Speaker chamber',77,39,'Two M2.5 screws clamp the chamber to brass inserts. Seal the lead opening and place a continuous gasket under the cup lip.'],
+ ['40 mm driver',77,55,'The 3968 driver faces a 32 mm duct. Two arcs of grille holes clear the rear foot. Check the rim seal and magnet pad before fitting the mic.'],
+ ['Power clamp',84,30,'Feed the USB-C plug through the open hatch. Fit the split shoe and jaw around the jacket, then connect directly to the Pi.'],
  ['Rear hatch',92,15,'Four M3 screws hold the hatch to the sleeve. The attached shelf slides out with the audio components.']
 ]
 function select(index){
@@ -74,6 +75,6 @@ items.forEach(([label,x,y],index)=>{
     document.getElementById(id).append(button)
   }
 })
-select(9)
+select(8)
 </script>
 </html>
