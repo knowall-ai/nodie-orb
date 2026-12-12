@@ -60,7 +60,7 @@ With the electronics installed, check all grille exits stay open on a hard desk.
 
 ### Power and mic holder
 
-1. Try the [socket coupon](print/Power-test.stl) with the [specified adapter candidate](../../../../BOM.md#rear-usb-c-power). With power disconnected, seat the female end against the inside of the hatch, facing out. Check the fixed 25 mm hole spacing against the socket. Fit two NBK SETS-#4-40-1/4 screws from outside into the metal nuts. Each screw extends 4.95 mm past the plastic. Check for bottoming, then verify the [heads sit below the surface](../../../../renders/Nodie-USB-C-detail.png) and the socket stays still when unplugging. Stop if either hole or thread depth does not match.
+1. Try the [socket coupon](print/Power-test.stl) with the [specified adapter candidate](../../../../BOM.md#rear-usb-c-power). With power disconnected, seat the female end against the inside of the hatch, facing out. Check the fixed 25 mm hole spacing against the socket. Fit two NBK SETS-#4-40-1/4 screws from outside into the metal nuts. Each screw extends 4.95 mm past the plastic. Check for bottoming, then verify the [heads sit below the surface](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-USB-C-detail.png) and the socket stays still when unplugging. Stop if either hole or thread depth does not match.
 2. Attach the microphone board to the loose [6049 saddle](MEMS-saddle.step) with two M2 × 6 screws. Secure the saddle to the cradle with two M2 × 8 screws. Align the acoustic port under the inlet and fit the MEMS seal. Test shared I²S playback and recording on the bench.
 
 ## Fit the four feet
@@ -77,7 +77,7 @@ With the electronics installed, check all grille exits stay open on a hard desk.
 
 ## Close and service
 
-[![Power cable through the hatch and into the Pi](../../../../renders/Nodie-power-route.png)](../../../../renders/Nodie-power-route.png)
+[![Power cable through the hatch and into the Pi](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png)](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png)
 
 1. With the rear module loose, bring the male plug through the sleeve and seat it in the Pi 5 USB-C port while the front is accessible. Keep the projection of the plug and strain relief clear of the sleeve. See the [rendered cutaway](../../../../renders/Nodie-USB-C-cutaway.png).
 2. Work the front and rear assemblies towards each other while forming the [internal loop](access-lead-check.json). It assumes 104 mm of flexible lead and bends of 14–15 mm radius. Trial-fit with the side cover off. Stop if the cable pulls taut, kinks or touches the fan. Check that you can release the plug again before fastening.

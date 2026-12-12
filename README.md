@@ -10,19 +10,19 @@ A 3D-printed desk clock for **[Nodie](https://github.com/knowall-ai/nodie)**, Kn
 
 The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet) print in the same PETG-CF as the shell. The front pair sit 72 mm apart. The rear pair sit 64 mm apart, leaving the circular speaker grille clear.
 
-[Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
-
-**Digital prototype.** Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the real cable, inserts, speaker and seals. Verify cooling, sound and grip on a physical build. See the [stability estimates and cable pull check](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable).
-
 <p align="center">
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
 </p>
+
+**USB-C mount preview.** The [new rear hatch](#how-the-usb-c-power-lead-connects) uses two exposed M3 screws and adjustable slots. The [published build files](https://github.com/knowall-ai/nodie-orb/tree/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb) still use recessed screws on fixed 25 mm centres. Use the parts list and print files from the same revision.
+
+[Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
 [![Exploded view with four keyed feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
-The pale faces show solid plastic exposed by the section cut. The orange line shows the proposed USB-C extension. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
+The pale faces show solid plastic exposed by the section cut. The orange line traces the internal power lead with a straight plug. The proposed right-angle cable still needs a physical fit check. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
 
 [Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
 
@@ -36,7 +36,15 @@ Undo two M2 × 6 screws and lift the curved panel straight out to use Ethernet o
 
 ### How the USB-C power lead connects
 
-Plug the power supply into the **rear USB-C socket**. Two recessed #4-40 screws hold the socket against the inside of the hatch. [See the screw seats up close](renders/Nodie-USB-C-detail.png). A short extension stays connected to the Pi. Shut down before removing power. See the [adapter and fit checks](BOM.md#rear-usb-c-power) before ordering. The connector shapes and internal cable path are provisional.
+Plug the power supply into the **rear USB-C socket**. A short extension stays connected to the Pi. Shut down before unplugging the supply.
+
+| Socket installed | Socket removed |
+|---|---|
+| [![Two exposed M3 pan heads beside the USB-C socket](renders/Nodie-USB-C-detail.png)](renders/Nodie-USB-C-detail.png) | [![Two horizontal slots in the flat hatch beside the USB-C opening](renders/Nodie-USB-C-slots.png)](renders/Nodie-USB-C-slots.png) |
+
+The two M3 × 6 mm pan-head screws bear directly on the flat hatch. The slots accommodate **17–19 mm** between screw centres. The four screws around the edge of the hatch stay flush.
+
+The preview assumes the socket projects 2 mm, leaving 0.2 mm between the plug housing and the screw heads. The spacing and projection of the [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) still need measuring. The [published socket sample](https://github.com/knowall-ai/nodie-orb/blob/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/cad/solidcraft/fit/service/print/Power-test.stl) fits the earlier mounting pattern.
 
 [![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
 
@@ -53,6 +61,8 @@ The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [remo
 The Pi runs Chromium in kiosk mode. The microphone and amplifier share the I²S clock lines. The web client connects to the voice services on a separate host for speech recognition and synthesis. The top inlet feeds the microphone. There is no camera.
 
 ## Build it
+
+**Digital prototype.** Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Verify cable fit, seals, cooling, sound and grip on a physical build. See the [stability estimates and cable pull check](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable).
 
 1. Check the [parts list and sourcing notes](BOM.md). Confirm the display cable bundle and measure the USB-C adapter.
 2. [Bench-test the display and audio](INSTALLATION.md) before closing the case.
