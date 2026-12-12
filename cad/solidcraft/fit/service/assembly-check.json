@@ -13,15 +13,17 @@
           18.0,
           19.0
         ],
-        "head_above_surface_mm": 1.8,
-        "assumed_socket_projection_mm": 2.0,
+        "head_above_surface_mm": -0.1,
+        "assumed_socket_projection_mm": 1.0,
         "plug_shroud_width_height_mm": [
           14,
           8
         ],
-        "axial_clearance_to_shroud_mm": 0.2,
-        "web_mm": 1.4,
-        "opening_ligament_mm": 2.1
+        "axial_clearance_to_shroud_mm": 1.1,
+        "web_mm": 2.4,
+        "straight_slot_depth_mm": 0.84,
+        "thread_reach_mm": 3.7,
+        "opening_ligament_mm": 0.85
       },
       {
         "x_mm": 9.0,
@@ -30,15 +32,17 @@
           18.0,
           19.0
         ],
-        "head_above_surface_mm": 1.8,
-        "assumed_socket_projection_mm": 2.0,
+        "head_above_surface_mm": -0.1,
+        "assumed_socket_projection_mm": 1.0,
         "plug_shroud_width_height_mm": [
           14,
           8
         ],
-        "axial_clearance_to_shroud_mm": 0.2,
-        "web_mm": 1.4,
-        "opening_ligament_mm": 2.1
+        "axial_clearance_to_shroud_mm": 1.1,
+        "web_mm": 2.4,
+        "straight_slot_depth_mm": 0.84,
+        "thread_reach_mm": 3.7,
+        "opening_ligament_mm": 0.85
       }
     ]
   }

@@ -525,14 +525,45 @@ USB_PITCH = 18  # nominal, centred in the slots
 ENTRY_TRAVEL = 0.5  # ±0.5 mm per screw gives 17–19 mm centres
 USB_OPENING = 9.5
 HATCH_FACE = 94.5
-# Retain the 1.4 mm clamping thickness on the inside of the flat panel.
-# A 3.4 mm projecting nose would put the mouth 2 mm above the surface.
-# Verify on the coupon before relying on the plug clearance.
-USB_SEAT, USB_END = HATCH_FACE - 1.4, 73.5
+# Provisional CAB0909 nose and DIN 965-style, cross-recess M3 screws.
+# Length includes the head. Verify the cable and fasteners on Power-test.
+ENTRY_WEB = 2.4
+USB_SEAT, USB_END = HATCH_FACE - ENTRY_WEB, 73.5
 USB_MOUTH = USB_SEAT + 3.4
-# BS 4183 slotted M3 x 6 (Pi Hut 105066). Allow the maximum head size.
-ENTRY_SLOT_R = 1.65
-ENTRY_HEAD_R, ENTRY_HEAD_H = 3, 1.8
+ENTRY_SLOT_R, ENTRY_SEAT_R = 1.65, 2.9
+ENTRY_HEAD_R, ENTRY_HEAD_H, ENTRY_SHANK_R = 2.8, 1.65, 1.46
+ENTRY_LIP = ENTRY_HEAD_H - (ENTRY_HEAD_R - ENTRY_SHANK_R)
+ENTRY_DROP = ENTRY_SEAT_R - ENTRY_HEAD_R
+ENTRY_DEPTH = ENTRY_LIP + ENTRY_SEAT_R - ENTRY_SLOT_R
+
+
+def entry_seat(px, z):
+    # Ruled surfaces keep the half-angle at 45° along the flats and
+    # around both ends. Keep the 1 mm travel constant through the taper.
+    outer = 2 * ENTRY_SEAT_R
+    bore = 2 * ENTRY_SLOT_R
+    travel = 2 * ENTRY_TRAVEL
+    return (
+        cq.Workplane("XZ", origin=(px, HATCH_FACE + 1, z))
+        .slot2D(outer + travel, outer)
+        .workplane(offset=1 + ENTRY_LIP).slot2D(outer + travel, outer)
+        .workplane(offset=ENTRY_SEAT_R - ENTRY_SLOT_R).slot2D(bore + travel, bore)
+        .workplane(offset=ENTRY_WEB - ENTRY_DEPTH + 1).slot2D(bore + travel, bore)
+        .loft(ruled=True).val()
+    )
+
+
+def entry_screw(px, z):
+    top = HATCH_FACE - ENTRY_DROP
+    neck = top - ENTRY_HEAD_H
+    shaft = tube((px, neck, z), ENTRY_SHANK_R, 6 - ENTRY_HEAD_H, NY)
+    cone = cq.Solid.makeCone(ENTRY_SHANK_R, ENTRY_HEAD_R, ENTRY_HEAD_H - ENTRY_LIP, (px, neck, z), Y)
+    rim = tube((px, top, z), ENTRY_HEAD_R, ENTRY_LIP, NY)
+    # Simplified cross recess, independent of the bearing geometry.
+    driver = block(px - 1.65, top - 0.8, z - 0.38, 3.3, 1, 0.76).fuse(
+        block(px - 0.38, top - 0.8, z - 1.65, 0.76, 1, 3.3)
+    )
+    return shaft.fuse(cone, rim).cut(driver)
 
 
 def power(cap):
@@ -553,22 +584,11 @@ def power(cap):
     put("USB socket tongue", block(x - 3.3, 87, z - 0.35, 6.6, USB_MOUTH - 87 - 0.8, 0.7), "cable")
     for side in (-1, 1):
         px = x + side * USB_PITCH / 2
-        # A plain through-slot with round ends. The pan head bears directly
-        # on the outer face at every position from 17 to 19 mm centres.
-        assert USB_PITCH / 2 - ENTRY_TRAVEL - ENTRY_SLOT_R - USB_OPENING / 2 >= 2
-        slot = cq.Workplane("XZ", origin=(px, HATCH_FACE + 1, z)).slot2D(
-            2 * (ENTRY_SLOT_R + ENTRY_TRAVEL), 2 * ENTRY_SLOT_R
-        ).extrude(6).val()
-        cap = cap.cut(slot)
+        assert USB_PITCH / 2 - ENTRY_TRAVEL - ENTRY_SEAT_R - USB_OPENING / 2 >= 0.8
+        cap = cap.cut(entry_seat(px, z))
         body = body.cut(tube((px, USB_SEAT - 7.5, z), 2.35, 8))
         put(f"Thread {side} M3", ring((px, USB_SEAT - 6, z), Y, 2.3, 1.53, 6), "cable")
-        shank = tube((px, HATCH_FACE, z), 1.46, 6, NY)
-        # Simplified pan head within the BS envelope. Keep a flat crown for
-        # measuring head height on re-import. The slot clears a flat driver.
-        head = tube((px, HATCH_FACE, z), ENTRY_HEAD_R, ENTRY_HEAD_H)
-        head = cq.Workplane().newObject([head]).edges(">Y").fillet(0.55).val()
-        driver = block(px - 4, HATCH_FACE + ENTRY_HEAD_H - 0.75, z - 0.4, 8, 1, 0.8)
-        put(f"Screw entry {side} M3x6", shank.fuse(head.cut(driver)), "cable")
+        put(f"Screw entry {side} M3x6", entry_screw(px, z), "cable")
     put("USB socket housing", body, "cable")
     return cap
 

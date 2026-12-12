@@ -18,7 +18,7 @@ Use local supports around the port window and interior ledges. The main areas to
 | Part | Bed face and support plan |
 |---|---|
 | Sleeve-access | Rear annulus down. Use [snug supports](supports.ini) and 3 mm brim. Check the front internal pads and the long USB/Ethernet opening. Keep supports out of the shared duct, grille and screw holes. |
-| Audio hatch | Flat exterior down, supports off. Keep the 0.20 mm layers for the stepped screw recesses. Check the four Ø6.3 × 2.0 mm hatch seats for droop. The two USB-C slots go straight through the 1.4 mm panel. Keep the flat face intact for the exposed pan heads. |
+| Audio hatch | Flat exterior down, supports off. Keep the 0.20 mm layers for the stepped screw recesses. Check the four Ø6.3 × 2.0 mm hatch seats for droop. The 45° USB-C slots narrow as they print. Inspect the 0.85 mm strips between the seats and the socket opening on the fit sample. |
 | Fascia and clamp | Flat front faces down. Start without supports. Inspect the small reliefs and horizontal insert pilots. Keep the gasket lands flat. |
 | Speaker chamber | Place the cup roof on the bed with the opening facing up. |
 | MEMS saddle | Rest on its broad back. Check the small horizontal holes. |

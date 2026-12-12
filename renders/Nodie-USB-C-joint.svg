@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img">
+  <title>USB-C socket mounting screw in section</title>
+  <rect width="960" height="540" fill="#f4f7fa"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#172638">
+    <text x="36" y="45" font-size="25" font-weight="bold">Nodie Orb   /   Rear USB-C mount</text>
+    <text x="36" y="76" font-size="16">Section across one tapered slot at 18 mm screw spacing. Dimensions in mm.</text>
+    <path d="M38 126H530" stroke="#243447" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <text x="38" y="111" font-size="15">Outside</text>
+    <path fill="#afc3d3" fill-rule="evenodd" stroke="#243447" d="M50.80,126.00 164.20,126.00 164.20,139.02 216.70,191.52 216.70,226.80 50.80,226.80 50.80,126.00Z M521.20,226.80 355.30,226.80 355.30,191.52 407.80,139.02 407.80,126.00 521.20,126.00 521.20,226.80Z"/>
+    <path fill="#417d81" fill-rule="evenodd" stroke="#243447" d="M50.80,226.80 187.38,226.80 187.34,441.00 50.80,441.00 50.80,226.80Z M384.68,226.80 521.20,226.80 521.20,441.00 384.68,441.00 384.68,226.80Z"/>
+    <path fill="#efb042" fill-rule="evenodd" stroke="#243447" d="M189.48,226.80 221.79,226.80 221.79,441.00 189.48,441.00 189.48,226.80Z M350.24,226.80 382.58,226.80 382.58,441.00 350.24,441.00 350.24,226.80Z"/>
+    <path fill="#384656" fill-rule="evenodd" stroke="#243447" d="M224.70,199.50 168.42,143.22 168.42,130.20 216.70,130.20 216.70,163.80 355.30,163.80 355.30,130.20 403.51,130.20 403.58,143.22 347.30,199.50 347.27,382.20 224.70,382.20 224.70,199.50Z"/>
+    <path d="M378 130 L536 122 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="378" cy="130" r="4" fill="#da5319"/>
+    <text x="585" y="128" font-size="19" font-weight="bold">M3 × 6 countersunk screw</text>
+    <text x="585" y="154" font-size="16">Head sits 0.1 mm below the surface.</text>
+    <path d="M385 162 L536 192 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="385" cy="162" r="4" fill="#da5319"/>
+    <text x="585" y="198" font-size="19" font-weight="bold">45° taper on each side</text>
+    <text x="585" y="224" font-size="16">90° included angle, Ø5.6 mm head.</text>
+    <path d="M473 213 L536 262 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="473" cy="213" r="4" fill="#da5319"/>
+    <text x="585" y="268" font-size="19" font-weight="bold">Rear hatch</text>
+    <text x="585" y="294" font-size="16">2.4 mm of plastic above the flange.</text>
+    <path d="M366 304 L536 332 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="366" cy="304" r="4" fill="#da5319"/>
+    <text x="585" y="338" font-size="19" font-weight="bold">Socket thread</text>
+    <text x="585" y="364" font-size="16">Nominal screw reach is 3.7 mm.</text>
+    <path d="M482 398 L536 402 H572" stroke="#da5319" stroke-width="2" fill="none"/>
+    <circle cx="482" cy="398" r="4" fill="#da5319"/>
+    <text x="585" y="408" font-size="19" font-weight="bold">USB-C socket flange</text>
+    <text x="585" y="434" font-size="16">Seats in a 1.6 mm deep pocket.</text>
+    <text x="38" y="495" font-size="16" font-weight="bold">Check the supplied screws on the fit sample.</text>
+    <text x="38" y="518" font-size="15">Head size, taper and usable thread depth are estimates. Threads are shown as smooth surfaces.</text>
+  </g>
+</svg>

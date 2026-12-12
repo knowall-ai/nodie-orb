@@ -119,7 +119,7 @@ ax.plot([126, 129], [0, 0], lw=9, color=ink)
 ax.text(116, 7.5, "27 W PSU", color=orange, fontsize=10, ha="center", weight="bold")
 ax.annotate(
     "",
-    (104.6, 0),
+    (103.6, 0),
     (107, 0),
     arrowprops={"arrowstyle": "-|>", "color": orange, "shrinkA": 0, "shrinkB": 0},
 )
@@ -167,7 +167,7 @@ for i, (title, body) in enumerate(
     [
         (
             "Mount the female socket",
-            "Fit the socket inside the hatch.\nSeat two M3 × 6 pan heads outside."
+            "Fit the socket inside the hatch.\nFit the flush M3 screws from outside."
             if preview
             else "Seat the socket inside the hatch.\nFit two low-profile #4-40 screws\nfrom outside into the metal threads.",
         ),

@@ -56,7 +56,15 @@ dtoverlay=googlevoicehat-soundcard
 
 Use only one I²S soundcard overlay. Reboot and inspect both ALSA lists with `aplay -l` and `arecord -l` (from `alsa-utils`). Check device numbers after each hardware change.
 
-Run [the audio check](scripts/audio_check.py) from the repository root. Replace the example numbers with the actual playback and capture card numbers. The live check emits two brief low-level tones while recording three seconds locally in memory. It saves no audio. Run it in a quiet space with the mic near the speaker.
+Run [the audio check](scripts/audio_check.py) from the hardware repository. If you already have a checkout, open its root directory. Otherwise, run the following on the Pi.
+
+```sh
+cd ~
+git clone https://github.com/knowall-ai/nodie-orb.git
+cd nodie-orb
+```
+
+Replace the example numbers with the actual playback and capture card numbers. The live check emits two brief low-level tones while recording three seconds locally in memory. It saves no audio. Run it in a quiet space with the mic near the speaker.
 
 ```sh
 python3 scripts/audio_check.py --self-test
@@ -68,27 +76,33 @@ Expect both tones in order on at least one channel. A synthetic pass checks the 
 
 ## 4. Node.js + the Nodie web client
 ```bash
-# Node 22+ (via nvm or NodeSource)
+# Node.js 22 or later
+cd ~
 git clone https://github.com/knowall-ai/nodie.git
 cd nodie
 npm ci
 cp .env.example .env
 ```
-Set the voice server in `.env`. Replace `black-panther` with the hostname or IP address of your server.
+For an Unmute server on your trusted network, edit the existing entries in `.env`. Replace every occurrence of `black-panther` with your server’s hostname or IP address. The browser reads `UNMUTE_BACKEND_URL` directly. Leaving it at `localhost` sends requests to the Pi. Set `VOICE_MODEL` and `LLM_MODEL` to the names configured on your server.
+
 ```ini
 ASSISTANT_NAME=Nodie
-VOICE_MODE=realtime
+VOICE_MODE=unmute
 UNMUTE_BACKEND_HOST=black-panther
 UNMUTE_BACKEND_PORT=8767
+UNMUTE_BACKEND_URL=ws://black-panther:8767
+UNMUTE_BACKEND_HTTP=http://black-panther:8767
 AVATAR_ENABLED=true
 ```
-Start the client and open `http://127.0.0.1:8095` on the Pi.
+
+Start the client and open `http://127.0.0.1:8095` in Chromium on the Pi. Use the microphone control to enable audio and grant microphone access when prompted. Check that you can hear a reply before setting up the kiosk.
+
 ```bash
 npm run web                          # serves http://127.0.0.1:8095
 ```
 
 ## 5. Kiosk autostart
-Use your desktop’s autostart settings or a `systemd --user` service to launch the clock at login.
+Use your desktop’s autostart settings or a `systemd --user` service to launch Nodie at login.
 
 1. Start `npm run web` in the `nodie` directory.
 2. Once the client responds on port 8095, launch Chromium in kiosk mode.
@@ -97,16 +111,16 @@ Use your desktop’s autostart settings or a `systemd --user` service to launch 
      --app=http://127.0.0.1:8095
    ```
 
-Hide the idle cursor and disable screen blanking in your desktop settings so the clock stays visible.
+Hide the idle cursor and disable screen blanking in your desktop settings so the display stays lit.
 
 ## 6. First run & checks
-- Restart the Pi and check that the clock fills the round screen.
+- Restart the Pi and check that Nodie fills the round screen. The idle screen depends on the client version.
 - Test touch input, speaker output and microphone pickup.
-- Say “Nodie” and check that you hear a reply from your voice server.
+- Enable the microphone in the web client, ask Nodie a question and listen for a reply.
 
 ## Updating
 ```bash
-cd nodie && git pull && npm ci     # restart the kiosk service afterwards
+cd ~/nodie && git pull && npm ci     # restart the kiosk service afterwards
 sudo apt update && sudo apt full-upgrade -y
 ```
 
@@ -116,5 +130,5 @@ sudo apt update && sudo apt full-upgrade -y
 | Blank/garbled screen | wrong DSI overlay or not using the Pi 5 DSI cable |
 | No touch | SDA/SCL jumpers, or I2C disabled |
 | No / quiet audio | wrong default input or output device. Check `alsamixer` |
-| She doesn't respond | `UNMUTE_BACKEND_HOST` wrong, voice server offline, or LAN/firewall |
+| She doesn't respond | Check the microphone control, Chromium permission, `UNMUTE_BACKEND_URL` and server availability |
 | Pi throttles / reboots | Active Cooler not fitted, or rear vents blocked |

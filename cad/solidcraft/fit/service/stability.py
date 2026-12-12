@@ -12,8 +12,8 @@ CONTACTS = CHECK["desk_contacts"]
 TILT = radians(CHECK["screen_back_tilt_deg"])
 FLOOR = CONTACTS["Foot FL"]["centre_mm"][2]
 
-# Assumed socket mouth is 2 mm proud of the hatch surface.
-USB_MOUTH = (0, 104.5, 0)
+# Assumed socket mouth is 1 mm proud of the hatch surface.
+USB_MOUTH = (0, 103.5, 0)
 
 # Mass (g), x, y, z in mm in the untilted screen frame. Update after weighing.
 PARTS = {
@@ -21,15 +21,15 @@ PARTS = {
     "clamp": (23.95, 0.46, 17.39, 0.1),
     "cover": (13.43, 61.87, 35.31, -1.51),
     "sleeve": (165.14, -1.59, 64.48, -3.4),
-    "hatch": (42.33, 0.28, 94.06, -2.2),
+    "hatch": (42.67, 0.28, 94.12, -2.18),
     "cup": (11.79, -0.06, 75.95, -21.12),
     "saddle": (1.58, 0.0, 70.92, 38.07),
     "front feet": (7.5, 0.03, 25.71, -70.05),
     "rear feet": (7.01, 0.02, 84.71, -65.1),
-    "foot inserts": (1.08, 0, 54.57, -63.67),
-    "foot screws": (3.55, 0, 55, -69.2),
-    "inserts and spacers": (11.15, -3.77, 37.88, -0.79),
-    "screws": (20.61, 0.19, 40.07, 1.09),
+    "foot inserts": (1.08, 0, 54.62, -64.02),
+    "foot screws": (3.55, 0, 55.09, -69.34),
+    "inserts and spacers": (11.07, -1.59, 39.79, -0.43),
+    "screws": (20.49, 1.18, 42.75, 1.26),
     "speaker": (27.3, 0, 75, -26),
     "display": (135, 0, 5, 0),
     "Pi": (46, 13, 30, -3),

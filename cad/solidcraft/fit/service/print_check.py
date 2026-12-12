@@ -64,15 +64,15 @@ def rim(path):
 
 
 def socket_seats(path, x, y):
-    """Check plain through-slots on the coupon and nested hatch."""
+    """Check tapered slots on the coupon and nested hatch."""
     # Toolpath centre lines leave half a bead extra around each cavity.
-    # The 1.4 mm web should have the same slot on every layer.
+    # Section from the outside face: 0.31 lip, 1.25 taper, 0.84 straight.
     # Check both extremes and the midpoint of each 1 mm slot. Also verify
     # the slicer preserved the thin strip of material beside the USB opening.
     centres = [(x + side * dx, y) for side in (-1, 1) for dx in (8.5, 9, 9.5)]
     strips = [(x - 5, y), (x + 5, y)]
     nearest = defaultdict(lambda: float("inf"))
-    for z, _, a, b in paths(path, 1.4):
+    for z, _, a, b in paths(path, 2.4):
         if max(a[1], b[1]) < y - 5 or min(a[1], b[1]) > y + 5:
             continue
         if max(a[0], b[0]) < x - 14 or min(a[0], b[0]) > x + 14:
@@ -81,15 +81,17 @@ def socket_seats(path, x, y):
         for centre in centres + strips:
             d = min(dist(centre, p) for p in points)
             nearest[z, centre] = min(nearest[z, centre], d)
-    for layer in range(1, 8):
+    for layer in range(1, 13):
         # The first-layer elephant foot compensation widens the slot.
-        lo, hi = 1.75, 2.10 if layer == 1 else 2.0
+        mid = layer / 5 - 0.1
+        radius = max(1.65, 2.9 - max(0, mid - 0.31))
+        lo, hi = radius + 0.12, radius + (0.45 if layer == 1 else 0.30)
         for centre in centres:
             gap = nearest[layer / 5, centre]
             assert lo < gap < hi, (path.name, centre, layer, gap)
         for strip in strips:
             assert nearest[layer / 5, strip] < 0.16, (path.name, strip, layer)
-    print(path.name, "17–19 mm screw positions and both port strips checked on all 7 layers")
+    print(path.name, "17–19 mm screw positions and both port strips checked on all 12 layers")
 
 
 def duct(path):

@@ -7,7 +7,7 @@ from pathlib import Path
 import cadquery as cq
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 
-from enclosure import pitch
+from enclosure import ENTRY_HEAD_H, pitch
 from vendor import placed
 
 
@@ -41,6 +41,9 @@ def audit(edition, display):
             threads[name] = round((r - 0.03) * 2, 3), a, b
         if name.startswith("Screw "):
             size, length = map(float, name.split(" M")[-1].split("x"))
+            # Countersunk fasteners are measured overall, including the head.
+            if name.startswith("Screw entry "):
+                length -= ENTRY_HEAD_H
             # Only the shank has this length and radius.
             [(a, b)] = [
                 (a, b)

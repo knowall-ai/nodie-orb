@@ -4,7 +4,7 @@
 
 # Nodie Orb
 
-Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. Call **[Nodie](https://github.com/knowall-ai/nodie)** and the clock face gives way to her portrait, framed by an orange voice ring. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
+Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. The **[Nodie](https://github.com/knowall-ai/nodie)** web client brings her portrait and orange voice ring to the desk. The idle display and voice controls depend on your client version. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
 
 <p align="center">
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
@@ -56,11 +56,11 @@ Plug the power supply into the **rear USB-C socket**. A short extension stays co
 
 | Socket installed | Socket removed |
 |---|---|
-| [![Two exposed M3 pan heads beside the USB-C socket](renders/Nodie-USB-C-detail.png)](renders/Nodie-USB-C-detail.png) | [![Two horizontal slots in the flat hatch beside the USB-C opening](renders/Nodie-USB-C-slots.png)](renders/Nodie-USB-C-slots.png) |
+| [![Two black countersunk M3 screws beside the USB-C socket](renders/Nodie-USB-C-detail.png)](renders/Nodie-USB-C-detail.png) | [![Two tapered slots in the hatch beside the USB-C opening](renders/Nodie-USB-C-slots.png)](renders/Nodie-USB-C-slots.png) |
 
-The socket flange sits in a pocket on the **inside** of the rear hatch. Two M3 × 6 mm pan-head screws hold it in place from outside. Their heads sit up to 1.8 mm above the surface. Horizontal slots accept **17–19 mm screw centres**. The four screws around the edge of the hatch sit just below the surface.
+The socket flange sits in a pocket on the **inside** of the rear hatch. Two black countersunk M3 screws secure it from outside. The tapered slots allow **17–19 mm screw centres** and seat the modelled heads 0.1 mm below the surface. The four screws around the edge of the hatch sit just below the surface.
 
-The orange lead loops over the Pi to a right-angle plug. Check the [Pimoroni CAB0909 on the socket sample](BOM.md#rear-usb-c-power) before printing the hatch. The model allows just 0.2 mm between the plug housing and screw heads with a 2 mm socket projection. Check that the plug seats fully and the lead clears the fan.
+The [screw cross-section](renders/Nodie-USB-C-joint.svg) shows how the tapered heads seat in the hatch. The orange lead loops over the Pi to a right-angle plug. Check the [Pimoroni CAB0909 on the socket sample](BOM.md#rear-usb-c-power) before printing the hatch. Confirm that the supplied screws match the 90° seats, the plug seats fully and the lead clears the fan.
 
 [![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
 
@@ -82,7 +82,7 @@ The Adafruit 6049 microphone and the amplifier share the Pi’s I²S clock lines
 | Enclosure | 140 mm face, about 146 mm at the widest point, 104.3 mm deep excluding the USB-C socket |
 | Stance | 5° tilt, four keyed feet spaced 72 mm apart at the front and 64 mm at the rear |
 | Construction | PETG with carbon fibre, machine screws and brass heat-set inserts |
-| Printing | Four MK3S+ plates, including fit samples. PrusaSlicer estimates 344 g and 25 h 26 min. Only the sleeve needs supports. |
+| Printing | Four MK3S+ plates, including fit samples. PrusaSlicer estimates 345 g and 25 h 30 min. Only the sleeve needs supports. |
 
 1. Choose your [parts and mounting hardware](BOM.md). Check the display cable pack and measure the speaker depth.
 2. [Set up the Pi](INSTALLATION.md) and test the display, microphone and speaker while the boards are accessible.

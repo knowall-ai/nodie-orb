@@ -8,7 +8,7 @@
 
 The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
-The 140 mm fascia holds the display. The curved sleeve encloses the Pi 5 and the [optional AI HAT+ 2](AUDIO.md#optional-ai-hat-2). Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 104.3 mm including lip and hatch, or 106.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 78) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
+The 140 mm fascia holds the display. The curved sleeve encloses the Pi 5 and the [optional AI HAT+ 2](AUDIO.md#optional-ai-hat-2). Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 104.3 mm including lip and hatch, or 105.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 78) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
 
 **Port access.** Remove the side panel for USB-A and Ethernet. The microSD, power button and micro-HDMI sockets are internal. The rear socket accepts a removable USB-C supply. The hole at the top feeds the microphone. No camera is fitted.
 
@@ -46,7 +46,7 @@ After exporting the STEP assembly, run `python fasteners.py` in the CAD environm
 
 [![Section through the 40 mm driver, sealing cup and grille](../../../../renders/Nodie-B-speaker-section.png)](../../../../renders/Nodie-B-speaker-section.png)
 
-The driver faces down. Its Ø34 mm rim gasket surrounds a short arch with at least Ø32 mm clear through the hatch. A second gasket seals the hatch to the Ø32 mm sleeve inlet. One passage angles back to a curved grille, which prints as part of the sleeve. All 61 holes are Ø2.2 mm. The grille is 2 mm thick measured radially. The [checked hole lengths](acoustic-check.json) range from 2.00 to 2.10 mm along their axes.
+The driver faces down. Its rim gasket (39.9 mm outside, 34 mm inside, 1 mm installed) surrounds a short arch with at least Ø32 mm clear through the hatch. A second gasket seals the hatch to the Ø32 mm sleeve inlet. One passage angles back to a curved grille, which prints as part of the sleeve. All 61 holes are Ø2.2 mm. The grille is 2 mm thick measured radially. The [checked hole lengths](acoustic-check.json) range from 2.00 to 2.10 mm along their axes.
 
 With the electronics installed, check all grille exits stay open on a hard desk. Test speech playback and microphone pickup on the intended surface. A soft mat may block the lowest holes. The removable cup encloses the back of the driver and separates it from the microphone inlet at the top of the sleeve. Physical leakage, playback response and mic pickup remain unmeasured.
 
@@ -62,7 +62,9 @@ See the [audio wiring guide](AUDIO.md) for the exploded view, harness STEP overl
 
 ### Power and mic holder
 
-1. Check the [estimated socket dimensions](../../../../BOM.md#rear-usb-c-power) against the actual extension. With power disconnected, seat the female end from inside the [socket coupon](print/Power-test.stl). Confirm 17–19 mm screw centres. Start both M3 × 6 slotted pan heads from outside into the socket’s metal threads. Centre the port, then tighten evenly against the flat face. Allow 4.6 mm of usable thread depth plus bottom clearance. Test the supply plug with the socket loose and again when mounted. It should seat just as far and clear both [exposed heads](../../../../renders/Nodie-USB-C-detail.png). The assumed 3.4 mm nose projects 2 mm through the 1.4 mm wall. Check for movement when unplugging. Stop if the screws bind, the body rocks or the supply plug cannot fully seat.
+[![Cross-section through a countersunk USB-C screw, the rear hatch and the socket flange](../../../../renders/Nodie-USB-C-joint.svg)](../../../../renders/Nodie-USB-C-joint.svg)
+
+1. Check the [socket and screw dimensions](../../../../BOM.md#rear-usb-c-power) with the extension unplugged. Fit the socket from inside the [sample](print/Power-test.stl). Centre the port and start both M3 × 6 countersunk screws from outside. Tighten evenly by hand. Check that the heads sit flush or just below the surface and the screws clamp without bottoming out. The model allows 3.7 mm of thread reach. Confirm full plug insertion in both orientations and check for rocking. Transfer the socket and screws to the hatch and repeat the checks. Stop if the port sits too deep, the screws bind or the plastic distorts.
 2. Attach the microphone board to the loose [6049 saddle](MEMS-saddle.step) with two M2 × 6 screws. Secure the saddle to the cradle with two M2 × 8 screws. Align the acoustic port under the inlet and fit the MEMS seal. Test shared I²S playback and recording on the bench.
 
 ## Fit the four feet
@@ -94,7 +96,7 @@ These results come from CAD and slicer checks. Physical assembly, wiring, coolin
 | Check | Result and limits |
 |---|---|
 | [STEP and hardware](validation.json) | The mechanical STEP re-imported as 90 valid solids, including assumed socket components. The check uses supplier references. A clearance block protects space for the cooler. The [separate cooler check](cooler-check.json) tests the shaped reference against the board and enclosure. |
-| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 36 screw approaches, including two recessed cover screws and two M3 × 6 slotted socket screws. Both socket heads stand 1.8 mm above the hatch. The assumed socket mouth clears them by 0.2 mm. The four M3 hatch heads have 0.10 mm nominal recess. The STEP checks include the rim insert walls and side joint contact. |
+| [Screw access](assembly-check.json) and [metal threads](fasteners.json) | 36 screw approaches, including two recessed cover screws and two M3 × 6 countersunk socket screws. Both socket heads sit 0.1 mm below the hatch. The assumed socket mouth clears them by 1.1 mm. The four M3 hatch heads have 0.10 mm nominal recess. The STEP checks include the rim insert walls and side joint contact. |
 | [Speaker and desk](acoustic-check.json) | Checked the shared passage for obstructions and a continuous band of material around it. The 61 open holes point 31° back from vertical. Minimum sampled desk gap 3.16 mm. All four Ø15 mm soles are coplanar. The [pin check](foot-check.json) uses dimensions from the STEP. Physical stability and sound need testing. |
 | [Withdrawal](access-sweep-check.json) and [ports](port-check.json) | Check the real USB plug housings and Ethernet latch. Route the audio harness away from the opening and fan. |
 | [Cable route](access-lead-check.json) | Sampled Ø5 mm lead with assumed bends. Check real strain relief and slack. |
@@ -137,6 +139,7 @@ python assembly_check.py
 python acoustic_check.py
 python foot_check.py
 python foot_section.py
+python socket_section.py
 python sweep.py
 python print_check.py
 # Optional comparison with the excluded Neutrik part

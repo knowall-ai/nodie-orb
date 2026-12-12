@@ -8,6 +8,7 @@ import cadquery as cq
 from check import common, overlap
 from enclosure import RIM_RADIUS, SIDE_SEAT, TILT, block, pitch, polar, rotate, tube
 from enclosure import REAR_SHIFT, ENTRY_SLOT_R, ENTRY_TRAVEL, USB_OPENING, USB_X, USB_SEAT, USB_Z
+from enclosure import ENTRY_DEPTH, ENTRY_DROP, ENTRY_WEB, ENTRY_SEAT_R, ENTRY_LIP
 from fasteners import cylinders
 from vendor import bounds
 
@@ -78,9 +79,7 @@ def check(edition):
         )
         axis = (head - seat).normalized()
         if family == "entry":
-            # The pan heads bear on the flat hatch. The external plug
-            # overmould may overlap them in X, so check its full approach
-            # from the actual mouth plane in the re-imported assembly.
+            # Check the countersink, through-slot and external plug independently.
             hatch = parts["Audio hatch"]
             outer = hatch.BoundingBox().ymax
             mouth = parts["USB socket rim"].BoundingBox().ymax
@@ -92,9 +91,13 @@ def check(edition):
                 and abs(abs(a.x - seat.x) - ENTRY_TRAVEL) < 1e-3
                 and abs(a.z - seat.z) < 1e-3
             )
-            start = seat.y
-            assert abs(start - lower - 1.4) < 0.001
-            assert abs(outer - start) < 0.001
+            assert abs(outer - lower - ENTRY_WEB) < 0.001
+            assert abs(outer - seat.y - ENTRY_DROP - ENTRY_LIP) < 0.001
+            crown = s.BoundingBox().ymax
+            assert abs(crown - outer + ENTRY_DROP) < 1e-4
+            assert mouth - crown >= 1.1 - 1e-5
+            assert common(plug, hatch) < 1e-5
+            assert abs(lower - s.BoundingBox().ymin - 3.7) < 0.001
             # The female part is provisional. Test each extreme with the
             # screw and its threaded centre moving together relative to the hatch.
             pitches = []
@@ -104,20 +107,20 @@ def check(edition):
                 screw = s.translate((dx, 0, 0))
                 assert common(screw, hatch) < 1e-5
                 assert common(plug, screw) < 1e-5
-                assert common(tube((px, lower, seat.z), ENTRY_SLOT_R, 1.41), hatch) < 1e-5
+                # A further 0.05 mm of travel must contact both tapered lands.
+                deeper = screw.translate((0, -0.05, 0))
                 for sign in (-1, 1):
-                    pad = block(px - 0.7, lower, seat.z + sign * 2.2 - 0.3, 1.4, start - lower, 0.6)
+                    land = block(px - 0.25, lower, seat.z + sign * 2.2 - 0.3, 0.5, ENTRY_WEB, 0.6)
+                    assert common(deeper, hatch.intersect(land)) > 0.005
+                assert common(tube((px, lower, seat.z), ENTRY_SLOT_R, ENTRY_WEB + 0.01), hatch) < 1e-5
+                for sign in (-1, 1):
+                    pad = block(px - 0.7, lower, seat.z + sign * 2.2 - 0.3, 1.4, ENTRY_WEB - ENTRY_DEPTH, 0.6)
                     assert abs(common(pad, hatch) - pad.Volume()) < 1e-4
             assert sorted(pitches) == [17, 18, 19]
-            # The slotted pan head is rounded above its full-diameter skirt.
-            crown = s.BoundingBox().ymax
-            assert abs(crown - outer - 1.8) < 1e-4
-            assert mouth - crown >= 0.2 - 1e-5
-            assert min(pitches) / 2 - r - USB_OPENING / 2 >= 0.75 - 1e-5
-            gap = abs(seat.x - USB_X) - USB_OPENING / 2 - ENTRY_SLOT_R - ENTRY_TRAVEL
-            assert gap >= 2.1 - 1e-5
+            gap = abs(seat.x - USB_X) - USB_OPENING / 2 - ENTRY_SEAT_R - ENTRY_TRAVEL
+            assert gap >= 0.85 - 1e-5
             # Verify the ligament between each seat and the USB opening.
-            x = min(seat.x, USB_X) + (ENTRY_SLOT_R + ENTRY_TRAVEL if seat.x < USB_X else USB_OPENING / 2)
+            x = min(seat.x, USB_X) + (ENTRY_SEAT_R + ENTRY_TRAVEL if seat.x < USB_X else USB_OPENING / 2)
             web = block(x, lower, seat.z - 0.2, gap, outer - lower, 0.4)
             assert abs(common(web, hatch) - web.Volume()) < 1e-4
             assert common(s, hatch) < 1e-5
@@ -129,10 +132,14 @@ def check(edition):
                     "assumed_socket_projection_mm": round(mouth - outer, 4),
                     "plug_shroud_width_height_mm": [14, 8],
                     "axial_clearance_to_shroud_mm": round(mouth - crown, 4),
-                    "web_mm": round(start - lower, 3),
+                    "web_mm": round(outer - lower, 3),
+                    "straight_slot_depth_mm": round(outer - lower - ENTRY_DEPTH, 3),
+                    "thread_reach_mm": round(lower - s.BoundingBox().ymin, 3),
                     "opening_ligament_mm": round(gap, 3),
                 }
             )
+            # The widest part of the head enters the short straight lip.
+            seat = head
         # Allow for the head entering its counterbore and a slim straight driver.
         tool = tube((seat + axis * 0.01).toTuple(), max(r, 1.75), 80, axis.toTuple())
         hits = clashes(tool, stages[family])

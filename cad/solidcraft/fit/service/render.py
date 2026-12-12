@@ -57,6 +57,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
     a = json.loads((folder / "assembly.json").read_text())
     purchased = json.loads((folder / "purchased.json").read_text())
     brass = material("Knurled brass", (0.58, 0.31, 0.07), 0.28, 0.73)
+    black_steel = material("Black steel", (0.023, 0.027, 0.034), 0.36, 0.62)
     blue = material("I2S", (0.025, 0.16, 0.34), 0.33)
     green = material("Solder mask", (0.012, 0.21, 0.089), 0.37)
     grey = material("Nylon", (0.088, 0.099, 0.112), 0.49)
@@ -201,7 +202,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         if name.startswith(("Insert", "Thread")):
             m = brass
         if name.startswith(("Screw", "Riser")):
-            m = metal
+            m = black_steel if name.startswith("Screw entry ") else metal
         if group == "cooler" and name.startswith(("Pin", "Spring")):
             m = metal if name.startswith("Spring") else grey
         caps = []
