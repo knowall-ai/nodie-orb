@@ -4,9 +4,9 @@
 
 [Parts and suppliers](../../../../BOM.md) · [Mechanical STEP](Nodie-B-access.step) · [SolidCraft](Nodie-B-access.sc) · [Individual STLs](print) · [Gasket patterns](gaskets.svg) · [Interactive parts guide](exploded.html)
 
-[![Exploded enclosure with front assembly, Pi, shell and removable audio module](../../../../renders/Nodie-access-B-studio-exploded.png)](../../../../renders/Nodie-access-B-studio-exploded.png)
+[![Exploded enclosure with front assembly, Pi, shell and removable audio module](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-studio-exploded.png)](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-studio-exploded.png)
 
-The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
+The [labelled cutaway](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
 The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 96.3 mm including lip and hatch. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 70) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
 
@@ -40,7 +40,7 @@ After exporting the STEP assembly, run `python fasteners.py` in the CAD environm
 
 ## Assemble the rear
 
-[![Audio hatch with USB-C socket, microphone holder, amplifier and speaker](../../../../renders/Nodie-access-B-carrier.png)](../../../../renders/Nodie-access-B-carrier.png)
+[![Audio hatch with USB-C socket, microphone holder, amplifier and speaker](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-carrier.png)](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-carrier.png)
 
 ### Speaker and microphone
 
@@ -67,7 +67,7 @@ With the electronics installed, check all grille exits stay open on a hard desk.
 
 [![Section through front left foot and screw](../../../../renders/Nodie-foot-joint.svg)](../../../../renders/Nodie-foot-joint.svg)
 
-[![Four feet, recessed screws and circular grille](../../../../renders/Nodie-access-B-underside.png)](../../../../renders/Nodie-access-B-underside.png)
+[![Four feet, recessed screws and circular grille](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-underside.png)](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-underside.png)
 
 1. Identify left and right while facing the screen. **FL** and **FR** sit near the screen. **RL** and **RR** sit either side of the speaker grille. Match the recessed letters on the sole and the shell pad. The underside view reverses left and right.
 2. With the shell empty, heat-set a **5 mm long M3 brass insert** flush in each centre hole. Check the pilot on the test coupon first. The two smaller holes take the locating pins. Remove loose support material from all three holes.
@@ -79,7 +79,7 @@ With the electronics installed, check all grille exits stay open on a hard desk.
 
 [![Power cable through the hatch and into the Pi](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png)](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png)
 
-1. With the rear module loose, bring the male plug through the sleeve and seat it in the Pi 5 USB-C port while the front is accessible. Keep the projection of the plug and strain relief clear of the sleeve. See the [rendered cutaway](../../../../renders/Nodie-USB-C-cutaway.png).
+1. With the rear module loose, bring the male plug through the sleeve and seat it in the Pi 5 USB-C port while the front is accessible. Keep the projection of the plug and strain relief clear of the sleeve.
 2. Work the front and rear assemblies towards each other while forming the [internal loop](access-lead-check.json). It assumes 104 mm of flexible lead and bends of 14–15 mm radius. Trial-fit with the side cover off. Stop if the cable pulls taut, kinks or touches the fan. Check that you can release the plug again before fastening.
 3. Connect the audio harness and feed the front module straight into the sleeve with the edge seal in place. Seat the hatch with the mic seal and duct seal aligned. Watch the harness through the open end as each module goes in. Stop if either seal rolls, the cable pinches or the module binds. Fasten the four side M3 × 10 screws and the four rear M3 × 8 screws.
 4. Fit the [side cover](ACCESS.md#side-cover) unless you are using USB-A or Ethernet. [Install the feet](#fit-the-four-feet). Leave slack in the power lead. Check for rocking, cable pull and unobstructed grille holes on a hard level surface. See the [stability estimates and bench check](STABILITY.md). Test power, temperature, playback and recording with the cover fitted.

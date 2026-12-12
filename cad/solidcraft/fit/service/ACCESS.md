@@ -12,7 +12,7 @@ One [sleeve](print/Sleeve-access.stl) takes a [curved cover](print/Port-cover.st
 
 To reach the ports, remove both screws and tip the cover into your palm. Withdraw it straight out. Leave it off while cables are connected. The [clearance report](port-check.json) checks the withdrawal path and straight approaches of 21 × 18 mm for Ethernet and 22 × 17 mm for each USB pair. Test the actual mouldings together and check that the Ethernet latch can be released. The bank sits about 20 mm inside the enclosure.
 
-Install the card before closing the case. The left wall is continuous. The top inlet is for the microphone. The board's micro-HDMI sockets and power button are internal. The [rear power lead](../../../../renders/Nodie-power-route.png) plugs into a socket on the hatch. Its internal extension plugs into the Pi.
+Install the card before closing the case. The left wall is continuous. The top inlet is for the microphone. The board's micro-HDMI sockets and power button are internal. The [rear power lead](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png) plugs into a socket on the hatch. Its internal extension plugs into the Pi.
 
 ## Print small parts first
 
@@ -28,7 +28,7 @@ Use the [pilot coupon](print/Pilot-coupon.stl) to check insert sizes and flexibl
 
 The samples reproduce the relevant cuts and post spacing. The 3968 STEP is 25 mm deep while the [supplier drawing](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) shows 21 ± 0.5. Installed pad thickness is approximately 27 mm minus measured driver depth. All three samples are disposable. Do not count them as final assembly parts.
 
-Follow the [speaker assembly and sealing steps](README.md#speaker-and-microphone). On the [underside](../../../../renders/Nodie-access-B-underside.png) the rear feet straddle the grille. The lowest outlet has 3.16 mm nominal desk clearance. Check on a hard, level desk.
+Follow the [speaker assembly and sealing steps](README.md#speaker-and-microphone). On the [underside](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-underside.png) the rear feet straddle the grille. The lowest outlet has 3.16 mm nominal desk clearance. Check on a hard, level desk.
 
 ## Build one complete set
 

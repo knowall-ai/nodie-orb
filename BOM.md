@@ -1,6 +1,6 @@
 # Nodie Orb B · Parts for one serviceable prototype
 
-[Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
+[Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
 
 The [enclosure](cad/solidcraft/fit/service/ACCESS.md) includes the [removable cover](cad/solidcraft/fit/service/print/Port-cover.stl), four keyed PETG-CF feet and an Adafruit 6049 microphone. Check the [I²S wiring](INSTALLATION.md#3-design-b-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
 
@@ -60,7 +60,7 @@ The [speaker chamber](cad/solidcraft/fit/service/print/Speaker-chamber.stl) repl
 
 ### Rear USB-C power
 
-The [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html) is the proposed 152.4 mm extension. DataPro lists 5 A at 20 V, #4-40 nuts and 2.5 mm maximum panel thickness. Its drawing and STEP require an account. **The connector sizes, screw pitch, bends and cable length between mouldings have not been verified.** The assembly uses estimated connector solids. The [cutaway](renders/Nodie-USB-C-cutaway.png) shows the proposed route.
+The [DataPro 1678-0006C](https://www.datapro.net/products/usb-c-panel-mount-extension-cable.html) is the proposed 152.4 mm extension. DataPro lists 5 A at 20 V, #4-40 nuts and 2.5 mm maximum panel thickness. Its drawing and STEP require an account. **The connector sizes, screw pitch, bends and cable length between mouldings have not been verified.** The assembly uses estimated connector solids. The [power diagram](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-power-route.png) shows the proposed route.
 
 The [recessed mount](https://raw.githubusercontent.com/knowall-ai/nodie-orb/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/renders/Nodie-USB-C-detail.png) has two Ø3.3 mm holes on **fixed 25 mm centres**. Measure the adapter before printing. If the spacing differs, change `USB_PITCH` in [enclosure.py](cad/solidcraft/fit/service/enclosure.py) and regenerate the sample, hatch and print files. The Ø6.6 × 0.8 mm counterbores leave 1.4 mm of plastic and place the NBK heads [0.19 mm below the surface](cad/solidcraft/fit/service/assembly-check.json).
 

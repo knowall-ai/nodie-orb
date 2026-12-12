@@ -7,6 +7,8 @@ from pathlib import Path
 from mathutils import Matrix, Vector
 from pose import PIVOT, TILT
 
+from .preview_lead import SNAPSHOT
+
 
 def cut_solid(name, vertices, triangles, plane, direction):
     """Weld coincident CAD face seams, then trim and cap the solid in mm."""
@@ -19,11 +21,23 @@ def cut_solid(name, vertices, triangles, plane, direction):
     if solid.status() != md.Error.NoError:
         raise ValueError(f"{name} is not a closed mesh: {solid.status()}")
     trimmed = solid.trim_by_plane((direction, 0, 0), plane * direction)
+    if name == "Sleeve" and direction == 1:
+        # Retain a continuous floor under the feet and the rear screw bosses.
+        trimmed = trimmed + solid.trim_by_plane((0, 0, -1), 51)
+        trimmed = trimmed + solid.trim_by_plane((0, 1, 0), 84)
+    if name == "Clamp" and direction == 1:
+        trimmed = trimmed + solid.trim_by_plane((0, -1, 0), -19)
     if trimmed.status() != md.Error.NoError or trimmed.volume() <= 0:
         raise ValueError(f"Invalid section through {name}")
     mesh = trimmed.to_mesh64()
     points, faces = mesh.vert_properties[:, :3], mesh.tri_verts
-    caps = np.flatnonzero(np.all(abs(points[faces, 0] - plane) < 1e-6, axis=1))
+    cut = np.all(abs(points[faces, 0] - plane) < 1e-6, axis=1)
+    if name == "Sleeve" and direction == 1:
+        cut |= np.all(abs(points[faces, 2] + 51) < 1e-6, axis=1)
+        cut |= np.all(abs(points[faces, 1] - 84) < 1e-6, axis=1)
+    if name == "Clamp" and direction == 1:
+        cut |= np.all(abs(points[faces, 1] - 19) < 1e-6, axis=1)
+    caps = np.flatnonzero(cut)
     if not len(caps):
         raise ValueError(f"Missing cut face on {name}")
     print(f"Closed section: {name}, {len(caps)} cap triangles", flush=True)
@@ -111,15 +125,19 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
 
         section_face = material("Cut polymer", (0.26, 0.31, 0.36), 0.68)
 
-        # Draw the exact centreline sampled in clearance.py, highlighted for visibility.
+        # Use the same estimated extension as the power diagram.
+        lead = a
+        if "Screw entry 1 M3x6" in data:
+            lead = json.loads((folder / SNAPSHOT).read_text())
+            data["USB power plug"] = ["lead", *lead["plug"]]
         orange = material("Power route", (1, 0.18, 0.018), 0.36)
         line = bpy.data.curves.new("Adapter jacket", "CURVE")
         line.dimensions = "3D"
         line.bevel_depth, line.bevel_resolution = 0.025, 5
         line.use_fill_caps = True
         path = line.splines.new("POLY")
-        path.points.add(len(a["wire"]) - 1)
-        for pt, p in zip(path.points, a["wire"]):
+        path.points.add(len(lead["wire"]) - 1)
+        for pt, p in zip(path.points, lead["wire"]):
             pt.co = (*[q / 100 for q in p], 1)
         wire = bpy.data.objects.new("Internal USB-C", line)
         bpy.context.scene.collection.objects.link(wire)
@@ -130,6 +148,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         palette["USB socket housing"] = orange
 
     for name, (group, v, t) in data.items():
+        # The amplifier mounts on the removed half of the hatch.
+        if args.section and (group == "amp" or name.startswith("Insert amp")):
+            continue
         if (
             args.section
             and name.startswith(("Screw hatch", "Insert mic", "Screw mic"))
@@ -162,7 +183,11 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             or name.startswith(("Insert bridge", "Screw bridge"))
         )
         if profile or (
-            args.cutaway and group in ("front", "lock", "case", "rear", "cover")
+            args.cutaway
+            and (
+                name in ("Sleeve", "Clamp")
+                or name.startswith(("Screw side", "Insert side"))
+            )
         ):
             plane, direction = (4, -1) if profile else (-8, 1)
             distances = [(point[0] - plane) * direction for point in v]
@@ -203,6 +228,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
                 ob.location += rot @ Vector((distance, 0, -0.26))
             if name.startswith("Screw foot"):
                 z -= 16
+            if name.startswith("Screw entry"):
+                x, y, z = layout["rear"]
+                x += 64
             if name.startswith("Screw hatch"):
                 x += 22
             if name.startswith("Screw display"):

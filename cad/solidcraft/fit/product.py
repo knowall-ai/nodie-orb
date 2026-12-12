@@ -30,6 +30,7 @@ options = [
     ("section", "Labelled side cutaway"),
     ("cutaway", "Internal power lead"),
     ("socket", "USB-C mounting detail"),
+    ("slots", "Empty USB-C mounting slots"),
     ("carrier", "Audio module"),
     ("cooler", "Active Cooler"),
     ("mounted", "Active Cooler on the Pi"),
@@ -59,12 +60,14 @@ name, yaw, aspect = {
     "rear": ("Nodie-access-B-rear", 118, 0.91),
     "underside": ("Nodie-access-B-underside", -151, 0.91),
     "carrier": ("Nodie-access-B-carrier", -34, 0.91),
-    "cutaway": ("Nodie-USB-C-cutaway", 111, 0.91),
+    "cutaway": ("Nodie-USB-C-cutaway", 102, 0.91),
     "section": ("Nodie-B-cutaway", -70, 0.67),
     "socket": ("Nodie-USB-C-detail", 159, 0.56),
+    "slots": ("Nodie-USB-C-slots", 180, 0.56),
     "cooler": ("SC1148-reference", -24, 0.67),
     "mounted": ("Nodie-Pi5-cooler", -24, 0.67),
 }[mode]
+args.socket = args.socket or args.slots
 args.rear = args.rear or args.socket or args.underside
 args.cooler = args.cooler or args.mounted
 if args.angle is None:
@@ -422,7 +425,7 @@ if args.studio:
         camera.location = (0, -6.93, 1.29)
         point_to(camera, (-0.055, 0, -0.041))
 if args.cutaway:
-    camera.location = (0, -9, 1.7)
+    camera.location = (0, -9, 0.38)
     camera.data.ortho_scale = 1.99
     point_to(camera, (0, 0, 0))
     softbox("Section", (-1.6, -2, 1.3), (0, 0, 0), (2, 2), 105, (0.89, 0.96, 1))
@@ -444,7 +447,11 @@ if args.socket:
     bpy.context.view_layer.update()
     port = bpy.data.objects["USB socket rim"]
     target = port.matrix_world @ Vector((-0.24, 0.945, -0.04))
-    camera.data.ortho_scale = 0.71
+    if args.slots:
+        for ob in bpy.data.objects:
+            if ob.name.startswith(("Screw entry ", "Thread ", "USB socket ")):
+                ob.hide_render = True
+    camera.data.ortho_scale = 0.46 if args.slots else 0.71
     camera.location = target + Vector((0, -9, 1.3))
     point_to(camera, target)
 scene.use_nodes = True

@@ -22,7 +22,7 @@ The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
-The pale faces show solid plastic exposed by the section cut. The orange line traces the internal power lead with a straight plug. The proposed right-angle cable still needs a physical fit check. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
+The pale faces show solid plastic exposed by the section cut. Orange marks the proposed right-angle USB-C extension. The amplifier comes away with the cut section of the rear hatch. The Pi’s ports hide most of the cooler from this side. [See the cooler mounted on the Pi](renders/Nodie-Pi5-cooler.png) or [inspect the drawing-based reference model](cad/solidcraft/fit/service/README.md#active-cooler-reference).
 
 [Interactive parts guide](cad/solidcraft/fit/service/exploded.html) · [How the views were made](renders/README.md)
 
@@ -45,6 +45,8 @@ Plug the power supply into the **rear USB-C socket**. A short extension stays co
 The two M3 × 6 mm pan-head screws bear directly on the flat hatch. The slots accommodate **17–19 mm** between screw centres. The four screws around the edge of the hatch stay flush.
 
 The preview assumes the socket projects 2 mm, leaving 0.2 mm between the plug housing and the screw heads. The spacing and projection of the [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) still need measuring. The [published socket sample](https://github.com/knowall-ai/nodie-orb/blob/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/cad/solidcraft/fit/service/print/Power-test.stl) fits the earlier mounting pattern.
+
+The cutaway keeps the rear hatch in place so you can see how the socket mounts. The orange lead loops across the board to a 90° plug on the Pi. The [routing diagram](renders/Nodie-power-route.png) shows the full loop from a second angle. The 250 mm length includes both connector bodies in this illustration. Check the actual plug direction, bend radius and slack before closing the hatch.
 
 [![Cutaway with the internal USB-C extension highlighted in orange](renders/Nodie-USB-C-cutaway.png)](renders/Nodie-USB-C-cutaway.png)
 
