@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 120" role="img">
+  <title>Nodie Orb</title>
+  <style>
+    @media (prefers-color-scheme: dark) { rect { fill: none; } }
+  </style>
+  <rect width="625" height="120" rx="10" fill="#020817"/>
+  <g fill="#9DFF0A" font-family="monospace" font-size="14" font-weight="bold">
+    <text x="30" y="26" xml:space="preserve">███╗   ██╗ ██████╗ ██████╗ ██╗███████╗     ██████╗ ██████╗ ██████╗</text>
+    <text x="30" y="42" xml:space="preserve">████╗  ██║██╔═══██╗██╔══██╗██║██╔════╝    ██╔═══██╗██╔══██╗██╔══██╗</text>
+    <text x="30" y="58" xml:space="preserve">██╔██╗ ██║██║   ██║██║  ██║██║█████╗      ██║   ██║██████╔╝██████╔╝</text>
+    <text x="30" y="74" xml:space="preserve">██║╚██╗██║██║   ██║██║  ██║██║██╔══╝      ██║   ██║██╔══██╗██╔══██╗</text>
+    <text x="30" y="90" xml:space="preserve">██║ ╚████║╚██████╔╝██████╔╝██║███████╗    ╚██████╔╝██║  ██║██████╔╝</text>
+    <text x="30" y="106" xml:space="preserve">╚═╝  ╚═══╝ ╚═════╝ ╚═════╝ ╚═╝╚══════╝     ╚═════╝ ╚═╝  ╚═╝╚═════╝</text>
+  </g>
+</svg>
