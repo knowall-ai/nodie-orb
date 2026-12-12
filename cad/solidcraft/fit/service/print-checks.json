@@ -2,12 +2,12 @@
   "Fascia": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 43771.01
+    "volume_mm3": 43763.62
   },
   "Clamp": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 25001.9
+    "volume_mm3": 25246.98
   },
   "Foot FL": {
     "closed": true,
@@ -37,7 +37,7 @@
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 186646.08
+    "volume_mm3": 186698.94
   },
   "Speaker chamber": {
     "closed": true,
@@ -52,6 +52,6 @@
   "Audio hatch": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 43027.84
+    "volume_mm3": 45844.89
   }
 }

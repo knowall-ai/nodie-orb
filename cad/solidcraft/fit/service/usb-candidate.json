@@ -1,0 +1,38 @@
+{
+  "source": "https://www.neutrik.com/media/20243/download/3D%20STP%20NAUSBC-5G-FL15.stp?v=1",
+  "sha256": "e3b26716eadf0c7c0b50b40f9217f890ed459c53ac64709d368e5298e3933f3d",
+  "straight_model_bounds_mm": [
+    -13.0,
+    -15.5,
+    -186.3,
+    13.0,
+    15.5,
+    0.0
+  ],
+  "panel_end_bounds_mm": [
+    -37.0,
+    44.2,
+    -19.5,
+    -11.0,
+    94.5,
+    11.5
+  ],
+  "pi_end_bounds_mm": [
+    -33.4,
+    25.66089,
+    19.7,
+    -20.2,
+    32.01111,
+    62.2
+  ],
+  "panel_overlap_mm3": {
+    "Audio hatch": 647.124,
+    "Speaker chamber": 165.558,
+    "Sleeve": 0,
+    "Clamp": 0,
+    "MEMS saddle": 0
+  },
+  "plug_sleeve_overlap_mm3": 4.406,
+  "plug_sleeve_distance_mm": 0.0,
+  "scope": "Current socket centre and flush front only. No jacket bend, alternate routing or power test."
+}

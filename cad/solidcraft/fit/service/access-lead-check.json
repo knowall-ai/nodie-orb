@@ -11,12 +11,35 @@
     "Insert bridge -1": 8.1,
     "Screw display 1 M4x6": 9.999,
     "USB socket tongue": 11.0,
-    "USB socket rim": 11.089,
+    "USB socket rim": 11.061,
     "Screw side 1 M3x10": 11.984,
     "Cooler space": 12.04
   },
   "samples": 466,
   "diameter_mm": 5,
   "length_mm": 104.26,
-  "maximum_spacing": 0.237
+  "maximum_spacing": 0.237,
+  "generic_right_angle": {
+    "scope": "5 mm jacket only, starting 17.3 mm inboard of Pi socket centre. No supplier connectors, service slack or bend limit verified.",
+    "trials": [
+      {
+        "exit_z_mm": 36.2,
+        "flexible_length_mm": 95.2,
+        "nearest": "Screw bridge -1 M2.5x8",
+        "sampled_gap_mm": 2.94
+      },
+      {
+        "exit_z_mm": 39.2,
+        "flexible_length_mm": 98.2,
+        "nearest": "Screw bridge -1 M2.5x8",
+        "sampled_gap_mm": 2.94
+      },
+      {
+        "exit_z_mm": 42.2,
+        "flexible_length_mm": 101.2,
+        "nearest": "MEMS saddle",
+        "sampled_gap_mm": 0.851
+      }
+    ]
+  }
 }

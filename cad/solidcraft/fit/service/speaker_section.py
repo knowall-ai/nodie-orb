@@ -165,7 +165,7 @@ ax2.annotate(
     color=ink,
     arrowprops={"arrowstyle": "-", "color": muted, "lw": 0.9},
 )
-text(0.04, 0.115, "The rim rests on foam around a 34 mm opening.", 11, "bold")
+text(0.04, 0.115, "The foam ring has a 34 mm inside diameter.", 11, "bold")
 text(
     0.04,
     0.069,

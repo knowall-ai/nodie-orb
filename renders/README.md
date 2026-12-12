@@ -1,19 +1,21 @@
 # Nodie B render guide
 
-The gallery previews the adjustable M3 socket mount. The [published CAD and print files](https://github.com/knowall-ai/nodie-orb/tree/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb) use the earlier fixed 25 mm pattern. CadQuery exports the mechanical parts and SolidCraft imports the STEP. Blender Cycles renders the assembly with supplier geometry. The Pi mesh skips details under 1 mm. Only the portrait region of the [screen texture source](../cad/solidcraft/fit/assets/display-source.png) appears on the LCD. The internal views use a [drawing-based SC1148 model](../cad/solidcraft/fit/service/README.md#active-cooler-reference). Both cutaways weld coincident mesh vertices and trim closed solids. Light grey marks exposed plastic. The vents and bores remain open.
+The standard Pi 5 gallery shows the offset, adjustable M3 socket mount. The [earlier CAD and print files](https://github.com/knowall-ai/nodie-orb/tree/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb) use the earlier fixed 25 mm pattern. CadQuery exports the mechanical parts and SolidCraft imports the STEP. Blender Cycles renders the assembly with supplier geometry. The Pi mesh skips details under 1 mm. Only the portrait region of the [screen texture source](../cad/solidcraft/fit/assets/display-source.png) appears on the LCD. The internal views use a [drawing-based SC1148 model](../cad/solidcraft/fit/service/README.md#active-cooler-reference). Both cutaways weld coincident mesh vertices and trim closed solids. Light grey marks exposed plastic. The vents and bores remain open.
 
 | View | Details |
 |---|---|
 | [GitHub social preview](Nodie-social-preview.png) | The 1280 × 640 card uses the [studio render](Nodie-access-B-studio.png), KnowAll AI mark and luminous green lettering. If the image changes, upload the new PNG under Settings → General → Social preview. |
+| Optional AI HAT+ 2 · [Assembly](Nodie-optional-HAT-exploded.png) and [audio](Nodie-optional-HAT-audio.png) | The [HAT study](../cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) uses a drawing-based board, centred USB-C hatch, flat-sided speaker cup and estimated audio plug. The shell is the current part, shown for orientation. [Rebuild both views](../cad/solidcraft/fit/service/AUDIO.md#rebuild). |
+| [Exploded audio harness](Nodie-audio-exploded.png) | Separate Pi 5 detail with plug halves apart. Colour identifies the cable bundles. Printed parts, USB-C and display wiring are hidden. [Assumptions and rebuild steps](../cad/solidcraft/fit/service/AUDIO.md). |
 | [Labelled side cutaway](Nodie-B-cutaway.png) | The section removes the near wall, the amplifier on the cut side of the hatch and part of the speaker chamber to reveal the driver. The internal power route is highlighted in orange. |
 | [Mounted on the Pi](Nodie-Pi5-cooler.png) and [cooler alone](SC1148-reference.png) | The drawing-based heatsink, blower and pin locations. The fan lead, latch ends and pads are omitted. |
-| [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, four keyed feet and audio parts. The socket sits inside the hatch and the two pan-head screws enter from outside. The assembly leans back 5° on the desk. |
+| [Studio](Nodie-access-B-studio.png) and [exploded](Nodie-access-B-studio-exploded.png) | The exploded view separates the curved port cover, four keyed feet and audio parts. Both exploded assemblies show the [hatch disconnect and audio leads](../cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) stretched for clarity. The socket sits inside the hatch and the two pan-head screws enter from outside. The assembly leans back 5° on the desk. |
 | [Closed](Nodie-access-B.png) and [open](Nodie-access-B-uncovered.png) | The open rendering hides only the cover and its two screws. |
 | [Rear](Nodie-access-B-rear.png) and [underside](Nodie-access-B-underside.png) | The four recessed foot screws leave all 61 speaker outlets clear. |
 | [Audio module](Nodie-access-B-carrier.png) and [speaker section](Nodie-B-speaker-section.png) | Front and side sections show the cup, seals and shared passage leading to the perforated grille. |
 | [Foot joint](Nodie-foot-joint.svg) | The section through the front-left screw and large pin comes from the assembly meshes via `foot_section.py`. |
 | [Rear socket detail](Nodie-USB-C-detail.png) | The [plain slots](Nodie-USB-C-slots.png) allow 17–19 mm centres. The M3 × 6 pan heads rest on the exterior at 18 mm centres. The 2 mm socket projection is an estimate. |
-| [Power cutaway](Nodie-power-route.png) | Wiring is omitted from the studio views. The [rendered cutaway](Nodie-USB-C-cutaway.png) highlights the proposed internal lead in orange. The cut keeps the rear hatch, screw seats and foot supports intact. The diagram projects the route onto a section through the socket and shows the full loop in an inset. |
+| [Power cutaway](Nodie-power-route.png) | The exploded views show only the audio wiring. The [rendered cutaway](Nodie-USB-C-cutaway.png) highlights the proposed internal lead in orange. The cut keeps the rear hatch, screw seats and foot supports intact. The diagram projects the route onto a section through the socket and shows the full loop in an inset. |
 
 ## Cable assumptions
 
@@ -30,6 +32,7 @@ Run the [geometry export](../cad/solidcraft/fit/service/README.md#rebuild-and-in
 From the service directory, use a separate Python 3.11 environment with bpy 4.5 LTS and manifold3d 4.0.0. The labelled section uses `rsvg-convert` and Lato for its callouts. Run the preview lead check only with the M3 snapshot. See the [socket preview](../README.md#how-the-usb-c-power-lead-connects) for the assumed plug clearance.
 
 ```sh
+python audio_harness.py
 python clearance.py
 python preview_lead.py --check
 python ../product.py --section --width 1880 --samples 9

@@ -174,6 +174,9 @@ def verify(edition):
     def band(z, h):
         return ring((0, 67, z), Z, CUP_OUTER - 0.01, CUP_INNER + 0.01, h)
 
+    # The faceted baffle roof must retain the full duct and sealing face.
+    assert common(seat, tube((0, 67, -45.5), DUCT_RADIUS, 3.5, Z)) < 1e-5
+    covers(seat, ring((0, 67, -42.2), Z, 19.94, 17.01, 0.2))
     covers(seat, band(-42.2, 0.2))
     covers(gasket, band(-42, 0.8))
     covers(cup, band(-41.2, 27.2))

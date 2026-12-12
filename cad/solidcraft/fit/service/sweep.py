@@ -1,10 +1,25 @@
 """Conservative axial extraction checks in the screen frame. Remove feet and fasteners first."""
 
 import json
-from pathlib import Path
-import numpy as np
-from vendor import CACHE, FILES
 from itertools import combinations
+from pathlib import Path
+
+import cadquery as cq
+import numpy as np
+
+from check import common
+from enclosure import (
+    RIM_RADIUS,
+    RIM_SLOT,
+    SIDE_SEAT,
+    TILT,
+    block,
+    pitch,
+    polar,
+    rotate,
+    tube,
+)
+from vendor import CACHE, FILES
 
 
 def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
@@ -22,6 +37,15 @@ def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
         assert not np.any(
             np.all((p[:, :, :3] < q[:, :, 3:]) & (p[:, :, 3:] > q[:, :, :3]), axis=2)
         ), (a, b)
+    # Bound the entire insertion corridor, including the four open grooves.
+    # The side lands start at Y19 and extend outwards from their flat faces.
+    opening = tube((0, 12.48, 0), 67, 33)
+    for a in (0, 90, 180, 270):
+        opening = opening.fuse(tube(polar(RIM_RADIUS, 12.48, a), RIM_SLOT, 6.92))
+        opening = opening.cut(rotate(block(SIDE_SEAT, 19, -5, 6, 27, 10), 45 + a))
+    gate = block(-75, 12.48, -75, 150, 33, 150).cut(opening)
+    asm = cq.Assembly.load("Nodie-B-access.step")
+    moved = {name.split("/")[-1]: pitch(s.moved(loc), TILT) for s, name, loc, _ in asm}
     issues = []
     checks = {}
     for k, (group, v, t) in objects.items():
@@ -66,15 +90,16 @@ def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
                         issues.append([k, "boss", x, z, int(hits.sum())])
             checks[k] = round(float(radius), 3)
         else:
-            # The sleeve starts at Y12.48, and inward-facing pads at Y19.
-            for y, limit in ((12.4801, 67), (19, 66.65)):
-                moving = p[:, :, 1].max(axis=1) > y
-                if not moving.any():
-                    continue
-                radius = r[moving].max()
-                if radius > limit or p[:, :, 1].max() > 45:
-                    issues.append([k, "front", y, float(radius)])
-                checks[k] = round(float(radius), 3)
+            moving = p[:, :, 1].max(axis=1) > 12.4801
+            if not moving.any():
+                continue
+            radius = r[moving].max()
+            # Small items stay within the uninterrupted central cylinder.
+            if p[:, :, 1].max() > 45 or (
+                radius > SIDE_SEAT and (k not in moved or common(moved[k], gate) > 1e-5)
+            ):
+                issues.append([k, "front", float(radius)])
+            checks[k] = round(float(radius), 3)
     print(issues)
     assert not issues
     Path(output).write_text(

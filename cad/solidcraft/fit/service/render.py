@@ -116,10 +116,27 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "feet": (73, 51, -35),
         "mic": (174, 68, 48),
         "amp": (139, 82, 0),
-        "speaker": (192, 67, -30),
-        "cable": (250, 80, 0),
+        "speaker": (201 if args.studio else 192, 67, -30),
+        "cable": (257 if args.studio else 250, 80, 0),
         "rear": (298, 92, 0),
     }
+    if args.hat:
+        study = json.loads((folder / "hat-visual.json").read_text())
+        for name, (x, y, z) in layout.items():
+            layout[name] = (x + (-42 if x < 0 else 42), y, z)
+        layout["hat"] = (0, 44, 0)
+        data.update(study["rear"])
+        materials = {
+            "PCB": green,
+            "Contacts": brass,
+            "Pillar": brass,
+            "Head": metal,
+            "Fins": aluminium,
+            "Spreader": grey,
+        }
+        for name, (v, t) in study["hat"].items():
+            data["HAT " + name] = ["hat", v, t]
+            palette["HAT " + name] = materials.get(name, inside)
     if args.cutaway or args.section:
         import bpy
 

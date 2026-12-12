@@ -12,13 +12,16 @@ CONTACTS = CHECK["desk_contacts"]
 TILT = radians(CHECK["screen_back_tilt_deg"])
 FLOOR = CONTACTS["Foot FL"]["centre_mm"][2]
 
+# Assumed socket mouth is 2 mm proud of the hatch surface.
+USB_MOUTH = (-24, 96.5, -4)
+
 # Mass (g), x, y, z in mm in the untilted screen frame. Update after weighing.
 PARTS = {
-    "fascia": (36.58, 0, 5.4, 0),
-    "clamp": (23.82, 0.46, 17.37, 0.1),
+    "fascia": (41.53, -0.01, 5.42, 0.01),
+    "clamp": (23.95, 0.46, 17.39, 0.1),
     "cover": (13.71, 62.18, 35.37, -1.68),
-    "sleeve": (154.61, -2.79, 56.06, -2.31),
-    "hatch": (36.24, 0.38, 85.76, -2.65),
+    "sleeve": (154.50, -2.79, 56.10, -2.31),
+    "hatch": (42.33, 0.49, 84.71, -5.07),
     "cup": (12.11, 0, 66.98, -21.81),
     "saddle": (1.58, 0, 62.95, 38.19),
     "front feet": (7.16, 0, 25.4, -68.94),
@@ -89,7 +92,7 @@ def assess(mass, com, radius_fraction):
         "right": threshold(1, 0, mid),
         "touch centre": touch(0),
         "touch top": touch(50),
-        "USB rear": threshold(0, 1, desk(-24, 94.5, -4)),
+        "USB rear": threshold(0, 1, desk(*USB_MOUTH)),
     }
 
 
@@ -134,7 +137,7 @@ def roll(profile, offset, height):
 def cable_pull(profile, mass, com):
     """Horizontal pull through the socket centre, with no slip or yaw."""
     weight = mass * 9.80665 / 1000
-    _, y_socket, z_socket = desk(-24, 94.5, -4)
+    _, y_socket, z_socket = desk(*USB_MOUTH)
     _, y_mass, z_mass = com
     first = assess(mass, com, 1)["USB rear"]
     # For each tilt up to the gravity peak, balance the cable moment against

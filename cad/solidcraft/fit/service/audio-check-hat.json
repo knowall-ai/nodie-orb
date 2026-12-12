@@ -1,0 +1,56 @@
+{
+  "layout": "hat",
+  "unexpected_intersections": [],
+  "gaps_mm_within_5": {
+    "GPIO socket": {
+      "Speaker chamber": 2.605,
+      "Pillar -35 -27.5": 1.942,
+      "Head -35 -27.5": 1.1,
+      "Pillar 23 -27.5": 1.942,
+      "Head 23 -27.5": 1.1,
+      "Sink": 0.71,
+      "Clip 23": 2.193,
+      "Header base": 1.6
+    },
+    "GPIO fanout": {
+      "Speaker chamber": 1.219,
+      "speaker": 4.589,
+      "PCB": 4.0,
+      "Head -35 -27.5": 2.763,
+      "Head 23 -27.5": 2.763
+    },
+    "Disconnect Pi": {},
+    "Disconnect rear": {
+      "Speaker chamber": 4.926
+    },
+    "Pi trunk": {
+      "PCB": 4.061,
+      "Head 23 -27.5": 2.661,
+      "GPIO socket": 0.46
+    },
+    "Amplifier input": {
+      "Screw bridge 1 M2.5x8": 3.103,
+      "Speaker chamber": 4.253,
+      "amp": 4.083
+    },
+    "Amp solder row": {
+      "Speaker chamber": 4.808
+    },
+    "Mic branch": {
+      "Audio hatch": 2.463,
+      "mic": 1.185,
+      "Rear sleeve": 4.958,
+      "Amplifier input": 2.184
+    },
+    "Mic solder row": {
+      "MEMS saddle": 4.771,
+      "MEMS seal": 1.4,
+      "Audio hatch": 2.925,
+      "Rear sleeve": 0.75
+    },
+    "Speaker pair": {
+      "Speaker chamber": 0.7,
+      "speaker": 2.912
+    }
+  }
+}

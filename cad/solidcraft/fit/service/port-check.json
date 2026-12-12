@@ -51,12 +51,12 @@
     "Power test": {
       "closed": true,
       "solids": 1,
-      "volume_mm3": 2314.5
+      "volume_mm3": 1966.53
     },
     "Speaker test": {
       "closed": true,
       "solids": 1,
-      "volume_mm3": 5908.31
+      "volume_mm3": 17199.14
     }
   }
 }

@@ -18,6 +18,11 @@ parser.add_argument("--access", action="store_true", help=argparse.SUPPRESS)
 parser.add_argument("--width", type=int)
 parser.add_argument("--samples", type=int, default=18)
 parser.add_argument("--out", type=Path)
+parser.add_argument(
+    "--hat",
+    action="store_true",
+    help="Show the optional AI HAT+ 2 in the exploded study",
+)
 parser.add_argument("--snapshots", type=Path, default=Path("/tmp/ndfit/access"))
 parser.add_argument("--angle", type=float, help="Override the view angle in degrees")
 parser.add_argument(
@@ -41,6 +46,8 @@ for flag, description in options:
     views.add_argument("--" + flag, action="store_true", help=description)
 args = parser.parse_args()
 mode = next((key for key, _ in options if getattr(args, key)), "front")
+if args.hat and not (args.exploded and args.studio):
+    parser.error("--hat requires --exploded --studio")
 if args.studio and mode not in ("front", "exploded"):
     parser.error("Use --studio on its own or with --exploded")
 if args.angle is not None and mode in ("section", "exploded"):
@@ -74,6 +81,8 @@ if args.angle is None:
     args.angle = yaw
 width = args.width or (2600 if args.exploded else 1400)
 height = (round if args.section or args.cooler or args.socket else int)(width * aspect)
+if args.hat:
+    name = "Nodie-optional-HAT-exploded"
 out = args.out or RENDERS / (name + ".png")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -409,7 +418,7 @@ if args.studio:
             65,
             (1, 0.91, 0.84),
         )
-        camera.data.ortho_scale = 7.49
+        camera.data.ortho_scale = 8.44 if args.hat else 7.49
         point_to(camera, (0.10, 0, 0))
     else:
         softbox(
@@ -468,5 +477,11 @@ if args.section:
     from service.section_labels import layer
 
     image_output = layer(tree, image_output, width, height)
+if args.studio and args.exploded:
+    from service.exploded_audio import add_audio
+    from service.section_labels import exploded_layer
+
+    join = add_audio(args.hat, obj, material)
+    image_output = exploded_layer(tree, image_output, width, height, args.hat, join)
 tree.links.new(image_output, tree.nodes["Composite"].inputs[0])
 bpy.ops.render.render(write_still=True)

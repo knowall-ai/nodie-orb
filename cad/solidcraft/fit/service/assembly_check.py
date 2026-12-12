@@ -6,7 +6,8 @@ from pathlib import Path
 import cadquery as cq
 
 from check import common, overlap
-from enclosure import TILT, block, pitch, tube
+from enclosure import RIM_RADIUS, SIDE_SEAT, TILT, block, pitch, polar, rotate, tube
+from enclosure import ENTRY_SLOT_R, ENTRY_TRAVEL, USB_OPENING, USB_X, USB_SEAT, USB_Z
 from fasteners import cylinders
 from vendor import bounds
 
@@ -51,6 +52,19 @@ def check(edition):
     issues = []
     tests = 0
     entry = []
+    # Audit each full pilot wall, actual insert approach and clamping lands.
+    for angle in (0, 90, 180, 270):
+        pos = polar(RIM_RADIUS, 9, angle)
+        wall = tube(pos, 2.9, 3).cut(tube(pos, 1.6, 3))
+        assert abs(common(wall, parts["Fascia"]) - wall.Volume()) < 1e-4
+        assert (
+            common(tube(polar(RIM_RADIUS, 12, angle), 2.2, 10), parts["Fascia"]) < 1e-5
+        )
+        # Check matching strips of plastic on either side of the mating plane,
+        # beyond the pilot and inside the 10 mm pads.
+        for name, rad in [("Sleeve", SIDE_SEAT), ("Clamp", SIDE_SEAT - 0.2)]:
+            pad = rotate(block(rad, 21, 2.5, 0.2, 6, 1.5), angle + 45)
+            assert abs(common(pad, parts[name]) - pad.Volume()) < 1e-4
     for k, s in parts.items():
         if not k.startswith("Screw "):
             continue
@@ -64,29 +78,59 @@ def check(edition):
         )
         axis = (head - seat).normalized()
         if family == "entry":
-            # Measure both recesses and the surrounding web on re-imported STEP.
+            # The pan heads bear on the flat hatch. The external plug
+            # overmould may overlap them in X, so check its full approach
+            # from the actual mouth plane in the re-imported assembly.
             hatch = parts["Audio hatch"]
             outer = hatch.BoundingBox().ymax
-            radii = {
-                round(radius, 2): sorted((a.y, b.y))
+            mouth = parts["USB socket rim"].BoundingBox().ymax
+            plug = block(USB_X - 7, mouth, USB_Z - 4, 14, 30, 8)
+            lower = min(
+                min(a.y, b.y)
                 for radius, a, b in cylinders(hatch)
-                if abs(a.x - seat.x) < 1e-3
+                if radius == ENTRY_SLOT_R
+                and abs(abs(a.x - seat.x) - ENTRY_TRAVEL) < 1e-3
                 and abs(a.z - seat.z) < 1e-3
-                and abs(a.y - b.y) > 0.1
-            }
-            lower, ledge = radii[1.65]
-            start, end = radii[3.3]
-            assert abs(ledge - seat.y) < 0.001 and abs(ledge - start) < 0.001
-            assert abs(end - outer) < 0.001 and ledge - lower >= 1.399
-            assert 0.18 < outer - head.y < 0.21 and 3.3 - r >= 0.30
+            )
+            start = seat.y
+            assert abs(start - lower - 1.4) < 0.001
+            assert abs(outer - start) < 0.001
+            # The female part is provisional. Test each extreme with the
+            # screw and its threaded centre moving together relative to the hatch.
+            pitches = []
+            for dx in (-ENTRY_TRAVEL, 0, ENTRY_TRAVEL):
+                px = seat.x + dx
+                pitches.append(round(2 * abs(px - USB_X), 3))
+                screw = s.translate((dx, 0, 0))
+                assert common(screw, hatch) < 1e-5
+                assert common(plug, screw) < 1e-5
+                assert common(tube((px, lower, seat.z), ENTRY_SLOT_R, 1.41), hatch) < 1e-5
+                for sign in (-1, 1):
+                    pad = block(px - 0.7, lower, seat.z + sign * 2.2 - 0.3, 1.4, start - lower, 0.6)
+                    assert abs(common(pad, hatch) - pad.Volume()) < 1e-4
+            assert sorted(pitches) == [17, 18, 19]
+            # The slotted pan head is rounded above its full-diameter skirt.
+            crown = s.BoundingBox().ymax
+            assert abs(crown - outer - 1.8) < 1e-4
+            assert mouth - crown >= 0.2 - 1e-5
+            assert min(pitches) / 2 - r - USB_OPENING / 2 >= 0.75 - 1e-5
+            gap = abs(seat.x - USB_X) - USB_OPENING / 2 - ENTRY_SLOT_R - ENTRY_TRAVEL
+            assert gap >= 2.1 - 1e-5
+            # Verify the ligament between each seat and the USB opening.
+            x = min(seat.x, USB_X) + (ENTRY_SLOT_R + ENTRY_TRAVEL if seat.x < USB_X else USB_OPENING / 2)
+            web = block(x, lower, seat.z - 0.2, gap, outer - lower, 0.4)
+            assert abs(common(web, hatch) - web.Volume()) < 1e-4
             assert common(s, hatch) < 1e-5
             entry.append(
                 {
                     "x_mm": round(seat.x, 2),
-                    "recess_mm": round(outer - start, 3),
-                    "head_below_surface_mm": round(outer - head.y, 4),
-                    "web_mm": round(ledge - lower, 3),
-                    "radial_clearance_mm": round(3.3 - r, 4),
+                    "checked_pitches_mm": sorted(pitches),
+                    "head_above_surface_mm": round(crown - outer, 4),
+                    "assumed_socket_projection_mm": round(mouth - outer, 4),
+                    "plug_shroud_width_height_mm": [14, 8],
+                    "axial_clearance_to_shroud_mm": round(mouth - crown, 4),
+                    "web_mm": round(start - lower, 3),
+                    "opening_ligament_mm": round(gap, 3),
                 }
             )
         # Allow for the head entering its counterbore and a slim straight driver.
@@ -95,12 +139,11 @@ def check(edition):
         if hits:
             issues.append([k, hits])
         tests += 1
-    # Centre the external plug shroud on the socket and approach from the back.
-    plug = block(-31, 94.51, -8, 14, 30, 8)
-    for k, part in parts.items():
-        if k.startswith("Screw entry") and common(plug, part) > 1e-4:
-            issues.append(["plug", k])
-    path = block(-42.5, 42, -10, 37, 50.3, 12)
+    # Advance the full flange to its inside bearing face and test the
+    # narrower projecting nose through the remaining hatch thickness.
+    path = block(USB_X - 18.5, 42, USB_Z - 6, 37, USB_SEAT - 42, 12)
+    assert abs(parts["USB socket housing"].BoundingBox().ymax - USB_SEAT) < 1e-4
+    assert common(parts["USB socket rim"], parts["Audio hatch"]) < 1e-5
     hits = clashes(path, rear + ("MEMS saddle",))
     if hits:
         issues.append(["socket approach", hits])
@@ -108,6 +151,8 @@ def check(edition):
     print(edition, tests, issues, entry, flush=True)
     return {
         "screw_approaches": tests,
+        "rim_pilot_full_wall_checked_mm": 1.3,
+        "side_joint_bearing_pads_checked": 4,
         "conflicts_in_staged_order": issues,
         "socket_envelope_only": True,
         "socket_head_checks": entry,

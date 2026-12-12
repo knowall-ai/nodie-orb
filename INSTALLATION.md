@@ -32,6 +32,8 @@ Reboot and verify the full 720 × 720 image, touch position and backlight before
 
 Test while the electronics are accessible. The [access sleeve](cad/solidcraft/fit/service/ACCESS.md) uses Adafruit 3006 and 6049 so all four USB-A ports stay available.
 
+See the [exploded audio harness](renders/Nodie-audio-exploded.png) and [fit limits](cad/solidcraft/fit/service/AUDIO.md). The eight conductors at the proposed inline disconnect carry two supplies, two grounds, two clocks and two data signals. Split both clocks on the hatch side. Tie SEL to microphone ground at the board. A full-width GPIO socket must also break out display power and ground on the Pi side.
+
 Use [Adafruit’s amp wiring](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/raspberry-pi-wiring), [mic wiring](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/raspberry-pi-wiring-test) and [6049 pin labels](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts). This is a proposed shared-clock harness. The two data signals must stay separate.
 
 | Pi 5 physical pin | Signal | Adafruit 3006 | Adafruit 6049 |

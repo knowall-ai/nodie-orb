@@ -82,6 +82,13 @@ def socket(s, tag, p, d, m, group, hole=0):
     )
 
 
+RIM_RADIUS = 66.4
+RIM_TAB = 2.0
+RIM_SLOT = 2.35
+SIDE_SEAT = 66.65
+SLOPE = math.tan(math.radians(60))
+
+
 def front():
     # Shoulder pilots the sleeve. A soft annulus bears on the metal rim.
     lip = spin(
@@ -104,17 +111,41 @@ def front():
         lock = lock.cut(tube((x, 14, z), 2.25, 4))
         bolt("display " + str(i), (x, 17.3, z), NY, 4, 6, "lock")
     for i, a in enumerate((0, 90, 180, 270)):
-        p = polar(65.1, 12, a)
+        p = polar(RIM_RADIUS, 12, a)
         # Local back relief brings the insert flange into the full wall.
-        lip = lip.cut(tube(p, 1.64, 3))
+        lip = lip.cut(tube(p, 2.25, 3))
         lip = socket(lip, "rim " + str(i), p, NY, 2, "front")
-        lock = lock.cut(tube(p, 1.17, 7))
-        bolt("rim " + str(i), polar(65.1, 17.3, a), NY, 2, 8, "lock")
+        lock = lock.fuse(tube(polar(RIM_RADIUS, 14.3, a), RIM_TAB, 3)).cut(
+            tube(p, 1.17, 7)
+        )
+        bolt("rim " + str(i), polar(RIM_RADIUS, 17.3, a), NY, 2, 8, "lock", (1.7, 1.5))
     for i, a in enumerate((45, 135, 225, 315)):
-        ear = rotate(block(57.4, 17, -5, 8.85, 14, 10), a)
+        # Flat contact at the screw axis and a lead-in on the sliding end.
+        ear = (
+            cq.Workplane("XY", origin=(0, 0, -5))
+            .polyline(
+                [
+                    (57.4, 17),
+                    (SIDE_SEAT, 17),
+                    (SIDE_SEAT, 29),
+                    (SIDE_SEAT - 1, 31),
+                    (57.4, 31),
+                ]
+            )
+            .close()
+            .extrude(10)
+            .val()
+        )
+        ear = rotate(ear, a)
         lock = lock.fuse(ear)
         lock = socket(
-            lock, "side " + str(i), polar(66.25, 24, a), polar(-1, 0, a), 3, "lock", 7.7
+            lock,
+            "side " + str(i),
+            polar(SIDE_SEAT, 24, a),
+            polar(-1, 0, a),
+            3,
+            "lock",
+            7.7,
         )
         bolt("side " + str(i), polar(69.45, 24, a), polar(-1, 0, a), 3, 10, "case")
     put("Fascia", lip, "front")
@@ -275,8 +306,27 @@ def shell():
     wall = spin(
         [(70, 12.48), shoulder, dome, (51.9, 94), (51.9, 90), (66.5, 52.64, 67, 12.48)]
     )
+    # Short open channels admit the four clamp tabs without thinning the
+    # full circumference. The tab and screw withdraw through the same slot.
+    for a in (0, 90, 180, 270):
+        wall = wall.cut(tube(polar(RIM_RADIUS, 12, a), RIM_SLOT, 7.4))
     for a in (45, 135, 225, 315):
-        wall = wall.fuse(rotate(block(66.65, 19, -5, 3.3, 11, 10), a))
+        # Rear rim prints first. Grow the pad inwards on a 60 degree ramp.
+        pad = (
+            cq.Workplane("XY", origin=(0, 0, -5))
+            .polyline(
+                [
+                    (SIDE_SEAT, 19),
+                    (69.95, 19),
+                    (69.95, 30 + 3.3 * SLOPE),
+                    (SIDE_SEAT, 30),
+                ]
+            )
+            .close()
+            .extrude(10)
+            .val()
+        )
+        wall = wall.fuse(rotate(pad, a))
         wall = wall.cut(
             tube(polar(65, 24, a), 1.7, 10, polar(1, 0, a)),
             tube(polar(69.45, 24, a), 3.2, 6, polar(1, 0, a)),
@@ -305,13 +355,24 @@ def shell():
 stations = [(x, z) for x in (-37, 37) for z in (-24, 24)]
 
 
+def stepped_seat(s, x, z, seat, head, bore):
+    # Printed face down. Bridge across the sides of the recess, then across
+    # the narrower slot one layer later. The last step leaves a round bore.
+    recess = tube((x, seat, z), head, 3)
+    slot = tube((x, seat - 0.2, z), head, 0.3).intersect(
+        block(x - head - 1, seat - 0.3, z - bore, 2 * head + 2, 0.5, 2 * bore)
+    )
+    square = block(x - bore, seat - 0.4, z - bore, 2 * bore, 0.5, 2 * bore)
+    return s.cut(recess, slot, square, tube((x, 90, z), bore, 6)).clean()
+
+
 def rear():
     # A single sliding access module carries all three audio devices.
     cap = tube((0, 90.5, 0), 51.4, 4)
     cap = cq.Workplane("XY").newObject([cap]).edges(">Y").fillet(0.7).val()
     for i, (x, z) in enumerate(stations):
-        cap = cap.cut(tube((x, 90, z), 1.7, 6), tube((x, 92.55, z), 3.15, 3))
-        bolt("hatch " + str(i), (x, 92.55, z), NY, 3, 8, "rear")
+        cap = stepped_seat(cap, x, z, 92.5, 3.15, 1.7)
+        bolt("hatch " + str(i), (x, 92.5, z), NY, 3, 8, "rear")
     for z in (14, 19, 24, 29):
         cap = cap.cut(
             block(-25, 89, z - 1.35, 50, 7, 2.7),
@@ -331,8 +392,26 @@ def rear():
 
 def sound(cap):
     # Seat and widened bosses stay inside the removable hatch silhouette.
-    seat = block(-22.6, 44.3, -45.5, 45.2, 47.2, 3.5).cut(tube((0, 67, -47), 17, 8, Z))
-    limit = tube((0, 55, 0), 51.10, 22, Y)
+    # Preserve the full 32 mm acoustic throat and both gasket lands. Two
+    # 37 degree chords and a short bridge replace the top of the 34 mm arc.
+    opening = tube((0, 67, -47), 17, 8, Z).intersect(
+        cq.Workplane("XY", origin=(0, 0, -48))
+        .polyline(
+            [
+                (-22, 90),
+                (-22, 63.315),
+                (-5.5, 50.94),
+                (5.5, 50.94),
+                (22, 63.315),
+                (22, 90),
+            ]
+        )
+        .close()
+        .extrude(10)
+        .val()
+    )
+    seat = block(-22.6, 44.3, -45.5, 45.2, 47.2, 3.5).cut(opening)
+    limit = tube((0, 55, 0), 51.10, 37, Y)
     # The cup roof replaces the flat bridge and still seats on metal inserts.
     cup = tube((0, 67, -41.2), CUP_OUTER, 30.2, Z).cut(
         tube((0, 67, -42), CUP_INNER, 28, Z)
@@ -341,7 +420,40 @@ def sound(cap):
         x = side * POST_X
         wing = block(21 if side > 0 else -29.1, POST_Y - 3.25, -45.5, 8.1, 6.5, 3.5)
         post = tube((x, POST_Y, -43), 3.2, 29, Z)
-        seat = seat.fuse(wing.fuse(post).intersect(limit))
+        # A narrow spine grows straight out of the inside face. Flare it
+        # at 60 degrees into each insert post and into the baffle edge.
+        spread = POST_Y + 2 * SLOPE
+        rib = (
+            cq.Workplane("XY", origin=(x, 0, -42.5))
+            .polyline(
+                [
+                    (-1.2, 91),
+                    (1.2, 91),
+                    (1.2, spread),
+                    (3.2, POST_Y),
+                    (-3.2, POST_Y),
+                    (-1.2, spread),
+                ]
+            )
+            .close()
+            .extrude(28.5)
+            .val()
+        )
+        gusset = (
+            cq.Workplane("XY", origin=(0, 0, -45.5))
+            .polyline(
+                [
+                    (side * 22, 68),
+                    (side * 29.1, 68),
+                    (side * 29.1, 69.25),
+                    (side * 22, 69.25 + 7.1 * SLOPE),
+                ]
+            )
+            .close()
+            .extrude(3.5)
+            .val()
+        )
+        seat = seat.fuse(wing.fuse(post, rib, gusset).intersect(limit))
         seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, 2.5, "rear", 6)
         lug = block(
             18 if side > 0 else -POST_X, POST_Y - 3.45, -14, POST_X - 18, 6.9, 3
@@ -373,19 +485,24 @@ def mic(cap):
     return cap.fuse(cradle)
 
 
-# Panel mount interface. Provisional envelopes pending the 1678-0006C drawing.
+# Provisional CAB0909 pitch from the supplier photo. The socket and cable
+# remain clearance envelopes until the flange and plug can be measured.
 USB_X, USB_Z = -24, -4
-USB_SEAT, USB_END = 92.3, 73.5
-USB_PITCH = 25  # Provisional. Measure both captive nut centres before printing.
+USB_PITCH = 18  # nominal, centred in the slots
+ENTRY_TRAVEL = 0.5  # ±0.5 mm per screw gives 17–19 mm centres
+USB_OPENING = 9.5
 HATCH_FACE = 94.5
-HEAD_SEAT = HATCH_FACE - 0.8
-# NBK SETS-#4-40-1/4 nominal head dimensions in inches, converted to mm.
-ENTRY_HEAD_R = 0.236 * 25.4 / 2
-ENTRY_HEAD_H = 0.024 * 25.4
+# Retain the 1.4 mm clamping thickness on the inside of the flat panel.
+# A 3.4 mm projecting nose would put the mouth 2 mm above the surface.
+# Verify on the coupon before relying on the plug clearance.
+USB_SEAT, USB_END = HATCH_FACE - 1.4, 73.5
+USB_MOUTH = USB_SEAT + 3.4
+# BS 4183 slotted M3 x 6 (Pi Hut 105066). Allow the maximum head size.
+ENTRY_SLOT_R = 1.65
+ENTRY_HEAD_R, ENTRY_HEAD_H = 3, 1.8
 
 
 def power(cap):
-    # A shallow circular counterbore leaves 1.4 mm of the web under each head.
     x, z = USB_X, USB_Z
 
     def rounded(w, h, y, depth, radius):
@@ -393,36 +510,39 @@ def power(cap):
         return cq.Workplane().newObject([body]).edges("|Y").fillet(radius).val()
 
     cap = cap.cut(
-        block(x - 20, 90, z - 7, 40, USB_SEAT - 90, 14), rounded(11, 5.4, 90, 6, 2.5)
+        block(x - 20, 90, z - 7, 40, USB_SEAT - 90, 14), rounded(USB_OPENING, 5.4, 90, 6, 2.5)
     )
-    # Housing, metal rim and tongue show the mating direction. Assumed geometry.
-    body = rounded(37, 12, 85.3, 7, 2).fuse(rounded(14, 10, USB_END, 12, 2))
-    body = body.cut(rounded(9.6, 3.9, 87, 9, 1.9))
-    rim = rounded(9.6, 3.9, 87, 7.5, 1.9).cut(rounded(8.8, 3.1, 86, 10, 1.5))
+    # Keep the original cable exit and reserve the intervening strain relief.
+    body = rounded(37, 12, USB_SEAT - 7, 7, 2).fuse(rounded(14, 10, USB_END, USB_SEAT - 6 - USB_END, 2))
+    body = body.cut(rounded(9, 3.5, 87, 9, 1.7))
+    rim = rounded(9, 3.5, 87, USB_MOUTH - 87, 1.7).cut(rounded(8.34, 2.56, 86, USB_MOUTH - 85, 1.26))
     put("USB socket rim", rim, "cable")
-    put("USB socket tongue", block(x - 3.3, 87, z - 0.35, 6.6, 6.7, 0.7), "cable")
+    put("USB socket tongue", block(x - 3.3, 87, z - 0.35, 6.6, USB_MOUTH - 87 - 0.8, 0.7), "cable")
     for side in (-1, 1):
         px = x + side * USB_PITCH / 2
-        assert 5.5 + 3.3 + 1 < USB_PITCH / 2 < 20 - 3.3 - 1
-        cap = cap.cut(
-            tube((px, 90, z), 1.65, 6),
-            tube((px, HEAD_SEAT, z), 3.3, 2),
-        )
-        body = body.cut(tube((px, 85, z), 2.35, 8))
-        put(f"Thread {side} 4-40", ring((px, 86.3, z), Y, 2.3, 1.4525, 6), "cable")
-        shank = tube((px, HEAD_SEAT, z), 1.3825, 6.35, NY)
-        # The driver recess is simplified as a round pocket.
-        head = tube((px, HEAD_SEAT, z), ENTRY_HEAD_R, ENTRY_HEAD_H).cut(
-            tube((px, HEAD_SEAT + ENTRY_HEAD_H - 0.48, z), 1, 1)
-        )
-        put(f"Screw entry {side} 4-40", shank.fuse(head), "cable")
+        # A plain through-slot with round ends. The pan head bears directly
+        # on the outer face at every position from 17 to 19 mm centres.
+        assert USB_PITCH / 2 - ENTRY_TRAVEL - ENTRY_SLOT_R - USB_OPENING / 2 >= 2
+        slot = cq.Workplane("XZ", origin=(px, HATCH_FACE + 1, z)).slot2D(
+            2 * (ENTRY_SLOT_R + ENTRY_TRAVEL), 2 * ENTRY_SLOT_R
+        ).extrude(6).val()
+        cap = cap.cut(slot)
+        body = body.cut(tube((px, USB_SEAT - 7.5, z), 2.35, 8))
+        put(f"Thread {side} M3", ring((px, USB_SEAT - 6, z), Y, 2.3, 1.53, 6), "cable")
+        shank = tube((px, HATCH_FACE, z), 1.46, 6, NY)
+        # Simplified pan head within the BS envelope. Keep a flat crown for
+        # measuring head height on re-import. The slot clears a flat driver.
+        head = tube((px, HATCH_FACE, z), ENTRY_HEAD_R, ENTRY_HEAD_H)
+        head = cq.Workplane().newObject([head]).edges(">Y").fillet(0.55).val()
+        driver = block(px - 4, HATCH_FACE + ENTRY_HEAD_H - 0.75, z - 0.4, 8, 1, 0.8)
+        put(f"Screw entry {side} M3x6", shank.fuse(head.cut(driver)), "cable")
     put("USB socket housing", body, "cable")
     return cap
 
 
 def build():
     front()
-    put("Edge seal", ring((0, 12, 0), Y, 69.75, 67.15, 0.48), "front")
+    put("Edge seal", ring((0, 12, 0), Y, 69.75, 67.8, 0.48), "front")
     shell()
     rear()
 

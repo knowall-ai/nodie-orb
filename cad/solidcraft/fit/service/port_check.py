@@ -16,8 +16,11 @@ def jigs():
     hatch = parts["Audio hatch"]
     # Leave the top of the port sample below the first vent.
     power = hatch.intersect(block(-46, 90.5, -14, 44, 4, 20))
-    speaker = hatch.intersect(block(-31, 44, -46, 62, 46, 33))
-    shapes = {"Power test": power.rotate(OR, X, -90), "Speaker test": speaker}
+    speaker = hatch.intersect(block(-31, 44, -46, 62, 51, 33))
+    shapes = {
+        "Power test": power.rotate(OR, X, -90),
+        "Speaker test": speaker.rotate(OR, X, -90),
+    }
     tests = {k: write_stl(k, v.clean()) for k, v in shapes.items()}
     assert all(t["closed"] and t["solids"] == 1 for t in tests.values())
     return tests

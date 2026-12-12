@@ -7,7 +7,7 @@
       "Insert M3": 12,
       "Post M2.5": 4,
       "Post M4": 4,
-      "Socket 4-40 envelope": 2
+      "Socket M3 envelope": 2
     },
     "minimum_axial_overlap_mm": {
       "display": 3.0,
@@ -20,7 +20,7 @@
       "bridge": 4.0,
       "mic": 3.0,
       "mems": 3.0,
-      "entry": 4.95,
+      "entry": 4.6,
       "amp": 3.0
     }
   }

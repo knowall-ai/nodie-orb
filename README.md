@@ -14,11 +14,29 @@ The 140 mm face leans back **5°**. Four [keyed feet](cad/solidcraft/fit/service
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
 </p>
 
-**USB-C mount preview.** The [new rear hatch](#how-the-usb-c-power-lead-connects) uses two exposed M3 screws and adjustable slots. The [published build files](https://github.com/knowall-ai/nodie-orb/tree/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb) still use recessed screws on fixed 25 mm centres. Use the parts list and print files from the same revision.
+**Check the hatch revision before printing.** The [rear hatch shown here](#how-the-usb-c-power-lead-connects) uses two exposed M3 screws in adjustable slots. The [earlier build](https://github.com/knowall-ai/nodie-orb/tree/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb) uses recessed screws on fixed 25 mm centres. Use the parts list, hatch and test piece from the same revision.
 
 [Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
-[![Exploded view with four keyed feet, separate port cover, I²S mic, amplifier, speaker and hatch](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
+### Exploded views with the optional AI HAT+ 2
+
+[![Optional Raspberry Pi AI HAT+ 2 above the Active Cooler with audio leads running from the stacking header to the hatch disconnect, microphone, amplifier and speaker](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
+
+**Fit study only.** The optional board sits above the Pi 5 Active Cooler. This layout uses a centred USB-C socket and a flat-sided speaker chamber. It needs 8 mm more depth at the rear. The current shell is shown for orientation while the deeper version awaits modelling and testing.
+
+[![Proposed GPIO audio connection above the optional AI HAT+ 2, with separate microphone and amplifier leads](renders/Nodie-optional-HAT-audio.png)](renders/Nodie-optional-HAT-audio.png)
+
+Check the exposed stacking pins against the chosen audio socket before assembly. The diagram omits the PCIe ribbon for clarity. [Pin assignments](INSTALLATION.md#3-design-b-audio-bench-test) · [Harness STEP and clearance checks](cad/solidcraft/fit/service/AUDIO.md)
+
+### Standard Pi 5 build
+
+The current print files use an offset USB-C socket and a round speaker chamber. The following cutaways and detail views show that layout. The audio plug connects directly to the Pi header.
+
+[![Pi 5 assembly with colour-coded audio leads and the hatch disconnect separated](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
+
+**Follow the audio wiring.** Green runs from GPIO to the hatch disconnect. Blue continues to the microphone and yellow to the amplifier. Orange shows the speaker pair. The leads are spread out for clarity in both exploded views. [See the assembled harness and fit checks](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing).
+
+[![Direct GPIO audio connection on the Pi 5 without an AI board](renders/Nodie-audio-exploded.png)](renders/Nodie-audio-exploded.png)
 
 [![Side cutaway of Nodie showing the display, Pi 5, microphone, USB-C extension, speaker and grille](renders/Nodie-B-cutaway.png)](renders/Nodie-B-cutaway.png)
 
@@ -44,7 +62,7 @@ Plug the power supply into the **rear USB-C socket**. A short extension stays co
 
 The two M3 × 6 mm pan-head screws bear directly on the flat hatch. The slots accommodate **17–19 mm** between screw centres. The four screws around the edge of the hatch stay flush.
 
-The preview assumes the socket projects 2 mm, leaving 0.2 mm between the plug housing and the screw heads. The spacing and projection of the [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) still need measuring. The [published socket sample](https://github.com/knowall-ai/nodie-orb/blob/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/cad/solidcraft/fit/service/print/Power-test.stl) fits the earlier mounting pattern.
+The preview assumes the socket projects 2 mm, leaving 0.2 mm between the plug housing and the screw heads. The spacing and projection of the [Pimoroni CAB0909](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) still need measuring. The [earlier socket sample](https://github.com/knowall-ai/nodie-orb/blob/bfc21a4b6fab3c80a85f06f2865d6b2b0396cbcb/cad/solidcraft/fit/service/print/Power-test.stl) fits the earlier mounting pattern.
 
 The cutaway keeps the rear hatch in place so you can see how the socket mounts. The orange lead loops across the board to a 90° plug on the Pi. The [routing diagram](renders/Nodie-power-route.png) shows the full loop from a second angle. The 250 mm length includes both connector bodies in this illustration. Check the actual plug direction, bend radius and slack before closing the hatch.
 
