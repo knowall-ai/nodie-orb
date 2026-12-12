@@ -1,0 +1,9 @@
+{
+  "driver_diameter_mm": 5.6,
+  "insertion_mm": 30,
+  "insertion_step_mm": 1,
+  "checked_pairs": 65,
+  "plug_to_hatch_mm": 1.0,
+  "socket_to_chamber_mm": 5.026,
+  "step_solids": 11
+}
