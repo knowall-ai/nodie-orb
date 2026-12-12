@@ -37,6 +37,8 @@ Each line has quantity one unless stated. **STEP** links identify the exact manu
 
 ### Fasteners and soft parts
 
+**All screws in Design B engage metal threads.** Use machine screws with knurled brass heat-set inserts in every printed mounting boss. The display's own threaded posts accept the other eight screws. Keep the printed holes in mating parts clear so the screws can clamp the joint. Do not tap the prints or use self-tapping screws.
+
 Dimensions in mm. Lengths measured under the head. These are nominal CAD sizes. Match the supplier's head, insert and pilot drawings to the [test coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl) before buying a full set. Hardware links are UK searches. The parts have simplified geometry in the assembly and no verified supplier STEP.
 
 | Qty | Item | Location / limit |
@@ -48,12 +50,12 @@ Dimensions in mm. Lengths measured under the head. These are nominal CAD sizes. 
 | 2 | [M2.5 × 8](https://www.amazon.co.uk/s?k=M2.5+x+8+low+profile+screws) | Speaker bridge, head ≤ Ø4.8 × 1.8 |
 | 8 | [M2 × 8](https://www.amazon.co.uk/s?k=M2+x+8+small+head+machine+screws) | 4 fascia, 2 mic, 2 cable shoe. Use ≤ Ø3.4 heads on fascia to leave 0.2 radial clearance at the mouth. |
 | 2 + 2 | [M2 × 6 and M2 × 10](https://www.amazon.co.uk/s?k=M2+6mm+10mm+low+profile+screws) | Amp and cable jaw respectively. General M2 head ≤ Ø3.8 × 1.5. |
-| 12 + 2 + 8 | [Brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
+| 12 + 2 + 8 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
 | 1 set | [Compliant foam sheet](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Cut to [A4 gasket pattern](cad/solidcraft/fit/service/gaskets.svg). Select stock by compressed thickness. |
 | 1 | [Split silicone sleeve](https://www.amazon.co.uk/s?k=thin+wall+silicone+tubing+5mm+ID) | Cable liner, 11 long, nominal Ø6.3 outside, Ø5 inside. Size for grip on the measured jacket and test under pull. |
 | 8 rigid + 3 flexible | [PETG](https://www.amazon.co.uk/s?k=matte+charcoal+PETG+filament) and [TPU](https://www.amazon.co.uk/s?k=black+flexible+TPU+filament) | [Individual STLs](cad/solidcraft/fit/service/print). Use one mic holder only. The coupon is a separate test print. |
 
-The USB build uses **30 screws and 22 inserts**. The MEMS route uses **32 screws and 24 inserts**. The [hardware inventory](cad/solidcraft/fit/service/hardware.json) gives the USB assembly counts.
+The USB build uses **30 screws and 22 inserts**. The MEMS route uses **32 screws and 24 inserts**. The [fastener check](cad/solidcraft/fit/service/fasteners.json) covers both exported assemblies. The [hardware inventory](cad/solidcraft/fit/service/hardware.json) gives the USB assembly counts.
 
 ### Rear USB-C and alternatives
 

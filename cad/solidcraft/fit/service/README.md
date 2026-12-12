@@ -18,6 +18,16 @@ The 140 mm fascia holds the display. Four side screws join its clamp to the curv
 4. Print the [cutting sheet](gaskets.svg) on A4 at actual size. Verify the 100 mm scale. Ring thicknesses indicate the compressed gap. Select compliant material from the measured fit. Dry-fit the unpopulated clamp and sleeve before installing electronics. The front screw envelopes extend to radius 67 at the mouth. Use reduced Ø3.4 mm heads there to gain 0.2 mm radial clearance.
 5. With the electronics removed, fit the inserts flush. M3 goes in the four clamp ears and four rear sleeve bosses. M2.5 goes in the two bridge posts. M2 goes in the fascia (4), microphone cradle (2), amplifier posts (2) and cable shoe (4). Add two M2 inserts to the optional MEMS saddle.
 
+## Fastening and feel
+
+Use knurled brass heat-set inserts at every threaded joint in printed material. A machine screw should slide freely through the mating printed part before reaching its insert or the display's metal post. If it cuts into plastic, stop and check alignment, hole size and insert seating.
+
+- Fit the front locating lip and rear hatch dry. Both should seat without rocking. Tighten opposite screws in stages. Check the seam stays even and the case does not click or flex when gently handled.
+- Check the screw tips clear the bottoms of the holes. The cable shoe and jaw have only about 0.1 mm nominal spare depth. Verify the actual screw lengths and printed depths before tightening. A screw can feel tight while the joint is still loose.
+- Check all three feet sit flat. Check for free play at the display, speaker and cable clamp. Keep pressure on the supporting rim and magnet pad, clear of the active glass and speaker cone.
+
+After exporting both STEP assemblies, run `python fasteners.py` in the CAD environment. The [report](fasteners.json) pairs each shank with a coaxial insert or display post of the matching thread size. It measures axial overlap of the simplified solids. Check actual insert grip, usable thread depth and joint stiffness on the print.
+
 ## Assemble the front
 
 1. Place the thin face gasket against the underside of the fascia lip. Seat the Ø126 display with the glass towards the front. Align the clamp notch with the connector area. Fit four M4 × 6 screws into the display posts on the 75 mm square and four small-head M2 × 8 into the fascia. Tighten evenly, stopping if the glass or board flexes.
