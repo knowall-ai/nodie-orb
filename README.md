@@ -39,7 +39,11 @@ The microphone sits under the small inlet at the top. The closed version uses a 
 
 The [access version](cad/solidcraft/fit/service/ACCESS.md) opens the sleeve for Ethernet, USB-A, micro-HDMI, microSD and the power button. The Adafruit I²S mic leaves the USB ports available. Power still enters on the fixed rear lead. Try the [speaker and cable samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before a full print.
 
-[![Port access and MEMS version, exploded](renders/Nodie-access-B-exploded.png)](renders/Nodie-access-B-exploded.png)
+[![Port access and MEMS version, exploded](renders/Nodie-access-B-studio-exploded.png)](renders/Nodie-access-B-studio-exploded.png)
+
+[Assembled studio view](renders/Nodie-access-B-studio.png) · [Light background](renders/Nodie-access-B-exploded.png) · [Underside grille](renders/Nodie-access-B-underside.png)
+
+The little blue board above the speaker chamber is the Adafruit 6049 microphone. The grey block next to the Pi marks the space reserved for the cooler. Open the [interactive guide](cad/solidcraft/fit/service/exploded.html) locally and choose **Show ported version** to inspect the parts.
 
 [USB side](renders/Nodie-access-B.png) · [Card side](renders/Nodie-access-B-rear.png) · [Access STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Access SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [Wiring and audio test](INSTALLATION.md#3-design-b-audio-bench-test)
 

@@ -2,6 +2,12 @@
 
 [Mechanical STEP](Nodie-B-access.step) · [SolidCraft](Nodie-B-access.sc) · [Sleeve STL](print/Sleeve-access.stl) · [BOM](../../../../BOM.md) · [Audio wiring](../../../../INSTALLATION.md#3-design-b-audio-bench-test)
 
+<a href="../../../../renders/Nodie-access-B-studio.png"><img src="../../../../renders/Nodie-access-B-studio.png" width="640" alt="Assembled Nodie with the ported sleeve, angled touchscreen and orange voice ring"></a>
+
+[![Exploded studio view of the same assembly](../../../../renders/Nodie-access-B-studio-exploded.png)](../../../../renders/Nodie-access-B-studio-exploded.png)
+
+The small blue board above the speaker chamber is the Adafruit 6049 microphone. The grey block beside the Pi marks the cooler clearance. Open [the parts guide](exploded.html) locally and choose **Show ported version** to locate each part. The display uses the original concept portrait as a texture.
+
 | USB and Ethernet side | Card and button side |
 |---|---|
 | [![Port bank and top opening](../../../../renders/Nodie-access-B.png)](../../../../renders/Nodie-access-B.png) | [![Card slot, button access and rear lead opening](../../../../renders/Nodie-access-B-rear.png)](../../../../renders/Nodie-access-B-rear.png) |
@@ -70,4 +76,6 @@ python ../product.py B --access --samples 10 --width 1080
 python ../product.py B --access --rear --samples 10 --width 1080
 python ../product.py B --access --underside --width 1150 --samples 12
 python ../product.py B --access --exploded --samples 9 --width 2260
+python ../product.py B --access --studio --width 1600 --samples 14
+python ../product.py B --access --studio --exploded --width 2600 --samples 12
 ```

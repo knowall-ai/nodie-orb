@@ -26,7 +26,7 @@ footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66
 </style>
 <header>
 <div><small>Nodie Orb &nbsp; / &nbsp; B &nbsp; · &nbsp; 96.3 mm &nbsp; · &nbsp; 5°</small><h1>Inside the rounded shell</h1></div>
-<nav><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-B-speaker-section.png">Sound path</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
+<nav><a href="?access">Show ported version</a><a href="../../../../renders/Nodie-service-B.png">Assembled</a><a href="../../../../renders/Nodie-service-B-underside.png">Underside</a><a href="../../../../renders/Nodie-service-B-carrier.png">Audio module</a><a href="../../../../renders/Nodie-B-speaker-section.png">Sound path</a><a href="../../../../renders/Nodie-service-B-exploded.png">Full-size render</a></nav>
 </header>
 <figure id="diagram">
 <img src="../../../../renders/Nodie-service-B-exploded.png" alt="Exploded Nodie B with display at left, Pi and sleeve in the centre, three feet below and audio module on the right">
@@ -36,6 +36,7 @@ footer{border-top:1px solid #d2d5d6;padding-top:1em;font-size:13px;color:#505b66
 <footer><span>Digital fit study · Cooler and USB microphone shown as allowances. Wiring omitted.</span>
 <nav><a href="Nodie-B-service.sc">SolidCraft</a><a href="Nodie-B-service.step">STEP</a><a href="validation.json">Overlap report</a></nav></footer>
 <script>
+const access=new URLSearchParams(location.search).has('access')
 const items=[
  ['Display and fascia',10,48,'The Ø126 Waveshare display sits on a soft ring. The portrait and orange ring are screen content.'],
  ['Retaining ring',23,43,'Four M4 screws fasten the clamp to the display. Four M2 screws secure the fascia. Side screws enter the four brass inserts.'],
@@ -50,11 +51,39 @@ const items=[
  ['Power clamp',84,30,'Feed the USB-C plug through the open hatch. Fit the split shoe and jaw around the jacket, then connect directly to the Pi.'],
  ['Rear hatch',92,15,'Four M3 screws hold the hatch to the sleeve. The attached shelf slides out with the audio components.']
 ]
+if(access){
+  document.querySelector('h1').textContent='Inside the ported shell'
+  const base='../../../../renders/Nodie-access-B'
+  const diagram=document.querySelector('#diagram img')
+  diagram.src=base+'-studio-exploded.png'
+  diagram.alt='Exploded ported Nodie B with the blue I²S mic above the speaker chamber on the right'
+  const [toggle,assembled,underside,detail,,full]=document.querySelectorAll('header nav a')
+  toggle.href='exploded.html'
+  toggle.textContent='Show closed version'
+  assembled.href=base+'-studio.png'
+  underside.href=base+'-underside.png'
+  detail.href=base+'.png'
+  detail.textContent='Port bank'
+  full.href=diagram.src
+  document.querySelector('footer span').textContent='Digital fit study · Grey block shows cooler clearance. Wiring omitted.'
+  const [design,step,report]=document.querySelectorAll('footer nav a')
+  design.href='Nodie-B-access.sc'
+  step.href='Nodie-B-access.step'
+  report.href='port-check.json'
+  report.textContent='Port clearances'
+  items[2][3]='Four 14 mm spacers support the Pi. The right opening exposes USB and Ethernet. The top slot serves both micro-HDMI sockets.'
+  items[4][0]='Ported sleeve'
+  items[6]=['I²S microphone',73,20,'The blue Adafruit 6049 board sits on a two-screw saddle. Align the seal over the board’s acoustic port and under the small top inlet.']
+}
+// Percent coordinates on the wider studio shot, in the same order as the parts list.
+const studioPins=[[12,50],[24,40],[36,44],[45,39],[57,29],[59,76],
+                  [73,20],[68,46],[74,39],[74,55],[80,26],[89,16]]
 function select(index){
   document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.index===index)))
   document.getElementById('info').textContent=items[index][3]
 }
-items.forEach(([label,x,y],index)=>{
+items.forEach(([label,defaultX,defaultY],index)=>{
+  const [x,y]=access ? studioPins[index] : [defaultX,defaultY]
   const n=String(index+1).padStart(2,'0')
   for(const id of ['diagram','key']){
     const button=document.createElement('button')
@@ -75,6 +104,6 @@ items.forEach(([label,x,y],index)=>{
     document.getElementById(id).append(button)
   }
 })
-select(8)
+select(access ? 6 : 8)
 </script>
 </html>

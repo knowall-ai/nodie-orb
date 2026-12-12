@@ -30,7 +30,13 @@ parser.add_argument('--underside', action='store_true', help="Tilt B for a rear 
 parser.add_argument('--service',action='store_true',help='Mechanical B revision')
 parser.add_argument('--carrier',action='store_true',help='Audio carrier detail')
 parser.add_argument('--access', action='store_true', help='B with port openings and I2S mic')
+parser.add_argument('--studio', action='store_true', help='Graphite studio pair for the port-access build')
 args = parser.parse_args()
+if args.studio:
+    if not args.access or args.rear or args.underside or args.carrier:
+        parser.error('Use --studio with B --access, optionally with --exploded')
+    if args.angle is None:
+        args.angle = -23
 if args.access:
     args.service = True
     args.snapshots = args.snapshots or Path('/tmp/ndfit/access')
@@ -79,6 +85,8 @@ if args.tripod:
 if args.service:
     prefix = 'Nodie-access-' if args.access else 'Nodie-service-'
     if args.carrier:suffix='-carrier'
+if args.studio:
+    suffix = '-studio' + suffix
 out = args.out or RENDERS / (prefix + args.view + suffix + '.png')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -157,8 +165,8 @@ def stone(mat):
     noise.inputs['Roughness'].default_value = .72
     nt.links.new(tex.outputs['Object'], noise.inputs[0])
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = (.16,.165,.18,1)
-    ramp.color_ramp.elements[1].color = (.43,.417,.39,1)
+    ramp.color_ramp.elements[0].color = (.024,.028,.036,1) if args.studio else (.16,.165,.18,1)
+    ramp.color_ramp.elements[1].color = (.056,.062,.074,1) if args.studio else (.43,.417,.39,1)
     nt.links.new(noise.outputs['Fac'],ramp.inputs[0])
     xyz = nt.nodes.new('ShaderNodeSeparateXYZ')
     nt.links.new(tex.outputs['Object'], xyz.inputs[0])
@@ -170,7 +178,7 @@ def stone(mat):
     tint = nt.nodes.new('ShaderNodeMixRGB')
     nt.links.new(falloff.outputs[0],tint.inputs[0])
     nt.links.new(ramp.outputs[0],tint.inputs[1])
-    tint.inputs[2].default_value = (.135,.15,.17,1.)
+    tint.inputs[2].default_value = (.021,.030,.048,1.) if args.studio else (.135,.15,.17,1.)
     nt.links.new(tint.outputs[0],nt.nodes['Principled BSDF'].inputs[0])
 
 stone(floor)
@@ -416,6 +424,25 @@ if args.carrier:
     camera.data.ortho_scale=1.42
     camera.location=(0,-7,2.1)
     point_to(camera,(0,0,0))
+if args.studio:
+    # Grazing strips define the perimeter without flattening the black polymer.
+    for lamp in bpy.data.lights:
+        lamp.energy *= {'Top edge': .36, 'Fill': .45, 'Key': .58,
+                        'Ports': .35, 'Sweep light': .48}.get(lamp.name, .85)
+    scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .42
+    softbox('Copper edge', (-2.7, 1.85, 1.15), (0,0,0), (.38,2.2), 155, (1,.45,.20))
+    softbox('Cool edge', (2.4, 2.5, 1.15), (0,0,0), (.38,2.4), 225, (.52,.73,1))
+    if args.exploded:
+        softbox('Parts fill', (.1,-4,1.5), (0,0,0), (6,1.5), 155, (.93,.96,1))
+        softbox('Hatch fill', (2.2,.2,1.9), (2.85,2.1,0), (1.45,1.4), 65, (1,.91,.84))
+        camera.data.ortho_scale = 7.49
+        point_to(camera, (.10,0,0))
+    else:
+        softbox('Table bounce', (.65,-2.4,-.46), (0,0,-.63), (2.8,.38), 22, (1,.91,.83))
+        camera.data.type = 'PERSP'
+        camera.data.lens = 118
+        camera.location = (0,-6.93,1.29)
+        point_to(camera, (-.055,0,-.041))
 scene.use_nodes = True
 tree = scene.node_tree
 glare = tree.nodes.new('CompositorNodeGlare')
