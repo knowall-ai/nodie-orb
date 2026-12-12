@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from depth import REAR_SHIFT
 
 import cadquery as cq
 
@@ -12,7 +13,7 @@ from scene import mesh
 def harness(hat=False):
     # Header top changes with the HAT stacking connector. Drop the loom
     # below the header to clear the fan and keep the USB-C bend free.
-    dy = 8 if hat else 0
+    dy = REAR_SHIFT
     base = 45.276 if hat else 30.246
     y = base + (5.85 if hat else 6.9)
     m = {}

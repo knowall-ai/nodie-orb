@@ -7,7 +7,7 @@
     "socket_envelope_only": true,
     "socket_head_checks": [
       {
-        "x_mm": -33.0,
+        "x_mm": -9.0,
         "checked_pitches_mm": [
           17.0,
           18.0,
@@ -24,7 +24,7 @@
         "opening_ligament_mm": 2.1
       },
       {
-        "x_mm": -15.0,
+        "x_mm": 9.0,
         "checked_pitches_mm": [
           17.0,
           18.0,

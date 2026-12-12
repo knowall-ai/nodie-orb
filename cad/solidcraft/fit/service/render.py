@@ -10,7 +10,7 @@ from pose import PIVOT, TILT
 from .preview_lead import SNAPSHOT
 
 
-def cut_solid(name, vertices, triangles, plane, direction, window=False, split=False):
+def cut_solid(name, vertices, triangles, plane, direction, window=False):
     """Weld coincident CAD face seams, then trim and cap the solid in mm."""
     import manifold3d as md
     import numpy as np
@@ -30,27 +30,19 @@ def cut_solid(name, vertices, triangles, plane, direction, window=False, split=F
     if name == "Sleeve" and direction == 1:
         # Retain a continuous floor under the feet and the rear screw bosses.
         trimmed = trimmed + solid.trim_by_plane((0, 0, -1), 51)
-        trimmed = trimmed + solid.trim_by_plane((0, 1, 0), 84)
+        trimmed = trimmed + solid.trim_by_plane((0, 1, 0), 92)
     if name == "Clamp" and direction == 1:
         trimmed = trimmed + solid.trim_by_plane((0, -1, 0), -19)
-    if split:
-        # Same open 8 mm join as the audio_fit.assembly("hat") study.
-        fore = trimmed.trim_by_plane((0, -1, 0), -52)
-        aft = trimmed.trim_by_plane((0, 1, 0), 52)
-        trimmed = fore + aft.translate((0, 8, 0))
     if trimmed.status() != md.Error.NoError or trimmed.volume() <= 0:
         raise ValueError(f"Invalid section through {name}")
     mesh = trimmed.to_mesh64()
     points, faces = mesh.vert_properties[:, :3], mesh.tri_verts
     cut = np.all(abs(points[faces, 0] - plane) < 1e-6, axis=1)
-    if split:
-        for station in (52, 60):
-            cut |= np.all(abs(points[faces, 1] - station) < 1e-6, axis=1)
     if window:
         cut |= np.all(abs(abs(points[faces, 2]) - window_half_height) < 1e-6, axis=1)
     if name == "Sleeve" and direction == 1:
         cut |= np.all(abs(points[faces, 2] + 51) < 1e-6, axis=1)
-        cut |= np.all(abs(points[faces, 1] - 84) < 1e-6, axis=1)
+        cut |= np.all(abs(points[faces, 1] - 92) < 1e-6, axis=1)
     if name == "Clamp" and direction == 1:
         cut |= np.all(abs(points[faces, 1] - 19) < 1e-6, axis=1)
     caps = np.flatnonzero(cut)
@@ -141,7 +133,6 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         for name, (x, y, z) in layout.items():
             layout[name] = (x + (-42 if x < 0 else 42), y, z)
         layout["hat"] = (0, 44, 0)
-        data.update(study["rear"])
         materials = {
             "PCB": green,
             "Contacts": brass,
@@ -164,8 +155,6 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         if "Screw entry 1 M3x6" in data:
             lead = json.loads((folder / SNAPSHOT).read_text())
             data["USB power plug"] = ["lead", *lead["plug"]]
-        if args.hat:
-            lead["wire"] = study["wire"]
         orange = material("Power route", (1, 0.18, 0.018), 0.36)
         line = bpy.data.curves.new("Adapter jacket", "CURVE")
         line.dimensions = "3D"
@@ -184,13 +173,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         palette["USB socket housing"] = orange
 
     for name, (group, v, t) in data.items():
-        if args.hat and args.cutaway:
+        if args.hat:
             if name.startswith("Screw board"):
                 continue
-            if group in ("rear", "mic", "cable", "speaker", "amp") or name.startswith(
-                ("Insert hatch", "Insert foot R", "Foot R", "Screw foot R")
-            ):
-                v = [(x, y + 8, z) for x, y, z in v]
         # The amplifier mounts on the removed half of the hatch.
         if args.section and (group == "amp" or name.startswith("Insert amp")):
             continue
@@ -247,7 +232,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
                 continue
             if min(distances) < 0:
                 v, t, caps = cut_solid(
-                    name, v, t, plane, direction, split=args.hat and name == "Sleeve"
+                    name, v, t, plane, direction
                 )
         ob = obj(name, [(x / 100, y / 100, z / 100) for x, y, z in v], t, m)
         ob.data.shade_smooth()

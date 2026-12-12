@@ -1,6 +1,7 @@
 """Load the four original STEP references. Keep model downloads outside git."""
 
 from pathlib import Path
+from depth import REAR_SHIFT
 import zipfile, hashlib, urllib.request, json
 import cadquery as cq
 
@@ -59,9 +60,9 @@ def placed(name):
     if name == "pi":
         return s.rotate((0, 0, 0), (1, 0, 0), -90).translate((-38.5, 26.37, 25))
     if name == "amp":
-        return s.rotate((0, 0, 0), (1, 0, 0), 90).translate((20, 82, -8))
+        return s.rotate((0, 0, 0), (1, 0, 0), 90).translate((20, 82 + REAR_SHIFT, -8))
     if name == "speaker":
-        return s.translate((0, 67, -41))
+        return s.translate((0, 67 + REAR_SHIFT, -41))
 
 
 def bounds(s):

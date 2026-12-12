@@ -9,6 +9,7 @@ import numpy as np
 
 from check import common
 from enclosure import (
+    REAR_SHIFT,
     RIM_RADIUS,
     RIM_SLOT,
     SIDE_SEAT,
@@ -60,7 +61,7 @@ def sweep(folder=CACHE / "access", output="access-sweep-check.json"):
         r = np.linalg.norm(p[:, :, [0, 2]], axis=2)
         if group in ("rear", "amp", "mic", "cable", "speaker"):
             # Cap flange and external screws stay outside the boss plane.
-            moving = p[:, :, 1].min(axis=1) < 90.4999
+            moving = p[:, :, 1].min(axis=1) < 90.4999 + REAR_SHIFT
             if not moving.any():
                 continue
             f = p[moving]

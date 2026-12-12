@@ -1,7 +1,7 @@
 """Package the three bench samples and standard speaker cup for the MK3S+."""
 
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import trimesh
 
@@ -64,7 +64,7 @@ def make():
     )
     with ZipFile(OUT / "Seal-test.3mf", "w", compression=ZIP_DEFLATED) as out:
         for name, content in data.items():
-            out.writestr(name, content)
+            out.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
 
 
 if __name__ == "__main__":

@@ -14,11 +14,11 @@ LEFT = (
     ("Keyed foot", 534, 441, 554),
 )
 RIGHT = (
-    ("MEMS microphone", 112, 579, 156),
+    ("MEMS microphone", 112, 610, 160),
     ("Raspberry Pi 5", 220, 475, 239),
-    ("USB-C extension", 315, 579, 335),
+    ("USB-C extension", 315, 583, 322),
     ("40 mm speaker", 420, 580, 437),
-    ("Speaker grille", 531, 568, 531),
+    ("Speaker grille", 531, 584, 551),
 )
 
 
@@ -45,7 +45,7 @@ def layer(tree, source, width, height):
 
 def exploded_layer(tree, source, width, height, hat, join):
     x, y = join
-    variant = "OPTIONAL HAT FIT STUDY" if hat else "STANDARD PI 5"
+    variant = "OPTIONAL AI HAT+ 2" if hat else "STANDARD PI 5"
     items = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 1200 558" font-family="Lato, sans-serif">
         <g font-weight="bold" fill="#f5f9ff">
@@ -77,7 +77,7 @@ def exploded_layer(tree, source, width, height, hat, join):
         <path d="M422 129 H580 V188 M580 207 V277" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
         <circle cx="580" cy="277" r="4" fill="#c4fa76" stroke="#152718"/>
         <rect x="650" y="490" width="510" height="40" rx="6" fill="#162436" fill-opacity=".85"/>
-        <text x="905" y="515" text-anchor="middle" font-size="15" font-weight="normal" fill="#eff5ff">HAT study requires a deeper shell and a reshaped speaker chamber.</text>""")
+        <text x="905" y="515" text-anchor="middle" font-size="15" font-weight="normal" fill="#eff5ff">Both configurations use the same sleeve and speaker chamber.</text>""")
     items.append("</g></svg>")
     return composite_key(tree, source, items)
 
@@ -103,7 +103,7 @@ def composite_key(tree, source, items):
 def cutaway_key(tree, source, width, height, hat, section):
     """Identify the configuration even when the image is opened on its own."""
     canvas = "940 630" if section else "840 764"
-    label = "AI HAT+ 2  ·  FIT STUDY" if hat else "STANDARD PI 5  ·  NO HAT"
+    label = "OPTIONAL AI HAT+ 2" if hat else "STANDARD PI 5  ·  NO HAT"
     colour = "#c4fa76" if hat else "#f4f8ff"
     items = [
         f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
@@ -114,15 +114,12 @@ def cutaway_key(tree, source, width, height, hat, section):
     if hat:
         # Endpoints on the 840 px reference projection, from rear to front.
         for name, x, y, right, label_y, ink in (
-            ("8 mm depth study", 353, 130, False, 88, "#b6fa51"),
             ("USB-C power", 361, 281, False, 308, "#ff782d"),
             ("AI HAT+ 2", 440, 311, True, 213, "#b6fa51"),
             ("Raspberry Pi 5", 512, 337, True, 319, "#b6fa51"),
             ("Active Cooler", 476, 428, True, 438, "#f4f8ff"),
         ):
             elbow, end, tx = (647, 666, 676) if right else (161, 145, 135)
-            if name.startswith("8 mm"):
-                elbow, end, tx = 300, 233, 223
             anchor = "start" if right else "end"
             d = f"M{x} {y} L{elbow} {label_y} H{end}"
             items.append(f"""
@@ -131,7 +128,7 @@ def cutaway_key(tree, source, width, height, hat, section):
             <circle cx="{x}" cy="{y}" r="4.6" fill="{ink}" stroke="#132135" stroke-width="1.5"/>
             <text x="{tx}" y="{label_y + 6}" text-anchor="{anchor}" font-size="17" fill="#132135">{name}</text>""")
         items.append(
-            """<text x="420" y="726" text-anchor="middle" font-size="16" fill="#172536">The gap shows the extra shell depth required for the optional board.</text>"""
+            """<text x="420" y="726" text-anchor="middle" font-size="16" fill="#172536">One enclosure accepts the Pi 5 with or without the optional board.</text>"""
         )
     items.append("</svg>")
     return composite_key(tree, source, items)

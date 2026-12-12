@@ -1,6 +1,6 @@
 # Nodie B on the Prusa MK3S+
 
-Print all eleven parts and three fit samples in **Prusament PETG Carbon Fiber** on four plates. The [four keyed feet](../../cad/solidcraft/fit/service/README.md#fit-the-four-feet) print alongside the clamp and port cover. The rear hatch nests inside the fascia. These positions keep the visible faces flat and the speaker duct clear.
+The same plates serve the Pi 5 alone and the [optional AI HAT+ 2](../../cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2). Print all eleven parts and three fit samples in **Prusament PETG Carbon Fiber** on four plates. The [four keyed feet](../../cad/solidcraft/fit/service/README.md#fit-the-four-feet) print alongside the clamp and port cover. The rear hatch nests inside the fascia. These positions keep the visible faces flat and the speaker duct clear.
 
 **Check the printer first.** These files assume an Original Prusa i3 MK3S+ with a **0.4 mm hardened nozzle** and 1.75 mm Prusament PETG Carbon Fiber. Check the fitted nozzle and use a textured or satin sheet as described in [Prusa’s material guide](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/). If your setup differs, open the 3MF as a project and slice it with your own settings.
 
@@ -16,12 +16,12 @@ Print all eleven parts and three fit samples in **Prusament PETG Carbon Fiber** 
 
 | PrusaSlicer project | SD file | Supports and brim | Normal time | PETG-CF |
 |---|---|---|---:|---:|
-| [00 · Fit samples and hardware](00-Fit-and-hardware.3mf) | `00-FIT.gcode` | None | 3 h 04 m | 37.83 g |
-| [01 · Clamp, cover and four feet](01-Clamp-and-feet.3mf) | `01-FEET.gcode` | None | 3 h 57 m | 52.08 g |
+| [00 · Fit samples and hardware](00-Fit-and-hardware.3mf) | `00-FIT.gcode` | None | 3 h 03 m | 37.52 g |
+| [01 · Clamp, cover and four feet](01-Clamp-and-feet.3mf) | `01-FEET.gcode` | None | 3 h 57 m | 52.16 g |
 | [02 · Fascia and audio hatch](02-Fascia-and-hatch.3mf) | `02-FACE.gcode` | None | 6 h 03 m | 84.06 g |
-| [03 · Sleeve](03-Ported-sleeve.3mf) | `03-SHELL.gcode` | Snug supports, five blockers, 3 mm brim | 11 h 53 m | 159.25 g |
-| **Four plates** | | | **24 h 57 m** | **333.22 g** |
+| [03 · Sleeve](03-Ported-sleeve.3mf) | `03-SHELL.gcode` | Snug supports, five blockers, 3 mm brim | 12 h 23 m | 170.25 g |
+| **Four plates** | | | **25 h 26 m** | **343.99 g** |
 
-PrusaSlicer 2.9.4 estimated the totals before rounding individual times. The plates use 0.20 mm layers, 15% grid infill and three perimeters, except for plate 02 which uses four to reinforce the insert bosses. Only the sleeve uses supports, about 4.32 g excluding the brim and skirt. The sleeve has 6 mm support spacing and a 35° threshold. The nozzle and bed start at 260 °C and 85 °C, then run at 265 °C and 90 °C. The sleeve stands on the rear rim.
+PrusaSlicer 2.9.4 estimated the totals before rounding individual times. The plates use 0.20 mm layers, 15% grid infill and three perimeters, except for plate 02 which uses four to reinforce the insert bosses. Only the sleeve uses supports, about 4.68 g excluding the brim and skirt. The sleeve has 6 mm support spacing and a 35° threshold. The nozzle and bed start at 260 °C and 85 °C, then run at 265 °C and 90 °C. The sleeve stands on the rear rim.
 
 All four projects were sliced and the 14 meshes checked against the [source STLs](../../cad/solidcraft/fit/service/print). Physical fit, first-layer adhesion and support removal still need a trial. Re-slice after any geometry or material change.

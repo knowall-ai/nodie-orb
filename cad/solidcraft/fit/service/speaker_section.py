@@ -80,7 +80,7 @@ def patch(ax, p, c, edge="none", lw=0.65):
 text(0.04, 0.782, "01    Front section through the clamp", 13, "bold")
 text(0.606, 0.782, "02    Side section through the grille", 13, "bold")
 ax = axes([0.02, 0.162, 0.555, 0.564], (-35, 65), (-60, -6))
-ax2 = axes([0.576, 0.162, 0.389, 0.564], (38, 98), (-77, -27))
+ax2 = axes([0.576, 0.162, 0.389, 0.564], (46, 106), (-77, -27))
 for panel in (ax, ax2):
     panel.set_facecolor("#f6f7f8")
 
@@ -90,7 +90,7 @@ def section(k, color, side=False):
     normal, origin, axes2d = (
         ([1, 0, 0], [0.04, 0, 0], [1, 2])
         if side
-        else ([0, 1, 0], [0, 66.02, 0], [0, 2])
+        else ([0, 1, 0], [0, 74.02, 0], [0, 2])
     )
     seg = tm.intersections.mesh_plane(m, normal, origin)[:, :, axes2d]
     polys = list(polygonize(np.round(seg, 5)))
@@ -147,8 +147,8 @@ ax.text(
     0, -30, "3968", ha="center", va="center", color="white", weight="bold", fontsize=11
 )
 # Follow the centreline and two parallel paths inside the common cavity.
-for y in (58, 67, 76):
-    end = THROAT_Z - (14 if y == 58 else 11 if y == 67 else 8)
+for y in (66, 75, 84):
+    end = THROAT_Z - (14 if y == 66 else 11 if y == 75 else 8)
     ax2.plot([y, y], [-43, THROAT_Z], color=blue, lw=1.8)
     ax2.annotate(
         "",
@@ -158,8 +158,8 @@ for y in (58, 67, 76):
     )
 ax2.annotate(
     "2 mm grille",
-    xy=(75.9, -65),
-    xytext=(88, -73),
+    xy=(83.9, -65),
+    xytext=(96, -73),
     ha="center",
     fontsize=10.5,
     color=ink,

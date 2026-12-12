@@ -7,6 +7,7 @@ import cadquery as cq
 import trimesh
 from check import build, reserves, parts, groups, pitch, cable
 from scene import mesh
+from enclosure import REAR_RIM
 from vendor import CACHE, bounds
 
 rigid = [
@@ -47,8 +48,8 @@ def write_stl(name, s):
         s = s.rotate((0, 0, 0), (0, 1, 0), -90)
     if degrees:
         s = s.rotate((0, 0, 0), (1, 0, 0), degrees)
-    # The rear annulus is exactly at Y94. A spline bounding box can overshoot it.
-    lift = 94 if name == "Sleeve access" else -s.BoundingBox().zmin
+    # A spline bounding box can overshoot the rear annulus.
+    lift = REAR_RIM if name == "Sleeve access" else -s.BoundingBox().zmin
     s = s.translate((0, 0, lift))
     s.exportStl(
         str(path),
@@ -59,7 +60,7 @@ def write_stl(name, s):
     )
     t = trimesh.load_mesh(path)
     if name == "Sleeve access":
-        assert abs(t.bounds[0, 2]) < 0.001 and abs(t.extents[2] - 81.52) < 0.001
+        assert abs(t.bounds[0, 2]) < 0.001 and abs(t.extents[2] - (REAR_RIM - 12.48)) < 0.001
     print(path, t.is_volume, len(t.faces), flush=True)
     return dict(
         closed=bool(t.is_volume),

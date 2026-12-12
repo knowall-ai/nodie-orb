@@ -8,8 +8,8 @@ import json
 
 import cadquery as cq
 
-import enclosure as e
-from audio_fit import centre_route, flat_cup, hat_study
+
+from audio_fit import hat_study
 from enclosure import Y, block, tube
 from scene import mesh
 from vendor import CACHE
@@ -54,17 +54,5 @@ def board():
 
 if __name__ == "__main__":
     snapshots = CACHE / "access"
-    # Build the same centred rear assembly used by audio_fit. Keep the
-    # standard Pi-only snapshot unchanged. The exploded offsets separate
-    # parts, so the existing sleeve is shown only for orientation.
-    e.USB_X = e.USB_Z = 0
-    e.rear()
-    e.parts["Speaker chamber"] = flat_cup(e.parts["Speaker chamber"])
-    payload = {
-        "wire": list(centre_route(8)),
-        "hat": {name: mesh(s) for name, s in board().items()},
-        "rear": {
-            name: [e.groups[name], *mesh(shape)] for name, shape in e.parts.items()
-        },
-    }
+    payload = {"hat": {name: mesh(s) for name, s in board().items()}}
     (snapshots / "hat-visual.json").write_text(json.dumps(payload))

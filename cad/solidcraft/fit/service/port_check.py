@@ -4,7 +4,7 @@ from itertools import combinations
 import json, math
 from pathlib import Path
 from OCP.BRepAdaptor import BRepAdaptor_Surface
-from enclosure import parts, groups, build, X, OR, block, tube
+from enclosure import REAR_SHIFT, parts, groups, build, X, OR, block, tube
 from check import common, overlap, reserves, cable
 from vendor import CACHE, bounds, placed
 from panel import window, GAP, SCREW_Y, SCREW_Z, SEAT
@@ -15,8 +15,8 @@ from mems import microphone
 def jigs():
     hatch = parts["Audio hatch"]
     # Leave the top of the port sample below the first vent.
-    power = hatch.intersect(block(-46, 90.5, -14, 44, 4, 20))
-    speaker = hatch.intersect(block(-31, 44, -46, 62, 51, 33))
+    power = hatch.intersect(block(-22, 90.5 + REAR_SHIFT, -10, 44, 4, 20))
+    speaker = hatch.intersect(block(-31, 44 + REAR_SHIFT, -46, 62, 51, 33))
     shapes = {
         "Power test": power.rotate(OR, X, -90),
         "Speaker test": speaker.rotate(OR, X, -90),

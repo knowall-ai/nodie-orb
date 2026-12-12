@@ -7,6 +7,7 @@ from pathlib import Path
 import cadquery as cq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from depth import REAR_SHIFT
 from pose import PIVOT, TILT, screen
 
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
@@ -175,11 +176,13 @@ WIRE_R = 2.1
 FEET = {
     "FL": (-36, 20, 52),
     "FR": (36, 20, 80),
-    "RL": (-32, 70, 112),
-    "RR": (32, 70, 165),
+    "RL": (-32, 70 + REAR_SHIFT, 112),
+    "RR": (32, 70 + REAR_SHIFT, 165),
 }
-DOME_Y = 45
-DOME_R = math.hypot(54, 94 - DOME_Y)
+DOME_Y = 45 + REAR_SHIFT
+REAR_RIM = 94 + REAR_SHIFT
+DUCT_Y = 67 + REAR_SHIFT
+DOME_R = math.hypot(54, REAR_RIM - DOME_Y)
 DESK_Z = -DOME_R - (DOME_Y - PIVOT) * math.sin(math.radians(TILT)) - 1.5
 SEAT_HEIGHT = 8.0
 
@@ -268,19 +271,19 @@ def mount_feet(wall, exterior):
 
 
 def grille_centres():
-    yield 0, 67
+    yield 0, DUCT_Y
     for row in range(1, 5):
         radius, count = 3.6 * row, 6 * row
         for i in range(count):
             a = math.tau * (i + 0.5 * (row % 2)) / count
-            yield radius * math.sin(a), 67 + radius * math.cos(a)
+            yield radius * math.sin(a), DUCT_Y + radius * math.cos(a)
 
 
 def sound_passage():
     # Continue the round inlet rearwards as a single oblique passage. Stop at
     # a concentric sphere so the curved grille keeps a uniform wall thickness.
-    inlet = tube((0, 67, -46), DUCT_RADIUS, -46 - THROAT_Z, NZ)
-    profile = cq.Wire.makeCircle(DUCT_RADIUS, (0, 67, THROAT_Z), Z)
+    inlet = tube((0, DUCT_Y, -46), DUCT_RADIUS, -46 - THROAT_Z, NZ)
+    profile = cq.Wire.makeCircle(DUCT_RADIUS, (0, DUCT_Y, THROAT_Z), Z)
     bend = cq.Solid.extrudeLinear(profile, [], cq.Vector(OUTLET) * 34)
     inside = cq.Solid.makeSphere(
         DOME_R - GRILLE_SKIN, (0, DOME_Y, 0), angleDegrees1=-90
@@ -295,16 +298,16 @@ def grille_bore(x, y):
 
 def shell():
     # Two tangent arcs all the way round. The rear arc is centred on the axis.
-    join = 41
+    join = 41 + REAR_SHIFT
     radial = math.sqrt(DOME_R**2 - (join - DOME_Y) ** 2)
     dx, dy = 70 - radial, 12.48 - join
     r = -(dx**2 + dy**2) * DOME_R / (2 * (dx * radial + dy * (join - DOME_Y)))
     cx, cy = radial * (1 - r / DOME_R), join - r * (join - DOME_Y) / DOME_R
     shoulder = (cx + math.sqrt(r**2 - (26 - cy) ** 2), 26, radial, join)
-    dome = (DOME_R, DOME_Y, 54, 94)
-    exterior = spin([(0, 12.48), (70, 12.48), shoulder, dome, (0, 94)])
+    dome = (DOME_R, DOME_Y, 54, REAR_RIM)
+    exterior = spin([(0, 12.48), (70, 12.48), shoulder, dome, (0, REAR_RIM)])
     wall = spin(
-        [(70, 12.48), shoulder, dome, (51.9, 94), (51.9, 90), (66.5, 52.64, 67, 12.48)]
+        [(70, 12.48), shoulder, dome, (51.9, REAR_RIM), (51.9, 90 + REAR_SHIFT), (66.5, 52.64 + REAR_SHIFT, 67, 12.48)]
     )
     # Short open channels admit the four clamp tabs without thinning the
     # full circumference. The tab and screw withdraw through the same slot.
@@ -334,18 +337,18 @@ def shell():
     for i, (x, z) in enumerate(stations):
         # Arcuate rear bosses with short webs to the sleeve.
         a = math.degrees(math.atan2(z, x))
-        web = rotate(block(math.hypot(x, z) - 0.2, 81, -5, 15, 9.5, 10), a).intersect(
+        web = rotate(block(math.hypot(x, z) - 0.2, 81 + REAR_SHIFT, -5, 15, 9.5, 10), a).intersect(
             exterior
         )
-        wall = wall.fuse(web, tube((x, 81, z), 5, 9.5))
-        wall = socket(wall, "hatch " + str(i), (x, 90.5, z), NY, 3, "case", 7)
+        wall = wall.fuse(web, tube((x, 81 + REAR_SHIFT, z), 5, 9.5))
+        wall = socket(wall, "hatch " + str(i), (x, 90.5 + REAR_SHIFT, z), NY, 3, "case", 7)
     # Duct mouths terminate below the sliding rear assembly.
-    duct = block(-19, 49, -73, 38, 40.8, 26.75).intersect(exterior)
+    duct = block(-19, 49 + REAR_SHIFT, -73, 38, 40.8, 26.75).intersect(exterior)
     wall = wall.fuse(duct).clean().cut(sound_passage())
     holes = [grille_bore(x, y) for x, y in grille_centres()]
     wall = wall.cut(*holes)
-    mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)
-    wall = wall.fuse(mic).cut(tube((0, 67, 47), 2.4, 31, Z))
+    mic = tube((0, DUCT_Y, 47.8), 6.5, 23, Z).intersect(exterior)
+    wall = wall.fuse(mic).cut(tube((0, DUCT_Y, 47), 2.4, 31, Z))
     wall = mount_feet(wall, exterior)
     from panel import fit_cover
 
@@ -366,7 +369,37 @@ def stepped_seat(s, x, z, seat, head, bore):
     return s.cut(recess, slot, square, tube((x, 90, z), bore, 6)).clean()
 
 
+def flat_cup(original):
+    # Replace part of the wall. Keep the gasket and full bottom rim.
+    def trim(flat, offset):
+        return (
+            cq.Workplane("YZ", origin=(-32, 0, 0))
+            .polyline(
+                [
+                    (33, -45),
+                    (offset - 45, -45),
+                    (flat, flat - offset),
+                    (flat, 0),
+                    (33, 0),
+                ]
+            )
+            .close()
+            .extrude(64)
+            .val()
+        )
+
+    inside = tube((0, 67, -41.2), 20.6, 27.2, Z)
+    return original.fuse(inside.intersect(trim(52.1, 83.3))).cut(trim(50.5, 81)).clean()
+
+
 def rear():
+    before = set(parts)
+    _rear_local()
+    for key in parts.keys() - before:
+        parts[key] = parts[key].translate((0, REAR_SHIFT, 0))
+
+
+def _rear_local():
     # A single sliding access module carries all three audio devices.
     cap = tube((0, 90.5, 0), 51.4, 4)
     cap = cq.Workplane("XY").newObject([cap]).edges(">Y").fillet(0.7).val()
@@ -462,7 +495,7 @@ def sound(cap):
         cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), 1.4, 6, Z))
         bolt("bridge " + str(side), (x, POST_Y, -11), NZ, 2.5, 8, "speaker")
     cup = cup.cut(tube((*WIRE_XY, -15), WIRE_R, 6, Z))
-    put("Speaker chamber", cup, "speaker")
+    put("Speaker chamber", flat_cup(cup), "speaker")
     # Installed closed-cell foam and cured sealant envelopes. Wire omitted.
     put("Chamber gasket", ring((0, 67, -42), Z, CUP_OUTER, CUP_INNER, 0.8), "speaker")
     put("Wire seal", tube((*WIRE_XY, -14), WIRE_R, 3, Z), "speaker")
@@ -487,7 +520,7 @@ def mic(cap):
 
 # Provisional CAB0909 pitch from the supplier photo. The socket and cable
 # remain clearance envelopes until the flange and plug can be measured.
-USB_X, USB_Z = -24, -4
+USB_X, USB_Z = 0, 0
 USB_PITCH = 18  # nominal, centred in the slots
 ENTRY_TRAVEL = 0.5  # ±0.5 mm per screw gives 17–19 mm centres
 USB_OPENING = 9.5

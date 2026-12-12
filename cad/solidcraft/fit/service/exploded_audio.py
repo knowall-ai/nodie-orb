@@ -69,10 +69,6 @@ def add_wiring(hat, snapshots, obj, material):
         ("Amp solder row", amp, "amp"),
     ]:
         transform = bpy.data.objects[parent].matrix_world
-        # The trial harness STEP moves the rear boards 8 mm deeper. The
-        # exploded layout independently positions the mic and amplifier.
-        if hat and parent in ("6049", "amp"):
-            transform = transform @ Matrix.Translation((0, -0.08, 0))
         part(name, mat, transform)
 
     # Use the cutaway's right-angle male moulding on the Pi, even when the
@@ -97,7 +93,7 @@ def add_wiring(hat, snapshots, obj, material):
             guide(554, 196, 11.25),
             pin("Sleeve", 0, 0, 19),
             pin("Sleeve", 0, 50, 15),
-            pin("Sleeve", 0, 95, 12),
+            pin("Sleeve", 0, 103, 12),
             guide(857 if hat else 822, 193, 12.98 if hat else 12.79),
             guide(902 if hat else 866, 144, 13.2),
             guide(964 if hat else 938, 141, 13.35),
@@ -110,7 +106,7 @@ def add_wiring(hat, snapshots, obj, material):
     x, y = (590, 378) if hat else (523, 392)
     centre = guide(x, y, 11.1)
     for side, name in [(-1, "Disconnect Pi"), (1, "Disconnect rear")]:
-        anchor = Vector((36.5, 54.5 + 8 * hat, -16 + 4 * side)) / 100
+        anchor = Vector((36.5, 62.5, -16 + 4 * side)) / 100
         transform = Matrix.Translation(
             centre + Vector((side * 0.12, 0, 0))
         ) @ Matrix.Rotation(math.pi / 2, 4, "Y")

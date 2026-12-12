@@ -7,7 +7,7 @@ import cadquery as cq
 
 from check import common, overlap
 from enclosure import RIM_RADIUS, SIDE_SEAT, TILT, block, pitch, polar, rotate, tube
-from enclosure import ENTRY_SLOT_R, ENTRY_TRAVEL, USB_OPENING, USB_X, USB_SEAT, USB_Z
+from enclosure import REAR_SHIFT, ENTRY_SLOT_R, ENTRY_TRAVEL, USB_OPENING, USB_X, USB_SEAT, USB_Z
 from fasteners import cylinders
 from vendor import bounds
 
@@ -36,7 +36,7 @@ def check(edition):
     asm = cq.Assembly.load(f"Nodie-B-{edition}.step")
     parts = {name.split("/")[-1]: pitch(s.moved(loc), TILT) for s, name, loc, _ in asm}
     parts["Cooler space"] = block(-37.75, 30.6, -24.25, 63.5, 13.7, 42.5)
-    parts["Amp terminal"] = block(24.9, 69.4, 4, 8, 10, 7)
+    parts["Amp terminal"] = block(24.9, 69.4 + REAR_SHIFT, 4, 8, 10, 7)
     boxes = {
         key: bounds(parts[key]) for key in set().union(*stages.values()) if key in parts
     }
@@ -141,8 +141,8 @@ def check(edition):
         tests += 1
     # Advance the full flange to its inside bearing face and test the
     # narrower projecting nose through the remaining hatch thickness.
-    path = block(USB_X - 18.5, 42, USB_Z - 6, 37, USB_SEAT - 42, 12)
-    assert abs(parts["USB socket housing"].BoundingBox().ymax - USB_SEAT) < 1e-4
+    path = block(USB_X - 18.5, 42, USB_Z - 6, 37, USB_SEAT + REAR_SHIFT - 42, 12)
+    assert abs(parts["USB socket housing"].BoundingBox().ymax - USB_SEAT - REAR_SHIFT) < 1e-4
     assert common(parts["USB socket rim"], parts["Audio hatch"]) < 1e-5
     hits = clashes(path, rear + ("MEMS saddle",))
     if hits:

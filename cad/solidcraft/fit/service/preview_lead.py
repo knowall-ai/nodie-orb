@@ -13,31 +13,32 @@ SNAPSHOT = "preview-lead.json"
 ROOT = Path("/tmp/ndfit/access")
 
 
+if __package__:
+    from .depth import REAR_SHIFT
+else:
+    from depth import REAR_SHIFT
+
 def route():
-    """Side exit, two reversing bends and a tangential approach to the socket."""
-    r, drop = 15, 12
-    depth = 28.84 + math.sqrt((2 * r) ** 2 - drop**2)
-    h = 36.2 - drop
-    radius = (h + 4) / 2
-    # Assume the 250 mm includes 17.3 and 23 mm of moulded ends.
-    straight = 250 - 17.3 - 23 - math.pi * (r + radius + 7) - (73.5 - depth - 14)
-    turn = (straight - 48) / 2
-    for i in range(161):
-        yield (-10 + (turn + 10) * i / 160, 28.84, 36.2)
+    depth = 28.84 + math.sqrt(30**2 - 8.2**2)
+    turn = (209.7 - math.pi * 36 - (73.5 - depth - 14) - 56 - REAR_SHIFT) / 2
+    for i in range(301):
+        yield (-10 + (turn + 10) * i / 300, 28.84, 36.2)
     for i in range(1, 251):
         a = math.pi * i / 250
         f = (1 - math.cos(a)) / 2
-        yield (turn + r * math.sin(a), 28.84 + (depth - 28.84) * f, 36.2 - drop * f)
-    for i in range(1, 301):
-        yield (turn - (turn + 38) * i / 300, depth, h)
+        yield (turn + 15 * math.sin(a), 28.84 + (depth - 28.84) * f, 36.2 - 8.2 * f)
+    for i in range(1, 401):
+        yield (turn - (turn + 30) * i / 400, depth, 28)
     for i in range(1, 251):
         a = math.pi * i / 250
-        yield (-38 - radius * math.sin(a), depth, h - radius * (1 - math.cos(a)))
+        yield (-30 - 14 * math.sin(a), depth, 14 * (1 + math.cos(a)))
+    for i in range(1, 181):
+        yield (-30 + 16 * i / 180, depth, 0)
     for i in range(1, 121):
         a = math.pi * i / 240
-        yield (-38 + 14 * math.sin(a), depth + 14 * (1 - math.cos(a)), -4)
-    for i in range(1, 21):
-        yield (-24, depth + 14 + (73.5 - depth - 14) * i / 20, -4)
+        yield (-14 + 14 * math.sin(a), depth + 14 * (1 - math.cos(a)), 0)
+    for i in range(1, 101):
+        yield (0, depth + 14 + (73.5 + REAR_SHIFT - depth - 14) * i / 100, 0)
 
 
 def build():

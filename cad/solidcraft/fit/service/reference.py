@@ -4,7 +4,7 @@ import argparse
 import zipfile
 from pathlib import Path
 
-from enclosure import cq, pitch
+from enclosure import REAR_SHIFT, cq, pitch
 from vendor import CACHE, FILES, placed
 
 if __name__ == "__main__":
@@ -40,7 +40,7 @@ if __name__ == "__main__":
 
         name = "B-access-with-audio.step"
         assembly.add(
-            pitch(block(24.9, 69.4, 4, 8, 10, 7)), name="Amp terminal estimate"
+            pitch(block(24.9, 69.4 + REAR_SHIFT, 4, 8, 10, 7)), name="Amp terminal estimate"
         )
         colors = {
             "Mic": (0.06, 0.61, 1.0),

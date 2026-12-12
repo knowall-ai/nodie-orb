@@ -7,7 +7,6 @@
       "Screw board 0 M2.5x18": 1.634,
       "Riser 2": 4.023,
       "Screw board 2 M2.5x18": 1.634,
-      "Speaker chamber": 4.554,
       "Heatsink": 0.71,
       "Blower": 1.71,
       "Fan cover": 1.71,
@@ -103,8 +102,8 @@
     },
     "Pi trunk": {
       "Pi pins": 1.853,
-      "Pi 546": 4.194,
-      "Pi 1340": 2.671,
+      "Pi 546": 4.214,
+      "Pi 1340": 3.105,
       "GPIO socket": 0.46
     },
     "Amplifier input": {
@@ -119,8 +118,7 @@
       "Sleeve": 4.958,
       "Audio hatch": 2.463,
       "mic": 1.185,
-      "Amplifier input": 2.184,
-      "USB jacket lower bound": 1.365
+      "Amplifier input": 2.184
     },
     "Mic solder row": {
       "Sleeve": 0.75,

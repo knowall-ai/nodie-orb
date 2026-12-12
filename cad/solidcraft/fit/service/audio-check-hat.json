@@ -37,16 +37,16 @@
       "Speaker chamber": 4.808
     },
     "Mic branch": {
+      "Sleeve": 4.958,
       "Audio hatch": 2.463,
       "mic": 1.185,
-      "Rear sleeve": 4.958,
       "Amplifier input": 2.184
     },
     "Mic solder row": {
+      "Sleeve": 0.75,
       "MEMS saddle": 4.771,
       "MEMS seal": 1.4,
-      "Audio hatch": 2.925,
-      "Rear sleeve": 0.75
+      "Audio hatch": 2.925
     },
     "Speaker pair": {
       "Speaker chamber": 0.7,

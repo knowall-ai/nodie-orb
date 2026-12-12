@@ -10,9 +10,17 @@ The drawing separates the Pi, the GPIO plug and the two halves of the inline con
 
 [![Optional Raspberry Pi AI HAT+ 2 between the Pi cooler and the proposed audio connector](../../../../renders/Nodie-optional-HAT-audio.png)](../../../../renders/Nodie-optional-HAT-audio.png)
 
-The [HAT cutaway](../../../../renders/Nodie-optional-HAT-cutaway.png) shows the 8 mm gap between the two halves of the trial shell and the centred USB-C lead in orange. The [exploded assembly](../../../../renders/Nodie-optional-HAT-exploded.png) shows the board above the Pi 5 Active Cooler, with the HAT heatsink facing the rear. The standard Pi-only build omits the HAT and its mounting hardware. The HAT needs the trial flat-sided speaker cup and more space behind the Pi. The image shows the current shell for orientation. The deeper shell is still a design study.
+The [HAT cutaway](../../../../renders/Nodie-optional-HAT-cutaway.png) and [exploded assembly](../../../../renders/Nodie-optional-HAT-exploded.png) use the same one-piece sleeve as the Pi-only build. The curved wall extends 8 mm further back. Both builds have a centred USB-C socket, a 5° tilt and a speaker chamber with a flat side. The complete circular seal stays at its base.
+
+**Mounting proposal for the shared display posts.** The ordinary Pi fasteners occupy the four HAT mounting holes. Power off and disconnect the supply. Keep the four 14 mm plain spacers between the display posts and the Pi. For the HAT build replace the four M2.5 × 18 screws with M2.5 × 35 screws and place four plain 16 mm spacers between the Pi and HAT. Retain both the Active Cooler and HAT heatsink. Fit the stacking header and route the PCIe ribbon before closing up. The through-screws run from the HAT through both boards and both plain spacers into the metal display posts. Omit the kit’s threaded spacers for this through-mount.
+
+Measure the assembled stack and blind threads first. Nominal grip is 14 + 1.276 + 16 + 1.6 = 32.876 mm. The [mounting check](hat_mount.py) found 2.124 mm of engagement and 0.776 mm to the modelled bottom of each post before any washers. Check for bottoming, secure engagement, screw head clearance, electrical isolation and board flex. Stop if any board bows, the fan rubs or the header does not seat. The stacking hardware and display power take-off still need a physical trial.
 
 The HAT uses a PCIe ribbon for data. The drawing omits that ribbon to show the proposed audio plug on the stacking header. [Raspberry Pi's assembly guide](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) describes the mounting sequence. The board outline and mounting points follow the dimensional drawing. Pin projection, fin detail and connector shapes are illustrative. Check exposed pin length, display power access and ribbon routing with the hardware before relying on this layout.
+
+**Inspect the stack.** Import the [optional STEP overlay](AI-HAT-2-overlay.step) at the origin of the [main assembly](Nodie-B-access.step). Hide the four `Screw board` M2.5 × 18 parts. The overlay includes the drawing-based HAT, heatsink envelope, header, spacers and screws. These are purchased parts. The cutaway and exploded view show the heads and spacers, with long shanks omitted for clarity.
+
+The [clearance check](hat-check.json) found 8.87 mm from the HAT board to the chamber, 1.16 mm between opposing cooler pin envelopes and 0.71 mm between the header body and Pi cooler. The PCIe allowance starts just 0.044 mm above the connector geometry on the Pi. This represents the cable connection and gives no useful tolerance for a real bend. Verify the ribbon fold and both heatsinks on the bench.
 
 ## Connections and routing
 
@@ -33,16 +41,15 @@ The [CadQuery check](audio_fit.py) compares each harness solid with the surround
 |---|---:|
 | Cable bundle to its own GPIO socket edge | 0.46 mm |
 | Ø2.8 mm speaker pair through the chamber hole | 0.70 mm radial |
-| GPIO socket to Pi cooler or trial HAT heatsink | 0.71 mm |
+| GPIO socket to Pi cooler or optional HAT heatsink | 0.71 mm |
 | Mic solder joints to sleeve | 0.75 mm |
 | Mic cable to cradle on the audio hatch | 2.46 mm |
 | Inline connector to speaker chamber | 4.93 mm |
-| [Standard hatch](audio-check-standard.json) mic cable to USB-C jacket | At least 1.36 mm in the sampled route |
-| [Centred socket study](audio-check-centred.json) mic cable to USB-C jacket | At least 2.17 mm in the sampled route |
-| [AI HAT+ 2 study](audio-check-hat.json) GPIO socket to flat chamber | 2.61 mm |
-| AI HAT+ 2 study wires leaving the socket to flat chamber | 1.22 mm |
+| [Pi-only harness](audio-check-standard.json) and [HAT harness](audio-check-hat.json) to USB-C jacket | No proximity below the 5 mm reporting threshold in the estimated route |
+| [AI HAT+ 2](audio-check-hat.json) GPIO socket to flat chamber | 2.61 mm |
+| AI HAT+ 2 wires leaving the socket to flat chamber | 1.22 mm |
 
-The standard and centred checks use the current depth and round chamber. The HAT trial uses the centred socket, a flat wall on the sealed cup and the rear assembly moved back 8 mm. [Raspberry Pi's dimensional drawings](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) inform the simplified HAT, heatsink and mounting volumes. For this check the sleeve is split at 52 mm and its rear section translated. The 8 mm join remains unmodelled. The HAT overlay is for layout review only.
+Both harness checks load the same complete [enclosure STEP](Nodie-B-access.step). The [HAT check](hat-check.json) compares the drawing-based board, clips, pillars, GPIO header, heatsink and PCIe fold allowance with the enclosure, the board stack and the estimated USB-C lead. The ribbon is represented by reserved space. The [manufacturer’s dimensions](https://www.raspberrypi.com/documentation/accessories/ai-hat-plus.html) are approximate. Check the actual connector bodies, screw lengths and thermal performance in the assembled case.
 
 ## Before committing to a full print
 
@@ -57,7 +64,9 @@ Run the [service export steps](README.md#rebuild-and-inspect) first. From this d
 ```sh
 python audio_harness.py --step
 python hat_visual.py
-python audio_fit.py standard centred hat
+python hat_mount.py
+python hat_check.py
+python audio_fit.py standard hat
 python reference.py --audio
 ```
 

@@ -10,12 +10,12 @@
     0.0
   ],
   "panel_end_bounds_mm": [
-    -37.0,
-    44.2,
-    -19.5,
-    -11.0,
-    94.5,
-    11.5
+    -13.0,
+    52.2,
+    -15.5,
+    13.0,
+    102.5,
+    15.5
   ],
   "pi_end_bounds_mm": [
     -33.4,
@@ -26,13 +26,13 @@
     62.2
   ],
   "panel_overlap_mm3": {
-    "Audio hatch": 647.124,
-    "Speaker chamber": 165.558,
+    "Audio hatch": 526.704,
+    "Speaker chamber": 86.892,
     "Sleeve": 0,
     "Clamp": 0,
     "MEMS saddle": 0
   },
-  "plug_sleeve_overlap_mm3": 4.406,
+  "plug_sleeve_overlap_mm3": 0.997,
   "plug_sleeve_distance_mm": 0.0,
   "scope": "Current socket centre and flush front only. No jacket bend, alternate routing or power test."
 }

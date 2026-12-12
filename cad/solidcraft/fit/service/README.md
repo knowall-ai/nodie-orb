@@ -8,7 +8,7 @@
 
 The [labelled cutaway](../../../../renders/Nodie-B-cutaway.png) shows the speaker and power route. The cooler sits on the component side of the Pi. See the [mounted view](../../../../renders/Nodie-Pi5-cooler.png) and [cooler model limits](#active-cooler-reference).
 
-The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 96.3 mm including lip and hatch, or 98.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 70) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
+The [HAT mounting check](hat_mount.py) verifies a solid 3.25 mm radial band around the full circumference of the new 8 mm section. The 140 mm fascia holds the display. Four side screws join its clamp to the curved sleeve. Four more release the rear audio module. Depth along the screen axis is 104.3 mm including lip and hatch, or 106.3 mm including the modelled USB-C socket. The screen leans back 5°. The four feet sit at (±36, 20) and (±32, 78) mm in desk coordinates. The lowest point of the rounded shell clears the desk by 1.5 mm.
 
 **Prototype status.** This is a digital fit check. No physical print, wiring test, cooling test or load test has been performed. Remove the side panel for USB-A and Ethernet. The microSD, power button and micro-HDMI sockets are internal. The rear socket accepts a removable USB-C supply. The hole at the top feeds the microphone. No camera is fitted.
 
@@ -36,7 +36,7 @@ After exporting the STEP assembly, run `python fasteners.py` in the CAD environm
 
 1. Place the thin face gasket against the underside of the fascia lip. Seat the Ø126 display with the glass towards the front. Align the clamp notch with the connector area. Fit four M4 × 6 screws into the display posts on the 75 mm square and four small-head M2 × 8 into the fascia. Tighten evenly, stopping if the glass or board flexes.
 2. Attach the FFC and power harness while their latches are accessible. Follow [Waveshare’s Pi 5 instructions](https://www.waveshare.com/wiki/4-DSI-TOUCH-C). Fit the microSD, Active Cooler and fan lead. Position the Pi component side towards the rear, USB-C edge up, USB-A and Ethernet towards the right when viewed from the front.
-3. Use four 14 mm plain spacers on the 58 × 49 mm posts and four M2.5 × 18 screws through the Pi. The model gives about 2.7 mm thread engagement with little spare depth. Check each post with the actual spacer and screw before applying load. Keep the ribbon clear of the fan and screw bosses.
+3. For the optional AI HAT+ 2 follow the [shared mounting stack](AUDIO.md#optional-ai-hat-2). For the Pi alone, use four 14 mm plain spacers on the 58 × 49 mm posts and four M2.5 × 18 screws through the Pi. The model gives about 2.7 mm thread engagement with little spare depth. Check each post with the actual spacer and screw before applying load. Keep the ribbon clear of the fan and screw bosses.
 
 ## Assemble the rear
 
@@ -82,7 +82,7 @@ See the [audio wiring study](AUDIO.md) for the exploded view, harness STEP overl
 [![Power cable through the hatch and into the Pi](../../../../renders/Nodie-power-route.png)](../../../../renders/Nodie-power-route.png)
 
 1. With the rear module loose, bring the male plug through the sleeve and seat it in the Pi 5 USB-C port while the front is accessible. Keep the projection of the plug and strain relief clear of the sleeve. See the [rendered cutaway](../../../../renders/Nodie-USB-C-cutaway.png).
-2. Work the front and rear assemblies towards each other while forming the [internal loop](access-lead-check.json). This straight-plug reference assumes 104 mm of flexible lead and bends of 14–15 mm radius. For a right-angle plug, check the direction of the elbow and recheck the entire route. Trial-fit with the side cover off. Stop if the cable pulls taut, kinks or touches the fan. Check that you can release the plug again before fastening.
+2. Work the front and rear assemblies towards each other while forming the [internal loop](access-lead-check.json). The right-angle extension model allows 209.7 mm of Ø5 flexible lead with 14–15 mm bends. Verify the elbow points inboard and check the entire route. Trial-fit with the side cover off. Stop if the cable pulls taut, kinks or touches the fan. Check that you can release the plug again before fastening.
 3. Connect the audio harness and feed the front module straight into the sleeve with the edge seal in place for the standard build. Seat the hatch with the mic seal and duct seal aligned. Watch the harness through the open end as each module goes in. Stop if either seal rolls, the cable pinches or the module binds. Fasten the four side M3 × 10 screws and the four rear M3 × 8 screws.
 4. Fit the [side cover](ACCESS.md#side-cover) unless you are using USB-A or Ethernet. [Install the feet](#fit-the-four-feet). Leave slack in the power lead. Check for rocking, cable pull and unobstructed grille holes on a hard level surface. See the [stability estimates and bench check](STABILITY.md). Test power, temperature, playback and recording with the cover fitted.
 5. Shut down and unplug external power before disconnecting other cables. For service, remove the cover, feet and side screws. Support both halves. Ease the front module out only as far as slack permits and unplug the extension at the Pi by its housing. Release the rear screws and disconnect the harness. Leave the socket on the hatch.
@@ -113,7 +113,7 @@ Buy the [SC1148](https://thepihut.com/products/active-cooler-for-raspberry-pi-5)
 
 ## Rebuild and inspect
 
-The dimensions are in [enclosure.py](enclosure.py), [panel.py](panel.py) and [pose.py](../pose.py). SolidCraft imports the mechanical STEP. The supplier STEP files remain under their own terms. [vendor.py](vendor.py) records the sources and hashes. Use Python 3.12 and SolidCraft CLI 0.61 from this directory. Keep the temporary cache at /tmp/ndfit local and refresh it when changing supplier revisions.
+The common 8 mm rear extension is set in [depth.py](depth.py). The remaining dimensions are in [enclosure.py](enclosure.py), [panel.py](panel.py) and [pose.py](../pose.py). SolidCraft imports the mechanical STEP. The supplier STEP files remain under their own terms. [vendor.py](vendor.py) records the sources and hashes. Use Python 3.12 and SolidCraft CLI 0.61 from this directory. Keep the temporary cache at /tmp/ndfit local and refresh it when changing supplier revisions.
 
 ```sh
 python -m pip install cadquery==2.8.0 trimesh==5.2.4 matplotlib shapely rtree
@@ -128,6 +128,8 @@ python port_check.py
 python mems.py
 python templates.py
 python gasket_check.py
+python hat_mount.py
+python hat_check.py
 python fasteners.py
 python assembly_check.py
 python acoustic_check.py

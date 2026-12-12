@@ -15,6 +15,9 @@ from enclosure import (
     DESK_Z,
     DOME_R,
     DOME_Y,
+    DUCT_Y,
+    REAR_SHIFT,
+    flat_cup,
     DUCT_RADIUS,
     FEET,
     GRILLE_ANGLE,
@@ -75,9 +78,9 @@ def verify(edition):
     skin = cq.Solid.makeSphere(DOME_R - GRILLE_SKIN, (0, DOME_Y, 0), angleDegrees1=-90)
 
     def passage(r):
-        section = cq.Wire.makeCircle(r, (0, 67, THROAT_Z), Z)
+        section = cq.Wire.makeCircle(r, (0, DUCT_Y, THROAT_Z), Z)
         body = cq.Solid.extrudeLinear(section, [], axis * 34).intersect(skin)
-        neck = tube((0, 67, THROAT_Z), r, -46.25 - THROAT_Z, Z)
+        neck = tube((0, DUCT_Y, THROAT_Z), r, -46.25 - THROAT_Z, Z)
         return neck.fuse(body)
 
     air = passage(DUCT_RADIUS - 0.01)
@@ -91,7 +94,7 @@ def verify(edition):
         - 2 * GRILLE_RADIUS
     )
     throat = min(
-        DUCT_RADIUS - math.dist(p, (0, 67)) - GRILLE_RADIUS / math.cos(GRILLE_ANGLE)
+        DUCT_RADIUS - math.dist(p, (0, DUCT_Y)) - GRILLE_RADIUS / math.cos(GRILLE_ANGLE)
         for p in centres
     )
     assert web > 0.7 and throat > 0.15
@@ -172,24 +175,30 @@ def verify(edition):
 
     # Full annular seat, compressed gasket, cup wall and closed roof.
     def band(z, h):
-        return ring((0, 67, z), Z, CUP_OUTER - 0.01, CUP_INNER + 0.01, h)
+        return ring((0, DUCT_Y, z), Z, CUP_OUTER - 0.01, CUP_INNER + 0.01, h)
 
     # The faceted baffle roof must retain the full duct and sealing face.
-    assert common(seat, tube((0, 67, -45.5), DUCT_RADIUS, 3.5, Z)) < 1e-5
-    covers(seat, ring((0, 67, -42.2), Z, 19.94, 17.01, 0.2))
+    assert common(seat, tube((0, DUCT_Y, -45.5), DUCT_RADIUS, 3.5, Z)) < 1e-5
+    covers(seat, ring((0, DUCT_Y, -42.2), Z, 19.94, 17.01, 0.2))
     covers(seat, band(-42.2, 0.2))
     covers(gasket, band(-42, 0.8))
-    covers(cup, band(-41.2, 27.2))
-    covers(cup.fuse(plug), tube((0, 67, -14), CUP_OUTER - 0.01, 3, Z))
-    covers(pieces["Driver gasket"], ring((0, 67, -42), Z, 19.94, 17.01, 1))
-    covers(pieces["Duct seal"], ring((0, 67, -46.25), Z, 17.99, 16.01, 0.75))
+    # The cup has a D-shaped section with a sloped transition at the rim.
+    # Probe its complete closed skin, including the new flat and plugged roof.
+    from enclosure import NZ
+
+    shell = tube((0, 67, -11), CUP_OUTER, 30.2, NZ).cut(
+        tube((0, 67, -14), CUP_INNER, 28, NZ)
+    )
+    covers(cup.fuse(plug), flat_cup(shell).translate((0, REAR_SHIFT, 0)))
+    covers(pieces["Driver gasket"], ring((0, DUCT_Y, -42), Z, 19.94, 17.01, 1))
+    covers(pieces["Duct seal"], ring((0, DUCT_Y, -46.25), Z, 17.99, 16.01, 0.75))
     # Driver access with hatch removed. Include amp and the terminal allowance.
     from enclosure import block
 
     tools = cq.Compound.makeCompound(
-        [tube((x, POST_Y, -9.19), 2.5, 70, Z) for x in [-POST_X, POST_X]]
+        [tube((x, POST_Y + REAR_SHIFT, -9.19), 2.5, 70, Z) for x in [-POST_X, POST_X]]
     )
-    keepouts = [placed("amp"), block(24.9, 69.4, 4, 8, 10, 7)]
+    keepouts = [placed("amp"), block(24.9, 69.4 + REAR_SHIFT, 4, 8, 10, 7)]
     keepouts.extend(
         v
         for k, v in pieces.items()
@@ -200,7 +209,7 @@ def verify(edition):
     assert all(common(tools, s) < 1e-5 for s in keepouts)
     # Two insulated Ø1.5 leads through the bare lid before sealing.
     for dx in [-0.85, 0.85]:
-        wire = tube((WIRE_XY[0] + dx, WIRE_XY[1], -15), 0.75, 6, Z)
+        wire = tube((WIRE_XY[0] + dx, WIRE_XY[1] + REAR_SHIFT, -15), 0.75, 6, Z)
         assert common(wire, cup) < 1e-5
     return {
         "shared_inlet_mm": DUCT_RADIUS * 2,

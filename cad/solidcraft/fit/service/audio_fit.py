@@ -3,6 +3,7 @@
 import itertools
 import json
 import math
+from functools import lru_cache
 from pathlib import Path
 
 import cadquery as cq
@@ -72,86 +73,21 @@ def hat_study():
     return h
 
 
-def flat_cup(original):
-    # Replace part of the wall. Keep the gasket and full bottom rim.
-    def trim(flat, offset):
-        return (
-            cq.Workplane("YZ", origin=(-32, 0, 0))
-            .polyline(
-                [
-                    (33, -45),
-                    (offset - 45, -45),
-                    (flat, flat - offset),
-                    (flat, 0),
-                    (33, 0),
-                ]
-            )
-            .close()
-            .extrude(64)
-            .val()
-        )
-
-    inside = tube((0, 67, -41.2), 20.6, 27.2, e.Z)
-    return original.fuse(inside.intersect(trim(52.1, 83.3))).cut(trim(50.5, 81)).clean()
-
-
-def centre_route(extra):
-    depth = 28.84 + math.sqrt(30**2 - 8.2**2)
-    turn = (209.7 - math.pi * 36 - (73.5 - depth - 14) - 56 - extra) / 2
-    for i in range(301):
-        yield (-10 + (turn + 10) * i / 300, 28.84, 36.2)
-    for i in range(1, 251):
-        a = math.pi * i / 250
-        f = (1 - math.cos(a)) / 2
-        yield (turn + 15 * math.sin(a), 28.84 + (depth - 28.84) * f, 36.2 - 8.2 * f)
-    for i in range(1, 401):
-        yield (turn - (turn + 30) * i / 400, depth, 28)
-    for i in range(1, 251):
-        a = math.pi * i / 250
-        yield (-30 - 14 * math.sin(a), depth, 14 * (1 + math.cos(a)))
-    for i in range(1, 181):
-        yield (-30 + 16 * i / 180, depth, 0)
-    for i in range(1, 121):
-        a = math.pi * i / 240
-        yield (-14 + 14 * math.sin(a), depth + 14 * (1 - math.cos(a)), 0)
-    for i in range(1, 101):
-        yield (0, depth + 14 + (73.5 + extra - depth - 14) * i / 100, 0)
-
-
-def assembly(mode):
+@lru_cache(maxsize=1)
+def reference_parts():
+    """Load the shared solids once for both harness configurations."""
     # Import the print design in its assembled orientation, then undo the desk tilt.
     parts = {
         n.split("/")[-1]: pitch(s.moved(loc), TILT)
         for s, n, loc, _ in cq.Assembly.load(str(HERE / "Nodie-B-access.step"))
     }
-    extra = 8 if mode == "hat" else 0
-    if mode != "standard":
-        old = e.USB_X, e.USB_Z
-        e.USB_X = e.USB_Z = 0
-        e.parts.clear()
-        e.groups.clear()
-        e.rear()
-        parts.update(e.parts)
-        e.USB_X, e.USB_Z = old
     parts.update(
         mic=microphone(),
         amp=placed("amp"),
         speaker=placed("speaker"),
         screen=placed("screen"),
     )
-    parts["Amp terminal"] = block(24.9, 69.4, 4, 8, 10, 7)
-    if extra:
-        parts["Speaker chamber"] = flat_cup(parts["Speaker chamber"])
-        for k in set(e.parts) | {"mic", "speaker", "amp", "Amp terminal"}:
-            parts[k] = parts[k].translate((0, extra, 0))
-        # Rear part of the sleeve is a proxy. No claim of a new printable sleeve.
-        original = parts.pop("Sleeve")
-        parts["Front sleeve"] = original.intersect(block(-90, 0, -90, 180, 52, 180))
-        parts["Rear sleeve"] = original.intersect(
-            block(-90, 52, -90, 180, 70, 180)
-        ).translate((0, extra, 0))
-        parts = {k: v for k, v in parts.items() if not k.startswith("Screw board")}
-        parts.update(hat_study())
+    parts["Amp terminal"] = block(24.9, 69.4 + e.REAR_SHIFT, 4, 8, 10, 7)
     parts.update(dict(components()))
     pi = placed("pi").Solids()
     assert bounds(pi[1341])[:3] == [-31.4, 27.706, -30.04]
@@ -159,10 +95,20 @@ def assembly(mode):
     parts["Pi header"] = pi[1341]
     # All other Pi solids, including the ethernet jack
     parts.update({f"Pi {i}": s for i, s in enumerate(pi) if not 1341 <= i < 1382})
+    return parts
+
+
+def assembly(mode):
+    parts = reference_parts().copy()
+    if mode == "hat":
+        parts = {k: v for k, v in parts.items() if not k.startswith("Screw board")}
+        parts.update(hat_study())
+    elif mode != "standard":
+        raise ValueError(mode)
     # Bounding boxes of the illustrative USB moulding and its strain relief
     parts["USB male"] = block(-33.3, 25.34, 26.2, 18.3, 7, 14)
     parts["USB relief"] = tube((-16, 28.84, 36.2), 3, 6, e.X)
-    cable = list(route() if mode == "standard" else centre_route(extra))
+    cable = list(route())
     assert (
         abs(sum(math.dist(p, q) for p, q in itertools.pairwise(cable)) - 209.7) < 0.02
     )
@@ -231,7 +177,7 @@ def check(mode):
 if __name__ == "__main__":
     import sys
 
-    for mode in sys.argv[1:] or ["standard", "centred", "hat"]:
+    for mode in sys.argv[1:] or ["standard", "hat"]:
         result = check(mode)
         Path("audio-check-" + mode + ".json").write_text(
             json.dumps(result, indent=2) + "\n"

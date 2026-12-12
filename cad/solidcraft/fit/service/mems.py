@@ -3,6 +3,7 @@
 import json
 from itertools import combinations
 from pathlib import Path
+from depth import REAR_SHIFT
 import vendor
 from vendor import bounds
 from enclosure import OR, X, Y, Z, NZ, block, bolt, build, parts, put, ring, socket, tube
@@ -12,7 +13,7 @@ def microphone():
     vendor.FILES["mems"] = vendor.MEMS
     try:
         return (
-            vendor.source("mems").rotate(OR, X, 180).translate((-8.255, 75.3215, 45.85))
+            vendor.source("mems").rotate(OR, X, 180).translate((-8.255, 75.3215 + REAR_SHIFT, 45.85))
         )
     finally:
         del vendor.FILES["mems"]
@@ -62,7 +63,7 @@ def verify():
                 bounds=bounds(board),
                 interference=conflicts,
                 adapter=result,
-                port_xyz=[0, 67.5, 45.85],
+                port_xyz=[0, 67.5 + REAR_SHIFT, 45.85],
             ),
             indent=2,
         )

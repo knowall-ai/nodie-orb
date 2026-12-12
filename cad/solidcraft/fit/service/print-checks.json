@@ -12,37 +12,37 @@
   "Foot FL": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 4034.6
+    "volume_mm3": 4189.96
   },
   "Foot FR": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 4033.82
+    "volume_mm3": 4189.21
   },
   "Foot RL": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 3968.5
+    "volume_mm3": 3969.96
   },
   "Foot RR": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 3967.7
+    "volume_mm3": 3969.18
   },
   "Port cover": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 29006.3
+    "volume_mm3": 28128.47
   },
   "Sleeve": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 186698.94
+    "volume_mm3": 195075.04
   },
   "Speaker chamber": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 10687.38
+    "volume_mm3": 10328.54
   },
   "MEMS saddle": {
     "closed": true,
@@ -52,6 +52,6 @@
   "Audio hatch": {
     "closed": true,
     "solids": 1,
-    "volume_mm3": 45844.89
+    "volume_mm3": 45844.9
   }
 }

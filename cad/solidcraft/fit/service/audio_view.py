@@ -145,12 +145,12 @@ def offset(name):
             return (0, -166, 14)
         if name in ("Pi trunk", "GPIO socket", "GPIO fanout", "Disconnect Pi"):
             return (0, -22, 0)
-        return (0, 57, 0) if name in h else (0, 65, 0)
+        return (0, 57, 0)
     if name in ("Board", "Chip", "Ports", "Gold", "Pads") or name in cooler:
         return (0, -103, 14)
     if name in ("Pi trunk", "GPIO socket", "GPIO fanout", "Disconnect Pi"):
         return (0, -8, 0)
-    return (0, 55, 0)
+    return (0, 47, 0)
 
 
 cooler = set(load(base / "cooler.json"))
@@ -225,7 +225,7 @@ def labels():
 
     if with_hat:
         text(34, 41, "Nodie Orb   /   Audio and AI", 23)
-        text(790, 39, "EXPLODED FIT STUDY", 13, "#c3d0dd")
+        text(733, 39, "EXPLODED VIEW    •    AI HAT+ 2", 13, "#c3d0dd")
         for path in [
             "M152 308 L363 378",
             "M261 282 L325 302",

@@ -40,18 +40,18 @@
     ]
   ],
   "cooler_bore_measured_mm": 3.1,
-  "solid_tests": 13,
+  "solid_tests": 10,
   "intersections": [],
   "proposed_lead_gaps_mm": {
-    "Ethernet": 72.39,
-    "USB 3 pair": 72.309,
-    "USB 2 pair": 74.225
+    "Ethernet": 18.345,
+    "USB 3 pair": 30.567,
+    "USB 2 pair": 46.08
   },
   "trial_parts": {
     "Power test": {
       "closed": true,
       "solids": 1,
-      "volume_mm3": 1966.53
+      "volume_mm3": 1966.54
     },
     "Speaker test": {
       "closed": true,

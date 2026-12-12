@@ -27,7 +27,7 @@ orange, teal = "#db5408", "#086b64"
 fig = plt.figure(figsize=(14, 7.4), dpi=135, facecolor=paper)
 ax = fig.add_axes([0.018, 0.105, 0.682, 0.70])
 ax.set_aspect("equal")
-ax.set_xlim(-7, 121)
+ax.set_xlim(-7, 129)
 ax.set_ylim(-16, 78)
 ax.axis("off")
 
@@ -39,10 +39,10 @@ def caption(x, y, s, size=12, c=ink, w="normal"):
 def section(name, colour):
     _, vertices, faces = data["objects"][name]
     mesh = tm.Trimesh(vertices, faces)
-    seg = tm.intersections.mesh_plane(mesh, [1, 0, 0], [-24, 0, 0])[:, :, [1, 2]]
+    seg = tm.intersections.mesh_plane(mesh, [1, 0, 0], [0, 0, 0])[:, :, [1, 2]]
     for poly in polygonize(np.round(seg, 5)):
         point = poly.representative_point()
-        if mesh.contains([[-24, point.x, point.y]])[0]:
+        if mesh.contains([[0, point.x, point.y]])[0]:
             ax.fill(*poly.exterior.xy, facecolor=colour, edgecolor=ink, lw=0.8)
 
 
@@ -82,7 +82,7 @@ assert abs(plug[:, 2].min() - socket[5]) < 1e-4
 profile([*plug.min(0), *plug.max(0)], "#303f4b")
 wire = np.array(data["wire"])
 assert np.allclose(wire[0], [-10, 28.84, 36.2] if preview else [-27.3, 28.84, 44.2])
-assert np.allclose(wire[-1], [-24, 73.5, -4])
+assert np.allclose(wire[-1], [0, 81.5, 0])
 yy, zz = wire[:, 1], wire[:, 2]
 for width, c in [(5, ink), (4.35, "#ff812e")]:
     # Use data units so the line shows the actual jacket diameter.
@@ -98,9 +98,9 @@ ax.plot([6, 25.7], [6, 6], lw=1, color=teal)
 for x, y, tx, ty, label in [
     (27, 22, 1, 22, "USB-C socket"),
     (26, 35, -3, 43, "90° plug" if preview else "Plug body"),
-    (44, 30 if preview else 58, 54, 49, "Ø5 mm lead"),
-    (80, 0, 68, 21, "Panel socket"),
-    (93, 12, 97, 36, "Rear hatch"),
+    (44, 32 if preview else 58, 54, 49, "Ø5 mm lead"),
+    (88, 4, 70, 21, "Panel socket"),
+    (101, 12, 103, 36, "Rear hatch"),
 ]:
     ax.annotate(
         label,
@@ -113,17 +113,17 @@ for x, y, tx, ty, label in [
         arrowprops={"arrowstyle": "-", "color": grey, "shrinkA": 3, "shrinkB": 1},
     )
 # Disconnected supply, shown clear of the mating face.
-ax.add_patch(Rectangle((99, -5.4), 6.8, 2.8, fc="#a8b7c0", ec=ink))
-ax.add_patch(Rectangle((105.8, -7.7), 12, 7.4, fc="#303f4b"))
-ax.plot([118, 121], [-4, -4], lw=9, color=ink)
-ax.text(107, 3.5, "27 W PSU", color=orange, fontsize=10, ha="center", weight="bold")
+ax.add_patch(Rectangle((107, -1.4), 6.8, 2.8, fc="#a8b7c0", ec=ink))
+ax.add_patch(Rectangle((113.8, -3.7), 12, 7.4, fc="#303f4b"))
+ax.plot([126, 129], [0, 0], lw=9, color=ink)
+ax.text(116, 7.5, "27 W PSU", color=orange, fontsize=10, ha="center", weight="bold")
 ax.annotate(
     "",
-    (96.6 if preview else 95, -4),
-    (99, -4),
+    (104.6, 0),
+    (107, 0),
     arrowprops={"arrowstyle": "-|>", "color": orange, "shrinkA": 0, "shrinkB": 0},
 )
-for x, y, n in [(81, -4, 1), (28.85, 27, 2), (112, -4, 3)]:
+for x, y, n in [(89, 0, 1), (28.85, 27, 2), (120, 0, 3)]:
     ax.scatter(x, y, c=ink, s=335, edgecolors="white", linewidths=1.3, zorder=5)
     ax.text(
         x,

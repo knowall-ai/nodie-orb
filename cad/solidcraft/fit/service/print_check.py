@@ -121,7 +121,7 @@ if __name__ == "__main__":
         for job in jobs[:3]:
             assert volume(job) == 0, job.name
         socket_seats(jobs[0], 124, 120)
-        socket_seats(jobs[2], 101, 101)
+        socket_seats(jobs[2], 125, 105)
         rim(jobs[2])
         duct(jobs[3])
         print(f"Sleeve support estimate {volume(jobs[3]) * 1.27:.2f} g")

@@ -30,27 +30,13 @@ def common(a, b):
 
 def reserves():
     put("Cooler space", block(-37.75, 30.6, -24.25, 63.5, 13.7, 42.5), "cooler")
-    put("Amp terminal", block(24.9, 69.4, 4, 8, 10, 7), "amp")
+    put("Amp terminal", block(24.9, 69.4 + REAR_SHIFT, 4, 8, 10, 7), "amp")
     put("USB power plug", block(-33.3, 25.34, 26.2, 12, 7, 18), "lead")
 
 
 def cable():
-    # Arc tangent to a 5 mm lead. Sample every <0.25 mm.
-    x, y, z = -27.3, 28.84, 44.2
-    r = math.hypot(3.3, 30) / 2
-    for i in range(201):
-        t = i * math.pi / 200
-        f = (1 - math.cos(t)) / 2
-        yield (x + 3.3 * f, y + 30 * f, z + r * math.sin(t))
-    bend = 14
-    tangent = USB_Z + bend
-    for i in range(1, 161):
-        yield (USB_X, 58.84, z + (tangent - z) * i / 160)
-    for i in range(1, 101):
-        t = i * math.pi / 200
-        yield (USB_X, 58.84 + bend * (1 - math.cos(t)), tangent - bend * math.sin(t))
-    for i in range(1, 6):
-        yield (USB_X, 58.84 + bend + (USB_END - 58.84 - bend) * i / 5, USB_Z)
+    from preview_lead import route
+    yield from route()
 
 
 def check():
@@ -114,14 +100,14 @@ def check():
             probe(k, parts[k], n, sv[j])
         print(n, len(pairs), flush=True)
     # Swept clearance for the rigid parts moving through the rear shell.
-    # All points at y below 90.5 must fit through R51 and miss the four bosses.
+    # All points at y below 98.5 must fit through R51 and miss the four bosses.
     maxr = 0
     for k, v in parts.items():
         if groups[k] not in ("rear", "amp", "speaker", "cable", "mic"):
             continue
         mesh, _ = v.tessellate(0.05, 0.15)
         for x, y, z in mesh:
-            if y >= 90.5 - 1e-4:
+            if y >= 90.5 + REAR_SHIFT - 1e-4:
                 continue
             maxr = max(maxr, math.hypot(x, z))
     report["max_rear_radius"] = round(maxr, 3)

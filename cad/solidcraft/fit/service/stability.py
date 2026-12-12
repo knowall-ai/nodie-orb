@@ -13,29 +13,29 @@ TILT = radians(CHECK["screen_back_tilt_deg"])
 FLOOR = CONTACTS["Foot FL"]["centre_mm"][2]
 
 # Assumed socket mouth is 2 mm proud of the hatch surface.
-USB_MOUTH = (-24, 96.5, -4)
+USB_MOUTH = (0, 104.5, 0)
 
 # Mass (g), x, y, z in mm in the untilted screen frame. Update after weighing.
 PARTS = {
     "fascia": (41.53, -0.01, 5.42, 0.01),
     "clamp": (23.95, 0.46, 17.39, 0.1),
-    "cover": (13.71, 62.18, 35.37, -1.68),
-    "sleeve": (154.50, -2.79, 56.10, -2.31),
-    "hatch": (42.33, 0.49, 84.71, -5.07),
-    "cup": (12.11, 0, 66.98, -21.81),
-    "saddle": (1.58, 0, 62.95, 38.19),
-    "front feet": (7.16, 0, 25.4, -68.94),
-    "rear feet": (7.01, 0, 76.86, -64.48),
-    "foot inserts": (1.08, 0, 50.57, -63.67),
-    "foot screws": (3.55, 0, 51, -69.2),
+    "cover": (13.43, 61.87, 35.31, -1.51),
+    "sleeve": (165.14, -1.59, 64.48, -3.4),
+    "hatch": (42.33, 0.28, 94.06, -2.2),
+    "cup": (11.79, -0.06, 75.95, -21.12),
+    "saddle": (1.58, 0.0, 70.92, 38.07),
+    "front feet": (7.5, 0.03, 25.71, -70.05),
+    "rear feet": (7.01, 0.02, 84.71, -65.1),
+    "foot inserts": (1.08, 0, 54.57, -63.67),
+    "foot screws": (3.55, 0, 55, -69.2),
     "inserts and spacers": (11.15, -3.77, 37.88, -0.79),
     "screws": (20.61, 0.19, 40.07, 1.09),
-    "speaker": (27.3, 0, 67, -26),
+    "speaker": (27.3, 0, 75, -26),
     "display": (135, 0, 5, 0),
     "Pi": (46, 13, 30, -3),
     "cooler": (23, -6, 36, -3),
-    "mic and amp": (5, 15, 73, 16),
-    "wiring and USB": (25, -15, 55, 16),
+    "mic and amp": (5, 15, 81, 16),
+    "wiring and USB": (25, -8, 59, 16),
     "seals": (4, 0, 39, -15),
 }
 
@@ -99,9 +99,9 @@ def assess(mass, com, radius_fraction):
 def exterior():
     """Undo export.py print rotations. Feet are already in desk coordinates."""
     for name, restore in (
-        ("Sleeve-access", lambda x, y, z: desk(x, 94 - z, y)),
+        ("Sleeve-access", lambda x, y, z: desk(x, 102 - z, y)),
         ("Fascia", lambda x, y, z: desk(x, z - 1.8, -y)),
-        ("Audio-hatch", lambda x, y, z: desk(x, 94.5 - z, y)),
+        ("Audio-hatch", lambda x, y, z: desk(x, 102.5 - z, y)),
         ("Port-cover", lambda x, y, z: desk(z + 54.5, y, -x)),
         *((name.replace(" ", "-"), lambda x, y, z: (x, y, z)) for name in CONTACTS),
     ):

@@ -1,6 +1,8 @@
 # Building Nodie B
 
-Use the [assembly instructions](cad/solidcraft/fit/service/README.md) for the enclosure with a removable side cover, [four keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet).
+Use the [assembly instructions](cad/solidcraft/fit/service/README.md) for the common enclosure with a removable side cover and [four keyed feet](cad/solidcraft/fit/service/README.md#fit-the-four-feet).
+
+The Pi 5 alone and the [optional AI HAT+ 2](cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) use the same printed parts. Choose the mounting screws and spacers for your board stack before assembly.
 
 1. Check the [parts list](BOM.md) and [bench-test the display and audio](INSTALLATION.md).
 2. Print [plate 00](print/MK3S/README.md) and [test the inserts, cable and speaker](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first).

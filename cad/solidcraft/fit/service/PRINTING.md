@@ -37,8 +37,8 @@ The [hatch](print/Audio-hatch.stl) prints as one piece. Two ribs flare at 60° f
 | Blocker | Size X × Y × Z | Centre X, Y, Z |
 |---|---|---|
 | Speaker passage | 37.8 × 29.5 × 40.1 | 125.05, 45.75, 24.85 |
-| Foot FL sockets | 16 × 10.4 × 15.8 | 89.05, 39.06, 68.11 |
-| Foot FR sockets | 16 × 10.4 × 15.8 | 161.05, 39.06, 68.11 |
+| Foot FL sockets | 16 × 10.4 × 15.8 | 89.05, 38.36, 76.11 |
+| Foot FR sockets | 16 × 10.4 × 15.8 | 161.05, 38.36, 76.11 |
 | Foot RL sockets | 16 × 10.4 × 15.8 | 93.05, 43.41, 18.30 |
 | Foot RR sockets | 16 × 10.4 × 15.8 | 157.05, 43.41, 18.30 |
 
@@ -48,4 +48,4 @@ Remove the brim from the mating rim. Clear all 61 grille bores, the mic inlet an
 
 ## Support profile
 
-The [snug settings](supports.ini) use a 35° threshold, 6 mm spacing, no sheath, two interface layers at 0.25 mm spacing and a 0.20 mm top gap. Review the sleeve window, bosses and grille in preview. The side mounting pads grow from 60° ramps. The sleeve is 81.52 mm high on the print bed. If the opening bridges poorly, test a denser interface locally. All four feet print in PETG-CF. Check for first-layer spread around the sole markings.
+The [snug settings](supports.ini) use a 35° threshold, 6 mm spacing, no sheath, two interface layers at 0.25 mm spacing and a 0.20 mm top gap. Review the sleeve window, bosses and grille in preview. The side mounting pads grow from 60° ramps. The sleeve is 89.52 mm high on the print bed. If the opening bridges poorly, test a denser interface locally. All four feet print in PETG-CF. Check for first-layer spread around the sole markings.

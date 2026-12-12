@@ -457,7 +457,7 @@ if args.cooler:
 if args.socket:
     bpy.context.view_layer.update()
     port = bpy.data.objects["USB socket rim"]
-    target = port.matrix_world @ Vector((-0.24, 0.945, -0.04))
+    target = port.matrix_world @ Vector((0, 1.025, 0))
     if args.slots:
         for ob in bpy.data.objects:
             if ob.name.startswith(("Screw entry ", "Thread ", "USB socket ")):
