@@ -17,7 +17,7 @@ Use local supports around the port window and interior ledges. The main areas to
 
 | Part | Bed face and support plan |
 |---|---|
-| Sleeve-access | Rear annulus down. Use [snug supports](supports.ini) and 3 mm brim. Check the front internal pads, both sides of the duct and the long USB/Ethernet opening. Avoid trapped material in the grille and screw holes. |
+| Sleeve-access | Rear annulus down. Use [snug supports](supports.ini) and 3 mm brim. Check the front internal pads and the long USB/Ethernet opening. Keep supports out of the shared duct, grille and screw holes. |
 | Audio hatch | Flat exterior down on a clean plate with the desired texture. Use snug supports under the projecting features, especially the horizontal speaker posts. Check the vent slots, shelf and microphone cradle. Inspect the Ø6.6 mm screw recesses for first-layer spread or sag. Test the 0.8 mm depth on the socket sample first. A side-on test produced poor adhesion and collapsing overhang warnings. |
 | Fascia and clamp | Flat front faces down. Start without supports. Inspect the small reliefs and horizontal insert pilots. Keep the gasket lands flat. |
 | Speaker chamber | Place the cup roof on the bed with the opening facing up. |
@@ -25,6 +25,8 @@ Use local supports around the port window and interior ledges. The main areas to
 | Port cover | Flat inner face on the plate. Clear the two screw holes and keep the curved face up. Print with the clamp on plate 02. |
 | TPU feet | Flat soles down. Start with a 4 mm brim. This cleared the front feet's adhesion warnings in the test slice. Test the barb underside and curved shoulder on a single print before committing to the set. |
 | Test pieces | Coupon and socket trial flat. Check under the speaker posts on the speaker trial. Use the same insert and extrusion settings as the final parts. |
+
+**Plate 04 includes a local support blocker** named `Speaker passage`. Open the 3MF as a PrusaSlicer project to retain it. The blocker controls support placement only. If slicing the STL independently, add a blocker over the duct and grille. In the saved print orientation its size is 37.8 × 29.5 × 42.1 mm, centred at bed X125.05, Y45.75, Z23.85 mm. Confirm the preview shows the open duct and the curved grille without internal scaffolding. Check the slope for sag on a trial print.
 
 Remove the brim from the mating rim. Clear all 61 grille bores, the mic inlet and insert pilots. The rear flat sits directly on the desk. Inspect its finish along with both TPU soles before installing electronics. Check the nearest grille outlet stays clear when loaded.
 

@@ -6,14 +6,14 @@ from pathlib import Path
 import matplotlib
 import numpy as np
 import trimesh as tm
-from shapely.geometry import Point, box
+from shapely.geometry import box
 from shapely.ops import polygonize, unary_union
 
-from enclosure import GRILLE_RADIUS, grille_centres
+from enclosure import GRILLE_ANGLE, THROAT_Z
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyBboxPatch, PathPatch
+from matplotlib.patches import PathPatch
 from matplotlib.path import Path as MPath
 from shapely.geometry.polygon import orient
 
@@ -78,34 +78,30 @@ def patch(ax, p, c, edge="none", lw=0.65):
 
 
 text(0.04, 0.782, "01    Front section through the clamp", 13, "bold")
-text(0.606, 0.782, "02    Bore centres at the duct outlet", 13, "bold")
+text(0.606, 0.782, "02    Side section through the grille", 13, "bold")
 ax = axes([0.02, 0.162, 0.555, 0.564], (-35, 65), (-60, -6))
-ax.add_patch(
-    FancyBboxPatch(
-        (-15.97, -48.5),
-        31.94,
-        7.5,
-        boxstyle="round,pad=0",
-        facecolor="#daecf2",
-        edgecolor="none",
-    )
-)
+ax2 = axes([0.576, 0.162, 0.389, 0.564], (38, 98), (-77, -27))
+for panel in (ax, ax2):
+    panel.set_facecolor("#f6f7f8")
 
 
-def section(k, color):
+def section(k, color, side=False):
     m = mesh(k)
-    seg = tm.intersections.mesh_plane(m, [0, 1, 0], [0, 66.02, 0])[:, :, [0, 2]]
+    normal, origin, axes2d = (
+        ([1, 0, 0], [0.04, 0, 0], [1, 2])
+        if side
+        else ([0, 1, 0], [0, 66.02, 0], [0, 2])
+    )
+    seg = tm.intersections.mesh_plane(m, normal, origin)[:, :, axes2d]
     polys = list(polygonize(np.round(seg, 5)))
     if not polys:
         return
-    xyz = np.array(
-        [[p.representative_point().x, 66.02, p.representative_point().y] for p in polys]
-    )
+    xyz = np.tile(origin, (len(polys), 1))
+    xyz[:, axes2d] = [p.representative_point().coords[0] for p in polys]
     shape = unary_union([p for p, t in zip(polys, m.contains(xyz)) if t])
-    print(k, shape.area)
-    if k == "Sleeve":
+    if k == "Sleeve" and not side:
         shape = shape.intersection(box(-25, -60, 25, -42))
-    patch(ax, shape, color, ink)
+    patch(ax2 if side else ax, shape, color, ink)
 
 
 for k, c in [
@@ -119,6 +115,7 @@ for k, c in [
     ("Chamber gasket", "#fa9c47"),
 ]:
     section(k, c)
+    section(k, c, side=True)
 for k in o:
     if k.startswith(("Screw bridge", "Insert bridge")):
         section(k, "#f7c569" if k.startswith("Insert") else "#e6edf4")
@@ -149,23 +146,35 @@ for x in [-10, 0, 10]:
 ax.text(
     0, -30, "3968", ha="center", va="center", color="white", weight="bold", fontsize=11
 )
-ax2 = axes([0.60, 0.16, 0.357, 0.56], (-22, 22), (-19, 19))
-ax2.add_patch(Circle((0, 0), 16, ec=blue, fc="#dfebf0", lw=1.2))
-g = [(x, y - 67) for x, y in grille_centres()]
-for x, y in g:
-    p = Point(x, y).buffer(GRILLE_RADIUS, quad_segs=60)
-    patch(ax2, p, green)
-    patch(ax2, p, "none", ink, 0.6)
+# Follow the centreline and two parallel paths inside the common cavity.
+for y in (58, 67, 76):
+    end = THROAT_Z - (14 if y == 58 else 11 if y == 67 else 8)
+    ax2.plot([y, y], [-43, THROAT_Z], color=blue, lw=1.8)
+    ax2.annotate(
+        "",
+        xy=(y + (THROAT_Z - end) * np.tan(GRILLE_ANGLE), end),
+        xytext=(y, THROAT_Z),
+        arrowprops={"arrowstyle": "->", "color": blue, "lw": 1.8, "shrinkA": 0},
+    )
+ax2.annotate(
+    "2 mm grille",
+    xy=(75.9, -65),
+    xytext=(88, -73),
+    ha="center",
+    fontsize=10.5,
+    color=ink,
+    arrowprops={"arrowstyle": "-", "color": muted, "lw": 0.9},
+)
 text(0.04, 0.115, "The rim rests on foam around a 34 mm opening.", 11, "bold")
 text(
     0.04,
     0.069,
-    "The new cup clamps the magnet and seals against the shelf.",
+    "The cup holds the driver against the gasket and seals the back.",
     10.5,
     c=muted,
 )
-text(0.606, 0.115, "61 outlets, 1.22 mm minimum desk gap.", 11, "bold", green)
-text(0.606, 0.069, "Ø2.2 mm bores point 31° back from vertical.", 10.5, c=muted)
+text(0.606, 0.115, "One passage feeds all 61 outlets.", 11, "bold", green)
+text(0.606, 0.069, "Ø2.2 mm holes pass through the curved grille only.", 10.5, c=muted)
 fig.savefig(
     Path(__file__).resolve().parents[4] / "renders" / "Nodie-B-speaker-section.png"
 )

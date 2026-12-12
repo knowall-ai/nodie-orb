@@ -10,23 +10,25 @@ from OCP.BRepAdaptor import BRepAdaptor_Surface
 
 from check import common
 from enclosure import (
+    CUP_INNER,
+    CUP_OUTER,
     DESK_Z,
     DOME_R,
     DOME_Y,
+    DUCT_RADIUS,
     FLAT_R,
-    OUTLET,
     GRILLE_ANGLE,
-    THROAT_Z,
-    grille_bore,
-    CUP_INNER,
-    CUP_OUTER,
     GRILLE_RADIUS,
+    GRILLE_SKIN,
+    OUTLET,
     POST_X,
     POST_Y,
+    THROAT_Z,
     TILT,
     WIRE_R,
     WIRE_XY,
     Z,
+    grille_bore,
     grille_centres,
     pitch,
     ring,
@@ -52,20 +54,35 @@ def verify(edition):
     axes = [
         a
         for r, a, b in cylinders(sleeve)
-        if abs(r - GRILLE_RADIUS) < 0.001 and abs((a - b).dot(axis)) > 2
+        if abs(r - GRILLE_RADIUS) < 0.001 and abs((a - b).dot(axis)) > 1
     ]
+    assert len(axes) == len(centres)
     lengths = []
     for x, y in centres:
         c = cq.Vector(x, y, THROAT_Z)
         assert min((c - a).cross(axis).Length for a in axes) < 0.01
-        # Exit is on the spherical rear wall. Measure along each bore axis
-        # from the floor of the common sound passage to the outer skin.
+        # The curved grille is bounded by two concentric spherical faces.
         radial = c - cq.Vector(0, DOME_Y, 0)
         d = radial.dot(axis)
-        length = math.sqrt(d**2 + DOME_R**2 - radial.dot(radial)) - d
-        exit_point = c + axis * length
-        assert 41 < exit_point.y < 94
-        lengths.append(length)
+        offset2 = radial.dot(radial) - d**2
+        lengths.append(
+            math.sqrt(DOME_R**2 - offset2)
+            - math.sqrt((DOME_R - GRILLE_SKIN) ** 2 - offset2)
+        )
+    assert min(lengths) >= GRILLE_SKIN - 1e-4 and max(lengths) < 2.3
+    # Probe the full shared air volume and a continuous guard band on the
+    # outside of the passage, from the gasket seat to the inside of the skin.
+    skin = cq.Solid.makeSphere(DOME_R - GRILLE_SKIN, (0, DOME_Y, 0), angleDegrees1=-90)
+
+    def passage(r):
+        section = cq.Wire.makeCircle(r, (0, 67, THROAT_Z), Z)
+        body = cq.Solid.extrudeLinear(section, [], axis * 34).intersect(skin)
+        neck = tube((0, 67, THROAT_Z), r, -46.25 - THROAT_Z, Z)
+        return neck.fuse(body)
+
+    air = passage(DUCT_RADIUS - 0.01)
+    assert common(air, sleeve) < 1e-4
+    covers(sleeve, passage(DUCT_RADIUS + 1.5).cut(passage(DUCT_RADIUS + 0.01)))
     web = (
         min(
             math.hypot(x - u, (y - v) * math.cos(GRILLE_ANGLE))
@@ -74,7 +91,7 @@ def verify(edition):
         - 2 * GRILLE_RADIUS
     )
     throat = min(
-        16 - math.dist(p, (0, 67)) - GRILLE_RADIUS / math.cos(GRILLE_ANGLE)
+        DUCT_RADIUS - math.dist(p, (0, 67)) - GRILLE_RADIUS / math.cos(GRILLE_ANGLE)
         for p in centres
     )
     assert web > 0.7 and throat > 0.15
@@ -108,16 +125,17 @@ def verify(edition):
         if k == "Sleeve":
             assert abs(sole.Area() - math.pi * FLAT_R**2) < 0.001
             assert len(sole.Edges()) == 1 and sole.Edges()[0].geomType() == "CIRCLE"
-        contacts[k] = dict(
-            width_mm=round(bb.xlen, 2),
-            depth_mm=round(bb.ylen, 2),
-            area_mm2=round(sole.Area(), 2),
-            centre_mm=[round(q, 2) for q in sole.Center().toTuple()],
-        )
+        contacts[k] = {
+            "width_mm": round(bb.xlen, 2),
+            "depth_mm": round(bb.ylen, 2),
+            "area_mm2": round(sole.Area(), 2),
+            "centre_mm": [round(q, 2) for q in sole.Center().toTuple()],
+        }
     # Sample the outer edge of each bore at the actual exterior in the STEP.
     # All exits lie on the revolved skin. Check their lowest points by
     # sampling the trimmed curved faces for desk clearance.
     rims = []
+    centre = cq.Vector(0, DOME_Y, 0)
     for face in sleeve.Faces():
         if face.geomType() != "CYLINDER":
             continue
@@ -129,6 +147,10 @@ def verify(edition):
         ):
             continue
         if face.Center().z < -51:
+            # Each trimmed hole must run between the actual STEP skin faces.
+            radii = [(v.Center() - centre).Length for v in face.Vertices()]
+            assert abs(min(radii) - (DOME_R - GRILLE_SKIN)) < 0.001, radii
+            assert abs(max(radii) - DOME_R) < 0.001, radii
             rims.append(
                 min(v.z for v in pitch(face).tessellate(0.01, 0.08)[0]) - DESK_Z
             )
@@ -169,6 +191,10 @@ def verify(edition):
         wire = tube((WIRE_XY[0] + dx, WIRE_XY[1], -15), 0.75, 6, Z)
         assert common(wire, cup) < 1e-5
     return {
+        "shared_inlet_mm": DUCT_RADIUS * 2,
+        "common_passage_clear": True,
+        "continuous_side_band_checked_mm": 1.5,
+        "radial_grille_thickness_mm": GRILLE_SKIN,
         "through_bores": len(centres),
         "bore_axis_length_range_mm": [round(f(lengths), 3) for f in (min, max)],
         "hole_diameter_mm": GRILLE_RADIUS * 2,

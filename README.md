@@ -17,7 +17,7 @@ The 140 mm face leans back **5°**. Two removable TPU feet sit 72 mm apart at th
 
 [Parts and suppliers](BOM.md) · [Assembly](cad/solidcraft/fit/service/README.md) · [STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [SolidCraft](cad/solidcraft/fit/service/Nodie-B-access.sc) · [MK3S+ projects and SD files](print/MK3S/README.md)
 
-**Digital prototype.** Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the real cable, inserts, speaker and seals. Verify cooling, sound, stability and grip on a physical build.
+**Digital prototype.** Start with the [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first). Check the real cable, inserts, speaker and seals. Verify cooling, sound and grip on a physical build. See the [stability estimates and cable pull check](cad/solidcraft/fit/service/STABILITY.md#pulling-the-usb-c-cable).
 
 <p align="center">
   <a href="renders/Nodie-access-B-studio.png"><img src="renders/Nodie-access-B-studio.png" width="560" alt="Assembled Nodie with orange voice ring and curved side cover"></a>
@@ -49,7 +49,7 @@ Plug the power supply into the **rear USB-C socket**. Two recessed #4-40 screws 
 
 ### Speaker and microphone
 
-The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. A short Ø32 mm passage feeds 61 angled channels through the underside. The circular grille is part of the sleeve.
+The Adafruit 6049 I²S microphone leaves all four USB-A ports available. A [removable chamber](cad/solidcraft/fit/service/README.md#speaker-and-microphone) holds the speaker and seals its back. One shared passage runs from a Ø32 mm inlet to the 2 mm curved grille. All 61 holes pass through the grille itself. The passage and grille print with the sleeve.
 
 [![Speaker section and circular grille](renders/Nodie-B-speaker-section.png)](renders/Nodie-B-speaker-section.png)
 

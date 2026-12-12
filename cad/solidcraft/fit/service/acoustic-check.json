@@ -1,9 +1,13 @@
 {
   "access": {
+    "shared_inlet_mm": 32,
+    "common_passage_clear": true,
+    "continuous_side_band_checked_mm": 1.5,
+    "radial_grille_thickness_mm": 2.0,
     "through_bores": 61,
     "bore_axis_length_range_mm": [
-      12.279,
-      25.701
+      2.0,
+      2.104
     ],
     "hole_diameter_mm": 2.2,
     "open_area_mm2": 231.88,

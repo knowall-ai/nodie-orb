@@ -1,12 +1,13 @@
 """Mechanical B revision. All dimensions in mm, screen normal points towards -Y."""
 
 import math
-import cadquery as cq
-from pathlib import Path
 import sys
+from pathlib import Path
+
+import cadquery as cq
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pose import TILT, PIVOT, screen
+from pose import PIVOT, TILT, screen
 
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 NY, NZ = (0, -1, 0), (0, 0, -1)
@@ -128,6 +129,8 @@ GRILLE_RADIUS = 1.1
 GRILLE_ANGLE = math.radians(36)
 OUTLET = (0, math.sin(GRILLE_ANGLE), -math.cos(GRILLE_ANGLE))
 THROAT_Z = -48.5
+DUCT_RADIUS = 16
+GRILLE_SKIN = 2.0  # Radial thickness of the perforated dome, in mm.
 CUP_OUTER = 22.2
 CUP_INNER = 20.6
 POST_X = 25.9
@@ -155,10 +158,21 @@ def grille_centres():
             yield radius * math.sin(a), 67 + radius * math.cos(a)
 
 
-def grille_bore(x, y, length=35):
-    # The circular inlet pattern feeds parallel outlets aimed clear of the flat.
-    p = (x, y, THROAT_Z)
-    return tube(delta(p, OUTLET, -1.6), GRILLE_RADIUS, length, OUTLET)
+def sound_passage():
+    # Continue the round inlet rearwards as a single oblique passage. Stop at
+    # a concentric sphere so the curved grille keeps a uniform wall thickness.
+    inlet = tube((0, 67, -46), DUCT_RADIUS, -46 - THROAT_Z, NZ)
+    profile = cq.Wire.makeCircle(DUCT_RADIUS, (0, 67, THROAT_Z), Z)
+    bend = cq.Solid.extrudeLinear(profile, [], cq.Vector(OUTLET) * 34)
+    inside = cq.Solid.makeSphere(
+        DOME_R - GRILLE_SKIN, (0, DOME_Y, 0), angleDegrees1=-90
+    )
+    return inlet.fuse(bend.intersect(inside))
+
+
+def grille_bore(x, y):
+    # Start well inside the common passage, clear of the gasket seat.
+    return tube(delta((x, y, THROAT_Z), OUTLET, 5), GRILLE_RADIUS, 30, OUTLET)
 
 
 def shell():
@@ -192,8 +206,7 @@ def shell():
         wall = socket(wall, "hatch " + str(i), (x, 90.5, z), NY, 3, "case", 7)
     # Duct mouths terminate below the sliding rear assembly.
     duct = block(-19, 49, -73, 38, 40.8, 26.75).intersect(exterior)
-    duct = duct.cut(tube((0, 67, -46), 16, -46 - THROAT_Z, NZ))
-    wall = wall.fuse(duct).clean().cut(below)
+    wall = wall.fuse(duct).clean().cut(below, sound_passage())
     holes = [grille_bore(x, y) for x, y in grille_centres()]
     wall = wall.cut(*holes)
     mic = tube((0, 67, 47.8), 6.5, 23, Z).intersect(exterior)

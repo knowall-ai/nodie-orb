@@ -164,7 +164,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         if profile or (
             args.cutaway and group in ("front", "lock", "case", "rear", "cover")
         ):
-            plane, direction = (4, -1) if profile else (-16, 1)
+            plane, direction = (4, -1) if profile else (-8, 1)
             distances = [(point[0] - plane) * direction for point in v]
             if max(distances) <= 0:
                 continue

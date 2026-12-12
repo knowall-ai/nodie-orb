@@ -2,7 +2,7 @@
 
 These plates build the [enclosure with removable side cover and Adafruit 6049 microphone](../../cad/solidcraft/fit/service/ACCESS.md). The case uses Prusament PETG Carbon Fiber, matching the FOSSA ATM backbox and door. The two front feet use flexible TPU. The small rear flat prints as part of the sleeve.
 
-**Use the new parts together.** Plates 00 and 03 now use recessed screws on fixed 25 mm centres. Replace older slotted versions of both files. Test the socket sample before printing the full hatch.
+**Use the latest plate 04 and `04-SHELL.gcode` for the shared sound passage.** Keep the [local support blocker](../../cad/solidcraft/fit/service/PRINTING.md#part-orientation-and-finish) when re-slicing. Plates 00 and 03 use recessed USB-C screws on fixed 25 mm centres. Test the socket sample before printing the full hatch.
 
 **Check the printer first.** These G-code files assume an Original Prusa i3 MK3S+ with a **0.4 mm hardened nozzle** and 1.75 mm Prusament PETG Carbon Fiber. Check the fitted nozzle and use a textured or satin sheet as described in [Prusa’s material guide](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/). If your setup differs, open the 3MF as a project and slice it with your own settings.
 
@@ -21,8 +21,8 @@ These plates build the [enclosure with removable side cover and Adafruit 6049 mi
 | [01 · Fascia](01-Fascia.3mf) | `01-FACE.gcode` | None | 2 h 31 m | 36.78 g |
 | [02 · Clamp and port cover](02-Clamp.3mf) | `02-CLAMP.gcode` | None | 2 h 43 m | 37.75 g |
 | [03 · Audio hatch](03-Audio-hatch.3mf) | `03-HATCH.gcode` | Snug supports | 3 h 10 m | 38.56 g |
-| [04 · Sleeve with rear flat](04-Ported-sleeve.3mf) | `04-SHELL.gcode` | Snug supports, 3 mm brim | 13 h 33 m | 165.49 g |
-| **Five rigid plates** | | | **24 h 07 m** | **304.19 g** |
+| [04 · Sleeve with shared sound passage](04-Ported-sleeve.3mf) | `04-SHELL.gcode` | Snug supports, duct blocker, 3 mm brim | 11 h 15 m | 155.24 g |
+| **Five rigid plates** | | | **21 h 50 m** | **293.94 g** |
 | [05 · Two TPU feet](05-Feet-FLEX.3mf) | Slice for your spool | 4 mm brim | — | — |
 
 PrusaSlicer 2.9.4 estimated the totals before rounding individual times. The rigid plates use 0.20 mm layers, three perimeters and 15% grid infill. The nozzle and bed start at 260 °C and 85 °C, then run at 265 °C and 90 °C. The sleeve stands on the rear rim. Keep the saved orientations when re-slicing.
