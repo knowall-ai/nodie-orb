@@ -2,13 +2,13 @@
 
 Setting up the Raspberry Pi 5 so the orb boots straight into the Nodie web client, with the round
 display, audio, and optional camera working. For the **physical** build (printing & assembly) see
-**[BUILD.md](BUILD.md)**; for parts see **[BOM.md](BOM.md)**.
+**[the B assembly guide](cad/solidcraft/fit/service/README.md)**; for parts see **[BOM.md](BOM.md)**.
 
 > Assumes a Pi 5 with the 4″ DSI Round display, a speaker + mic (or a USB speakerphone), and —
 > optionally — a Pi Camera Module 3. The backend voice services already run on **Black Panther**.
 
 ## 1. Flash Raspberry Pi OS
-1. Install **Raspberry Pi OS (64-bit, Bookworm)** with Raspberry Pi Imager.
+1. Install **Raspberry Pi OS Desktop (64-bit, Trixie or Bookworm)** with Raspberry Pi Imager.
 2. In Imager's settings, preset: hostname `nodie-orb`, your user, Wi-Fi, locale, and enable SSH.
 3. Boot, then update:
    ```bash
@@ -16,33 +16,63 @@ display, audio, and optional camera working. For the **physical** build (printin
    sudo reboot
    ```
 
-## 2. Display — Waveshare 4″ DSI Round
-1. With the Pi powered off, connect the display's **DSI FFC** (via the **Pi 5 DSI cable**) and the
-   4 power/touch jumpers (5V, GND, SDA, SCL) to the 40-pin header.
-2. Add Waveshare's overlay for this panel to `/boot/firmware/config.txt` (follow Waveshare's
-   current Pi 5 wiki instructions for the 4inch DSI LCD (C)), then reboot.
-3. Confirm the round image shows and **touch** responds. Enable I2C if touch is dead:
-   ```bash
-   sudo raspi-config   # Interface Options → I2C → enable
-   ```
+## 2. Waveshare 4-DSI-TOUCH-C on Pi 5
 
-## 3. Audio
-**USB speakerphone (Route A):** plug in, then make it the default:
-```bash
-pactl list short sinks ; pactl list short sources   # find the device names
-# set defaults via raspi-config, wpctl, or ~/.asoundrc
-```
-**Discrete speaker + mic (Route B):** connect the speaker to the Picade Max USB Audio (or Audio Amp
-SHIM), plug in the USB sound card and USB mic, then set them as default sink/source as above.
+Power down and unplug the Pi before changing cables. Use the [Waveshare Pi 5 connection diagram](https://www.waveshare.com/wiki/4-DSI-TOUCH-C) to orient the 22-pin opposite-contact ribbon. Use CAM/DISP 1 for the example below. Connect the display power harness to 5 V and ground. Check the physical pin numbers first with `pinout`. Reserve separate supply connections for the amplifier and microphone.
 
-Test:
-```bash
-speaker-test -c2 -twav         # output
-arecord -d3 t.wav && aplay t.wav   # input
-alsamixer                      # levels, if quiet
+On a matching current image, check that the following settings appear once under the active section of `/boot/firmware/config.txt`. For CAM/DISP 0 append `,dsi0` to the panel line. Check the installed overlay files before editing.
+
+```ini
+dtoverlay=vc4-kms-v3d
+dtoverlay=vc4-kms-dsi-waveshare-panel-v2,4_0_inch_c
 ```
 
-## 4. Optional camera — Pi Camera Module 3
+Reboot and verify the full 720 × 720 image, touch position and backlight before fastening the display.
+
+## 3. Design B audio bench test
+
+Test while the electronics are accessible. The [access sleeve](cad/solidcraft/fit/service/ACCESS.md) uses Adafruit 3006 and 6049 so all four USB-A ports stay available. The original B uses the same amplifier and a separate USB microphone.
+
+Use [Adafruit’s amp wiring](https://learn.adafruit.com/adafruit-max98357-i2s-class-d-mono-amp/raspberry-pi-wiring), [mic wiring](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/raspberry-pi-wiring-test) and [6049 pin labels](https://learn.adafruit.com/adafruit-i2s-mems-microphone-breakout/pinouts). This is a proposed shared-clock harness. The two data signals must stay separate.
+
+| Pi 5 physical pin | Signal | Adafruit 3006 | Adafruit 6049 |
+|---|---|---|---|
+| 4 | 5 V | VIN | — |
+| 1 | 3.3 V | — | 3V |
+| 9 and 14 | Ground | GND to 9 | GND and SEL to 14 for left channel |
+| 12 | GPIO18 | BCLK | BCLK |
+| 35 | GPIO19 | LRCLK | LRCL / WS |
+| 38 | GPIO20 input | — | DOUT |
+| 40 | GPIO21 output | DIN | — |
+
+Use the other 5 V pin (2) and a ground such as 6 for the display, subject to its supplied harness. Keep the shared clock wires short and secure both branches. Connect the speaker across the two amplifier outputs. Keep both speaker leads separate from ground.
+
+For the 6049 route, start with the single overlay below as in Adafruit's microphone guide. Confirm it exists in the [Pi overlay list](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) and the installed image. This pairing still needs simultaneous playback and capture verification on the actual Pi.
+
+```ini
+dtoverlay=googlevoicehat-soundcard
+```
+
+For the USB mic route, omit the 6049 wiring. Use `dtoverlay=max98357a,no-sdmode` for the amplifier with the breakout's default SD configuration. Use only one I²S soundcard overlay. Reboot and inspect both ALSA lists with `aplay -l` and `arecord -l` (from `alsa-utils`). Check device numbers after each hardware change.
+
+Run [the audio check](scripts/audio_check.py) from the repository root. Replace the example numbers with the actual playback and capture card numbers. The live check emits two brief low-level tones while recording three seconds locally in memory. It saves no audio. Run it in a quiet space with the mic near the speaker.
+
+```sh
+python3 scripts/audio_check.py --self-test
+# Shared I²S card, example card 2
+python3 scripts/audio_check.py --playback plughw:2,0
+# Separate USB mic, example capture card 3
+python3 scripts/audio_check.py --playback plughw:2,0 --capture plughw:3,0
+```
+
+Expect both tones in order on at least one channel. A synthetic pass checks the detector only. A live pass checks the signal path, leaving acoustic feedback, gain, echo cancellation and continuous operation to be tested separately. If the soundcard is busy, close audio applications and check the selected device with `wpctl status`. If capture or playback is absent from the ALSA lists, resolve the driver issue before assembly.
+
+For the older speakerphone design A, choose the USB speakerphone in both ALSA lists. No I²S wiring is required.
+
+## 4. Optional camera — earlier concepts only
+
+The current B sleeve reserves the top port for the microphone. Skip this section for B.
+
 1. Power off; connect the camera to the Pi 5 **CSI** port using the **Pi 5 camera cable**
    (cameras ship with the older 15-pin cable — the Pi 5 needs the 22-pin one).
 2. Boot and verify:

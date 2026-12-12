@@ -1,0 +1,136 @@
+"""Test straight approach corridors and make inexpensive samples of the actual seats."""
+
+from itertools import combinations
+import json, math
+from pathlib import Path
+from OCP.BRepAdaptor import BRepAdaptor_Surface
+from enclosure import parts, build, X, OR, block, tube
+from check import common, overlap, reserves, cable
+from vendor import CACHE, bounds, placed
+from access import ported
+from export import write_stl
+from mems import populate
+
+
+def jigs():
+    hatch = parts["Audio hatch"]
+    # Leave the top of the port sample below the first vent.
+    power = hatch.intersect(block(-44, 90.5, -5, 40, 4, 17))
+    speaker = hatch.intersect(block(-29, 45, -46, 58, 45, 33))
+    shapes = {"Power test": power.rotate(OR, X, -90), "Speaker test": speaker}
+    tests = {k: write_stl(k, v.clean()) for k, v in shapes.items()}
+    assert all(t["closed"] and t["solids"] == 1 for t in tests.values())
+    return tests
+
+
+def verify():
+    build()
+    _, board = populate()
+    parts["Sleeve"] = ported(parts["Sleeve"])
+    tests = jigs()
+    reserves()
+    for key in ("USB microphone", "USB mic elbow", "Mic receptacle"):
+        del parts[key]
+    # The Pi drawing locates the HDMI ports from the board edge. The small
+    # supplier STEP omits those connector solids. Test outward from Z26.7.
+    paths = {
+        "Ethernet": block(49.6, 24, 5.75, 36, 21, 18),
+        "USB 3 pair": block(49.6, 24, -12.5, 36, 22, 17),
+        "USB 2 pair": block(49.6, 24, -30.5, 36, 22, 17),
+        "HDMI 0": block(-18.7, 24.5, 26.7, 12, 10, 57),
+        "HDMI 1": block(-5.3, 24.5, 26.7, 12, 10, 57),
+        "microSD": block(-83, 24.75, -8.95, 44.4, 1.5, 11.8),
+        "Button tool": tube((-83, 29.406, 6.6), 0.9, 44, X),
+    }
+    # Anchor corridors to the purchased component revisions.
+    pi = placed("pi")
+    solids = pi.Solids()
+    assert len(solids) == 2689
+    for idx, key in [(1601, "Ethernet"), (1339, "USB 3 pair"), (1340, "USB 2 pair")]:
+        b = bounds(solids[idx])
+        d = bounds(paths[key])
+        assert (
+            0 < d[0] - b[3] < 0.5
+            and d[1] < b[1] < b[4] < d[4]
+            and d[2] < b[2] < b[5] < d[5]
+        )
+    switch = bounds(solids[1875])
+    assert (
+        abs((switch[1] + switch[4]) / 2 - 29.406) < 0.01
+        and abs((switch[2] + switch[5]) / 2 - 6.6) < 0.01
+    )
+    slot = bounds(solids[2681])
+    assert abs((slot[2] + slot[5]) / 2 + 3.05) < 0.1
+    holes = set()
+    for f in solids[2688].Faces():
+        if f.geomType() == "CYLINDER":
+            surface = BRepAdaptor_Surface(f.wrapped).Cylinder()
+            if abs(surface.Radius() - 1.55) < 0.001:
+                x, y, z = surface.Location().Coord()
+                holes.add((round(x, 3), round(z, 3)))
+    assert holes == {(-35.0, 15.5), (23.0, -21.5)}
+    # 3 mm is a nominal post size from the Pi drawing. The exact plastic
+    # barbs and underside profile are not provided in the cooler drawing.
+    clips = {f"clip axis {x}": tube((x, 22, z), 1.5, 9) for x, z in holes}
+    parts["6049"] = board
+    parts.update({k: placed(k) for k in ["screen", "speaker", "amp"]})
+    static = {k: bounds(v) for k, v in parts.items()}
+    tests_run = 0
+    clashes = []
+    for k, s in {**paths, **clips}.items():
+        b = bounds(s)
+        for key, box in static.items():
+            if key == "Cooler space" and k in clips:
+                continue
+            if overlap(b, box):
+                tests_run += 1
+                vol = common(s, parts[key])
+                if vol > 1e-4:
+                    clashes.append([k, key, vol])
+    for a, b in combinations(paths, 2):
+        assert not overlap(bounds(paths[a]), bounds(paths[b]))
+    pi_boxes = json.loads((CACHE / "pi.json").read_text())
+    for port in paths.values():
+        b = bounds(port)
+        assert all(not overlap(b, p) for p in pi_boxes)
+    # Disjoint bounding boxes for the extra MEMS board and other vendor parts.
+    for k in [
+        "screen",
+        "amp",
+        "speaker",
+        "Cooler space",
+        "USB power plug",
+        "Amp terminal",
+    ]:
+        assert not overlap(static["6049"], static[k])
+    assert all(not overlap(static["6049"], p) for p in pi_boxes)
+
+    def gap(box):
+        return (
+            min(
+                math.sqrt(
+                    sum(max(box[i] - p[i], 0, p[i] - box[i + 3]) ** 2 for i in range(3))
+                )
+                for p in cable()
+            )
+            - 2.5
+        )
+
+    gaps = {k: round(gap(bounds(v)), 3) for k, v in paths.items()}
+    assert min(gaps.values()) > 0.25
+    print("clashes", clashes, flush=True)
+    assert not clashes
+    checks = dict(
+        approach_bounds_xyz_mm={k: bounds(s) for k, s in paths.items()},
+        cooler_hole_centres_xz_mm=sorted(holes),
+        cooler_bore_measured_mm=3.1,
+        solid_tests=tests_run,
+        intersections=clashes,
+        proposed_lead_gaps_mm=gaps,
+        trial_parts=tests,
+    )
+    Path("port-check.json").write_text(json.dumps(checks, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    verify()

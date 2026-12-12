@@ -29,7 +29,13 @@ parser.add_argument('--exploded', action='store_true', help="Separate B along it
 parser.add_argument('--underside', action='store_true', help="Tilt B for a rear underside inspection")
 parser.add_argument('--service',action='store_true',help='Mechanical B revision')
 parser.add_argument('--carrier',action='store_true',help='Audio carrier detail')
+parser.add_argument('--access', action='store_true', help='B with port openings and I2S mic')
 args = parser.parse_args()
+if args.access:
+    args.service = True
+    args.snapshots = args.snapshots or Path('/tmp/ndfit/access')
+    if args.angle is None:
+        args.angle = 118 if args.rear else -66
 if args.carrier:
     args.service=True
     args.angle=-34
@@ -71,7 +77,7 @@ if args.tripod:
     if args.power or args.exploded:
         suffix = '-power' if args.power else '-exploded'
 if args.service:
-    prefix = 'Nodie-service-'
+    prefix = 'Nodie-access-' if args.access else 'Nodie-service-'
     if args.carrier:suffix='-carrier'
 out = args.out or RENDERS / (prefix + args.view + suffix + '.png')
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -390,6 +396,10 @@ camera.data.type = 'ORTHO'
 camera.data.ortho_scale = 4.12 if pair else 2.17
 camera.location = (0,-24,.68) if args.rear else (0,-9,1.16)
 point_to(camera,(0,0,-.055))
+if args.access and not (args.carrier or args.underside or args.exploded):
+    camera.location = (0, -9, 2.95)
+    point_to(camera, (0, 0, -.04))
+    softbox('Ports', (.4, -3, .5), (0,0,0), (1.2,.82), 70, (.94,.97,1))
 if args.exploded:
     softbox("Sweep light", (0, 3.3, 1.2), (0,5.5,0), (8,2.8), 330, (.84,.92,1))
     softbox("Back plate", (4.3,-.4,2.8), (2.8,2,.2), (2,2), 162, (.95,.96,1))

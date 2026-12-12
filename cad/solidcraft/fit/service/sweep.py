@@ -7,9 +7,9 @@ from vendor import CACHE, FILES
 from itertools import combinations
 
 
-def sweep():
-    objects = json.loads((CACHE / "assembly.json").read_text())["objects"]
-    for k, (v, t) in json.loads((CACHE / "purchased.json").read_text()).items():
+def sweep(folder=CACHE, output="sweep-check.json"):
+    objects = json.loads((folder / "assembly.json").read_text())["objects"]
+    for k, (v, t) in json.loads((folder / "purchased.json").read_text()).items():
         if k in ("Voice ring", "Active pixels", "Progress arc"):
             continue
         objects[k] = [k if k in ("amp", "speaker") else "front", v, t]
@@ -69,7 +69,7 @@ def sweep():
                 checks[k] = round(float(radius), 3)
     print(issues)
     assert not issues
-    Path("sweep-check.json").write_text(
+    Path(output).write_text(
         json.dumps(
             dict(
                 projection_conflicts=issues,

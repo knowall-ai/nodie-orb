@@ -22,6 +22,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "Gold": brass,
         "Pads": metal,
         "amp": blue,
+        "6049": blue,
         "speaker": lip,
         "Sleeve": shell,
         "Clamp": grey,

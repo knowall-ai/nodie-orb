@@ -1,5 +1,7 @@
 # Design B · Serviceable prototype
 
+> **Need access with the case closed?** Use [B with external port openings and the 6049 microphone](ACCESS.md). Both variants share the [small power and speaker test prints](ACCESS.md#print-small-parts-first).
+
 [Parts and suppliers](../../../../BOM.md) · [Mechanical STEP](Nodie-B-service.step) · [SolidCraft](Nodie-B-service.sc) · [Individual STLs](print) · [Gasket patterns](gaskets.svg) · [Interactive parts guide](exploded.html)
 
 [![Exploded enclosure with front assembly, Pi, shell and removable audio module](../../../../renders/Nodie-service-B-exploded.png)](../../../../renders/Nodie-service-B-exploded.png)

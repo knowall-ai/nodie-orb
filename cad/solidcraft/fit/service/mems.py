@@ -5,11 +5,19 @@ from check import *
 from export import write_stl
 
 
-def alternate():
+def microphone():
     vendor.FILES["mems"] = vendor.MEMS
-    board = vendor.source("mems").rotate(OR, X, 180).translate((-8.255, 75.3215, 45.85))
+    try:
+        return (
+            vendor.source("mems").rotate(OR, X, 180).translate((-8.255, 75.3215, 45.85))
+        )
+    finally:
+        del vendor.FILES["mems"]
+
+
+def populate():
+    board = microphone()
     print("microphone bounds", bounds(board), flush=True)
-    build()
     for k in ("Mic keeper", "Mic shim", "Mic pad"):
         del parts[k]
     adapter = block(-16, 59.8, 33, 32, 3, 10).fuse(block(-8.6, 62, 34, 17.2, 5.6, 7.6))
@@ -23,6 +31,12 @@ def alternate():
         bolt("mems " + str(x), (x, 65.1615, 45.92), NZ, 2, 6, "mic")
     put("MEMS saddle", adapter, "mic")
     put("MEMS seal", ring((0, 67.5, 45.93), Z, 3.2, 2.3, 1.87), "mic")
+    return adapter, board
+
+
+def alternate():
+    build()
+    adapter, board = populate()
     addon = [k for k in parts if "mems" in k.lower()]
     subjects = {**parts, "6049": board}
     conflicts = []

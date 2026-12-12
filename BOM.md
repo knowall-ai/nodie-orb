@@ -2,6 +2,8 @@
 
 [Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-service-B-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-service.step) · [Print files](cad/solidcraft/fit/service/print)
 
+**For external port access** use the [access assembly](cad/solidcraft/fit/service/ACCESS.md), [ported sleeve](cad/solidcraft/fit/service/print/Sleeve-access.stl) and Adafruit 6049 microphone. The 6049 replaces the USB mic and extension. Check the [shared I²S wiring and bench test](INSTALLATION.md#3-design-b-audio-bench-test) before printing. Both versions use the [power and speaker fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first).
+
 ## Where to buy in the UK
 
 **Start with The Pi Hut for the Pi, display, cooler and supply.** Its [payment FAQ](https://thepihut.com/pages/faqs) lists Bitcoin. Buy the exact speaker, amp and microphone from Adafruit or a distributor. [The Pi Hut’s amp](https://thepihut.com/products/adafruit-i2s-3w-class-d-amplifier-breakout-max98357a) showed sold out when checked. I couldn't verify a single UK shop or Amazon basket covering every exact part. [Pimoroni](https://shop.pimoroni.com/pages/frequently-asked-questions) is another source for Pi hardware, though I couldn't confirm Bitcoin there.
