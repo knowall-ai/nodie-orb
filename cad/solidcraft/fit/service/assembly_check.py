@@ -33,8 +33,8 @@ stages = {
 }
 
 
-def check(edition):
-    asm = cq.Assembly.load(f"Nodie-B-{edition}.step")
+def check(edition, *, step=None):
+    asm = cq.Assembly.load(str(step) if step else f"Nodie-B-{edition}.step")
     parts = {name.split("/")[-1]: pitch(s.moved(loc), TILT) for s, name, loc, _ in asm}
     parts["Cooler space"] = block(-37.75, 30.6, -24.25, 63.5, 13.7, 42.5)
     parts["Amp terminal"] = block(24.9, 69.4 + REAR_SHIFT, 4, 8, 10, 7)

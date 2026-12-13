@@ -83,6 +83,7 @@ def socket(s, tag, p, d, m, group, hole=0):
     )
 
 
+FRONT_JOINT = 12.48  # The fascia and sleeve meet directly at this plane.
 RIM_RADIUS = 66.4
 RIM_TAB = 2.0
 RIM_SLOT = 2.35
@@ -91,21 +92,20 @@ SLOPE = math.tan(math.radians(60))
 
 
 def front():
-    # Shoulder pilots the sleeve. A soft annulus bears on the metal rim.
+    # The shoulder pilots the sleeve. The display seats on its four M4 posts.
     lip = spin(
         [
             (59, -1.8),
             (67, -1.8),
             (69.12, -0.92, 70, 1.2),
-            (70, 12),
-            (66.7, 12),
+            (70, FRONT_JOINT),
+            (66.7, FRONT_JOINT),
             (66.7, 14.3),
             (63.45, 14.3),
             (63.45, 0.45),
             (59, 0.45),
         ]
     )
-    put("Face gasket", ring((0, 0.45, 0), Y, 62.4, 60.2, 0.55), "front")
     lock = ring((0, 14.3, 0), Y, 66.65, 47, 3)
     lock = lock.cut(block(-48, 14, -24, 20, 4, 36))
     for i, (x, z) in enumerate([(x, z) for x in (-37.5, 37.5) for z in (-37.5, 37.5)]):
@@ -300,14 +300,14 @@ def shell():
     # Two tangent arcs all the way round. The rear arc is centred on the axis.
     join = 41 + REAR_SHIFT
     radial = math.sqrt(DOME_R**2 - (join - DOME_Y) ** 2)
-    dx, dy = 70 - radial, 12.48 - join
+    dx, dy = 70 - radial, FRONT_JOINT - join
     r = -(dx**2 + dy**2) * DOME_R / (2 * (dx * radial + dy * (join - DOME_Y)))
     cx, cy = radial * (1 - r / DOME_R), join - r * (join - DOME_Y) / DOME_R
     shoulder = (cx + math.sqrt(r**2 - (26 - cy) ** 2), 26, radial, join)
     dome = (DOME_R, DOME_Y, 54, REAR_RIM)
-    exterior = spin([(0, 12.48), (70, 12.48), shoulder, dome, (0, REAR_RIM)])
+    exterior = spin([(0, FRONT_JOINT), (70, FRONT_JOINT), shoulder, dome, (0, REAR_RIM)])
     wall = spin(
-        [(70, 12.48), shoulder, dome, (51.9, REAR_RIM), (51.9, 90 + REAR_SHIFT), (66.5, 52.64 + REAR_SHIFT, 67, 12.48)]
+        [(70, FRONT_JOINT), shoulder, dome, (51.9, REAR_RIM), (51.9, 90 + REAR_SHIFT), (66.5, 52.64 + REAR_SHIFT, 67, FRONT_JOINT)]
     )
     # Short open channels admit the four clamp tabs without thinning the
     # full circumference. The tab and screw withdraw through the same slot.
@@ -381,7 +381,7 @@ def stepped_seat(s, x, z, seat, head, bore):
     return s.cut(recess, slot, square, tube((x, 90, z), bore, 6)).clean()
 
 
-def flat_cup(original):
+def flat_cup(original, inset=0.0):
     # Replace part of the wall. Keep the gasket and full bottom rim.
     def trim(flat, offset):
         return (
@@ -401,17 +401,23 @@ def flat_cup(original):
         )
 
     inside = tube((0, 67, -41.2), 20.6, 27.2, Z)
-    return original.fuse(inside.intersect(trim(52.1, 83.3))).cut(trim(50.5, 81)).clean()
+    # Move both faces equally. Fixed 45 degree planes keep the lower rim intact.
+    outer = 50.5 + inset
+    return (
+        original.fuse(inside.intersect(trim(outer + 1.6, 83.3)))
+        .cut(trim(outer, 81))
+        .clean()
+    )
 
 
-def rear():
+def rear(chamber_thread=2.5):
     before = set(parts)
-    _rear_local()
+    _rear_local(chamber_thread)
     for key in parts.keys() - before:
         parts[key] = parts[key].translate((0, REAR_SHIFT, 0))
 
 
-def _rear_local():
+def _rear_local(chamber_thread):
     # A single sliding access module carries all three audio devices.
     cap = tube((0, 90.5, 0), 51.4, 4)
     cap = cq.Workplane("XY").newObject([cap]).edges(">Y").fillet(0.7).val()
@@ -425,7 +431,7 @@ def _rear_local():
             tube((25, 89, z), 1.35, 7),
         )
     # Top mic and bottom speaker load from opposite ends of the panel.
-    cap = sound(cap)
+    cap = sound(cap, chamber_thread)
     cap = mic(cap)
     cap = power(cap)
     for i, x in enumerate((22.54, 35.24)):
@@ -435,7 +441,10 @@ def _rear_local():
     put("Audio hatch", cap, "rear")
 
 
-def sound(cap):
+def sound(cap, thread=2.5):
+    # The M3 pilot is 0.4 mm wider. Keep the same 1.3 mm radial wall
+    # and 60 degree rib lead-in. The hatch outline and screw axes stay fixed.
+    post_r, clearance = {2.5: (3.2, 1.4), 3: (3.4, 1.7)}[thread]
     # Seat and widened bosses stay inside the removable hatch silhouette.
     # Preserve the full 32 mm acoustic throat and both gasket lands. Two
     # 37 degree chords and a short bridge replace the top of the 34 mm arc.
@@ -464,10 +473,10 @@ def sound(cap):
     for side in (-1, 1):
         x = side * POST_X
         wing = block(21 if side > 0 else -29.1, POST_Y - 3.25, -45.5, 8.1, 6.5, 3.5)
-        post = tube((x, POST_Y, -43), 3.2, 29, Z)
+        post = tube((x, POST_Y, -43), post_r, 29, Z)
         # A narrow spine grows straight out of the inside face. Flare it
         # at 60 degrees into each insert post and into the baffle edge.
-        spread = POST_Y + 2 * SLOPE
+        spread = POST_Y + (post_r - 1.2) * SLOPE
         rib = (
             cq.Workplane("XY", origin=(x, 0, -42.5))
             .polyline(
@@ -475,8 +484,8 @@ def sound(cap):
                     (-1.2, 91),
                     (1.2, 91),
                     (1.2, spread),
-                    (3.2, POST_Y),
-                    (-3.2, POST_Y),
+                    (post_r, POST_Y),
+                    (-post_r, POST_Y),
                     (-1.2, spread),
                 ]
             )
@@ -499,13 +508,13 @@ def sound(cap):
             .val()
         )
         seat = seat.fuse(wing.fuse(post, rib, gusset).intersect(limit))
-        seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, 2.5, "rear", 6)
+        seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, thread, "rear", 6)
         lug = block(
             18 if side > 0 else -POST_X, POST_Y - 3.45, -14, POST_X - 18, 6.9, 3
         )
         lug = lug.fuse(tube((x, POST_Y, -14), 3.45, 3, Z))
-        cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), 1.4, 6, Z))
-        bolt("bridge " + str(side), (x, POST_Y, -11), NZ, 2.5, 8, "speaker")
+        cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), clearance, 6, Z))
+        bolt("bridge " + str(side), (x, POST_Y, -11), NZ, thread, 8, "speaker")
     cup = cup.cut(tube((*WIRE_XY, -15), WIRE_R, 6, Z))
     put("Speaker chamber", flat_cup(cup), "speaker")
     # Installed closed-cell foam and cured sealant envelopes. Wire omitted.
@@ -607,7 +616,6 @@ def power(cap):
 
 def build():
     front()
-    put("Edge seal", ring((0, 12, 0), Y, 69.75, 67.8, 0.48), "front")
     shell()
     rear()
 

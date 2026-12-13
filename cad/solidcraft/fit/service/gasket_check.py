@@ -4,7 +4,7 @@ import cadquery as cq
 
 from acoustic_check import covers
 from check import common, overlap
-from enclosure import DUCT_Y, TILT, Y, Z, block, pitch, ring
+from enclosure import DUCT_Y, FRONT_JOINT, TILT, Y, Z, block, pitch, ring
 from gasket_style import GASKETS, srgb
 from vendor import bounds, placed
 
@@ -61,7 +61,7 @@ def check():
         for shape, name, loc, _ in assembly
     }
     check_hatch(bodies)
-    # A gasket-free trial relies on the four M4 bosses. Check a full
+    # The four M4 bosses support the display. Check a full
     # 0.7 mm wide band of material on both sides of each mating face.
     screen = placed("screen")
     for x in (-37.5, 37.5):
@@ -69,7 +69,15 @@ def check():
             covers(screen, ring((x, 14.2, z), Y, 3.0, 2.3, 0.1))
             covers(bodies["Clamp"], ring((x, 14.3, z), Y, 3.0, 2.3, 0.1))
     assert abs(screen.distance(bodies["Fascia"]) - 0.45) < 1e-4
-    assert abs(bounds(bodies["Face gasket"])[4] - bounds(screen)[1]) < 1e-4
+    assert abs(bounds(screen)[1] - 0.45 - 0.55) < 1e-4
+    # A continuous 1 mm annulus outside the four tab channels must bear
+    # on the printed rim without changing the position of either part.
+    assert set(colors) == set(GASKETS)
+    assert not {"Face gasket", "Edge seal"} & bodies.keys()
+    covers(bodies["Fascia"], ring((0, FRONT_JOINT - 0.1, 0), Y, 69.85, 68.85, 0.1))
+    covers(bodies["Sleeve"], ring((0, FRONT_JOINT, 0), Y, 69.85, 68.85, 0.1))
+    assert common(bodies["Fascia"], bodies["Sleeve"]) < 1e-4
+    print("Continuous fascia contact at the sleeve rim with no solid overlap.")
     print("Four display seats present. Nearest screen-to-fascia clearance 0.45 mm.")
 
     # Amazon 34 mm ID x 1 mm cross-section O-ring. Check the free-state

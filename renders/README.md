@@ -21,7 +21,7 @@ The gallery shows the Pi 5 and optional AI HAT+ 2 in the same enclosure. CadQuer
 
 ## Red gaskets
 
-The STEP assembly, SolidCraft appearance script and both exploded views use red for the six flat foam rings. The assembly views show only the exposed edges. In the exploded views the rings below the speaker are the chamber, driver rim and duct seals from top to bottom. The first two share the upper shelf face. The duct seal stays on the sleeve. The rectangular magnet pad and wire seal are separate. See [fitting the sliding seals](../cad/solidcraft/fit/service/README.md#sliding-seals).
+The STEP assembly, SolidCraft appearance script and both exploded views use red for the four flat foam rings. The assembly views show only the exposed edges. In the exploded views the rings below the speaker are the chamber, driver rim and duct seals from top to bottom. The first two share the upper shelf face. The duct seal stays on the sleeve. The rectangular magnet pad and wire seal are separate. See [fitting the sliding seals](../cad/solidcraft/fit/service/README.md#sliding-seals).
 
 ## Cable assumptions
 

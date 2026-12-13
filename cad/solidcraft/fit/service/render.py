@@ -147,6 +147,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         for name, (v, t) in study["hat"].items():
             data["HAT " + name] = ["hat", v, t]
             palette["HAT " + name] = materials.get(name, inside)
+    if args.review:
+        from .options.a import views as review
+        review.configure(data, palette, layout, material, gasket)
     wired = args.studio and args.exploded
     if wired or args.cutaway or args.section:
         section_face = material("Cut polymer", (0.26, 0.31, 0.36), 0.68)
@@ -212,7 +215,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         caps = []
         if wired and name == "Sleeve":
             v, t, caps = cut_solid(name, v, t, 0, -1, window=True)
-        if wired and name in (
+        if wired and not args.review and name in (
             "Insert hatch 2",
             "Insert hatch 3",
             "Insert cover 0",
@@ -220,7 +223,8 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         ):
             continue
         profile = args.section and (
-            group in ("case", "cover", "lock")
+            (args.review and name in review.SECTION)
+            or group in ("case", "cover", "lock")
             or name in ("Audio hatch", "Speaker chamber", "Chamber gasket", "Duct seal", "Driver gasket", "Magnet pad")
             or name.startswith(("Insert bridge", "Screw bridge"))
         )
@@ -243,6 +247,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         ob.data.shade_smooth()
         ob.data.set_sharp_from_angle(angle=math.radians(32))
         if caps and name in (
+            *(review.SECTION if args.review else ()),
             "Sleeve",
             "Audio hatch",
             "Fascia",
@@ -267,11 +272,6 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             if name == "Fascia":
                 x -= 25
                 z -= 10
-            elif name == "Face gasket":
-                x -= 4
-                z -= 22
-            elif name == "Edge seal":
-                x += 76
             elif group == "front":
                 x += 58
             if name == "MEMS seal":
@@ -300,6 +300,8 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
                 pos = Vector(tuple((min(col) + max(col)) / 2 for col in zip(*v)))
                 pos.y = 0
                 ob.location += rot @ (pos.normalized() * 0.20)
+            if args.review:
+                x, y, z = review.separate(name, x, y, z, layout)
             ob.location += Vector((x, -x / math.tan(yaw), z)) / 100 - rot @ Vector(
                 (0, y / 100, 0)
             )

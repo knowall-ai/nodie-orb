@@ -4,6 +4,22 @@
 
 # Nodie Orb
 
+## Audio mount review · Option A
+
+**[Opposed ramps](cad/solidcraft/fit/service/options/a/)** · [Cutaway](cad/solidcraft/fit/service/options/a/cutaway.png) · [Exploded view](cad/solidcraft/fit/service/options/a/exploded.png) · [Seal detail](cad/solidcraft/fit/service/options/a/detail.png)
+
+**[Print Option A on two plates](cad/solidcraft/fit/service/options/a/#print-option-a)** · [GPIO clearance diagram](cad/solidcraft/fit/service/options/a/socket.png)
+
+The revised speaker chamber adds 1 mm of space for the right-angle GPIO wiring inside the same shell. The hatch and chamber share M3 × 8 screws. [Two brass insert sizes](cad/solidcraft/fit/service/options/a/#heat-set-insert-access) cover all printed mounts. Use the 12-part Option A projects above. The gallery and printer files below describe the 11-part baseline.
+
+[![Option A cutaway](cad/solidcraft/fit/service/options/a/cutaway.png)](cad/solidcraft/fit/service/options/a/)
+
+[![Exploded Option A with the optional AI HAT+ 2, USB-C lead, microphone, amplifier and speaker wiring](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
+
+The **purple** USB-C lead runs from the rear socket to the Pi. Follow **green** from the right-angle GPIO socket to the disconnect, **blue** to the microphone, **yellow** to the amplifier and **orange** to the speaker. The cables run through the sleeve. See the [wiring notes](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) and [supplier comparison](BOM.md#electronics).
+
+## Baseline enclosure
+
 Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. The **[Nodie](https://github.com/knowall-ai/nodie)** web client brings her portrait and orange voice ring to the desk. The idle display and voice controls depend on your client version. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
 
 <p align="center">
@@ -20,11 +36,11 @@ A Raspberry Pi 5 sits behind the display. It runs the Nodie web client in kiosk 
 
 ### Exploded view
 
-[![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, six red foam gaskets and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
+[![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, four red foam gaskets and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
 
 The **purple USB-C lead** connects the rear socket directly to the Pi. The **green cable** connects the GPIO header to the removable rear hatch. From there, blue leads to the microphone and yellow to the amplifier. The orange pair connects the amplifier to the speaker.
 
-The **six red gaskets** seal the display, case seam, microphone, speaker rim, chamber and duct. The speaker rim and chamber rings sit side by side on the same shelf. [How to fit the seals as the hatch slides in](cad/solidcraft/fit/service/README.md#sliding-seals)
+The **four red gaskets** seal the microphone, speaker rim, chamber and duct. The speaker rim and chamber rings sit side by side on the same shelf. [How to fit the seals as the hatch slides in](cad/solidcraft/fit/service/README.md#sliding-seals)
 
 The cables run inside the shell. The exploded view opens the side wall and stretches the cables so you can trace their paths. The [audio guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) shows how to route them during assembly.
 
@@ -84,7 +100,7 @@ The Adafruit 6049 microphone and the amplifier share the Pi’s I²S clock lines
 | Enclosure | 140 mm face, about 146 mm at the widest point, 104.3 mm deep excluding the USB-C socket |
 | Stance | 5° tilt, four keyed feet spaced 72 mm apart at the front and 64 mm at the rear |
 | Construction | PETG with carbon fibre, machine screws and brass heat-set inserts |
-| Printing | [Two flat MK3S+ plates](print/MK3S/README.md#two-flat-plates) use an estimated 318 g and 23 h 12 min. The four-job set with fit samples uses 343 g and 25 h 16 min. Only the sleeve needs supports. |
+| Printing | [Two flat MK3S+ plates](print/MK3S/README.md#two-flat-plates) use an estimated 319 g and 23 h 13 min. The four-job set with fit samples uses 343 g and 25 h 17 min. Only the sleeve needs supports. |
 
 1. Choose your [parts and mounting hardware](BOM.md). Check the display cable pack and measure the speaker depth.
 2. [Set up the Pi](INSTALLATION.md) and test the display, microphone and speaker while the boards are accessible.
