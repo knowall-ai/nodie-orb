@@ -58,6 +58,8 @@ Choose the [socket orientation](../../AUDIO.md#individual-gpio-wires) before sol
 
 ## Print Option A
 
+For the 30 cm YINGAYOU extension, see the [separate slotted hatch and test print](slotted/). The projects below retain the Pimoroni mount.
+
 Open each 3MF as a project in PrusaSlicer. Use the saved positions and print by layer on the MK3S+ with a 0.4 mm hardened nozzle and Prusament PETG Carbon Fiber. Both projects together make all 12 parts. The SD archive under the repository’s main print directory is for the baseline enclosure.
 
 | Project | Contents | Sliced time | Material |

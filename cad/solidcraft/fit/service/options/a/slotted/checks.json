@@ -1,0 +1,26 @@
+[
+  {
+    "flange_mm": 24.5,
+    "screw_centres_mm": 32.0,
+    "side_gap_mm": 0.25,
+    "neck_gap_mm": 0.8
+  },
+  {
+    "flange_mm": 25,
+    "screw_centres_mm": 32.5,
+    "side_gap_mm": 0.25,
+    "neck_gap_mm": 1.05
+  },
+  {
+    "flange_mm": 26.5,
+    "screw_centres_mm": 34.0,
+    "side_gap_mm": 0.25,
+    "neck_gap_mm": 1.8
+  },
+  {
+    "flange_mm": 28.5,
+    "screw_centres_mm": 36.0,
+    "side_gap_mm": 0.25,
+    "neck_gap_mm": 2.8
+  }
+]
