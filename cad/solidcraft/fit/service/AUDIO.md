@@ -22,6 +22,20 @@ The HAT uses a PCIe ribbon for data. The drawing omits that ribbon to show the a
 
 The [clearance check](hat-check.json) found 8.87 mm from the HAT board to the chamber, 1.16 mm between opposing cooler pin envelopes and 0.71 mm between the header body and Pi cooler. The PCIe allowance starts just 0.044 mm above the connector geometry on the Pi. This represents the cable connection and gives no useful tolerance for a real bend. Verify the ribbon fold and both heatsinks on the bench.
 
+## Individual GPIO wires
+
+For a **Pi 5 without the HAT**, try [pre-crimped female leads](https://thepihut.com/products/premium-female-female-raw-custom-jumper-wires-40-x-6-150mm) and the 2 × 20 shell from [Adafruit 3144](https://thepihut.com/products/large-dual-row-wire-housing-pack-for-diy-jumper-cables). The leads peel apart. For wires supplied loose, [Pololu 1810](https://www.pololu.com/product/1810) and [Pololu 1992](https://www.pololu.com/product/1992) form another system. Check its dimensions separately.
+
+1. With power disconnected, identify pin 1 on the board and mark the matching corner of the housing. Map the [physical pin numbers](../../../../INSTALLATION.md#3-audio-bench-test) from the mating face. The wire-entry view is mirrored.
+2. Push each female terminal into the back of its own cavity until its catch engages. Tug each wire gently to check retention. Populate 1, 4, 9, 12, 14, 35, 38 and 40 for audio. Reserve 2 and 6 for the display if its power lead needs them. Leave unused cavities empty.
+3. Dry-fit before cutting. Keep enough slack to open the hatch. Label the far ends, trim and strip them, then solder to the matching board pads or use the detachable eight-way joint. Split the clock lines at the hatch. Secure the insulated bundle to a fixed support clear of the fan. Check continuity and shorts with power off. Grip the housing when unplugging. The terminal catches hold the wires in the shell, while friction holds the shell on the Pi.
+
+**Clearance limits.** The [published Adafruit dimensions](https://www.adafruit.com/product/3144) give a 50.6 × 5.2 × 14.1 mm box. It clears the speaker chamber by 10.43 mm on the Pi alone. On the **AI HAT+ 2** the available projection at the flat is 13.224 mm. The housing overlaps the chamber by 0.876 mm before the wires turn. Do not use it in that layout. The green route in the illustrations assumes a shorter side exit. Verify pin engagement, electrical ratings, cooler clearance and wire bends before committing to a harness.
+
+The [Würth 613040243121](https://uk.rs-online.com/web/p/pcb-sockets/2339490) right-angle PCB socket has a [manufacturer STEP](https://github.com/WurthElektronik/KiCad-Library/blob/ea8de7369d85ea1246c6ec5c44a7288314493d86/3dmodels/Connector_THT_Wurth.3dshapes/J_Wurth_WR-PHD_613040243121.step). With the solder tails towards the grille it also intersects the chamber on the HAT. The [Pi Hut 102876](https://thepihut.com/products/0-1-2x20-pin-strip-right-angle-female-header) has no confirmed matching STEP. Neither PCB socket accepts snap-in wire terminals.
+
+Run [gpio_fit.py](gpio_fit.py) with the service CAD environment. Supply the downloaded Würth file via `--wurth path/to/file.step` for the second comparison. These tests cover the chamber only. They exclude a breakout PCB, solder, cable bends and manufacturing tolerances.
+
 ## Connections and routing
 
 The [Pi 5 assembly](../../../../renders/Nodie-access-B-studio-exploded.png) and [optional HAT assembly](../../../../renders/Nodie-optional-HAT-exploded.png) show the same four bundles as the close-ups. The inline connector separates the audio wiring at the rear hatch. The purple USB-C extension stays attached to the hatch and plugs directly into the Pi. Switch off and unplug power before opening the hatch. Support the hatch, separate the audio connector by its housings and unplug the USB-C extension from the Pi before lifting the hatch away.
@@ -53,7 +67,7 @@ Both harness checks load the same complete [enclosure STEP](Nodie-B-access.step)
 
 ## Before committing to a full print
 
-1. Measure the connector bodies including latches, crimp tails and wire bends. The enclosure allows a 50.8 × 5.08 mm side-exit socket projecting 10 mm from its seat, and a 12 × 9 × 16 mm mated inline pair. No connector part number has been verified. A conventional upright jumper may exceed this space. Confirm pin engagement on the actual HAT stack.
+1. Measure the connector bodies including latches, crimp tails and wire bends. The illustrated harness assumes a 50.8 × 5.08 mm side-exit socket projecting 10 mm from its seat, and a 12 × 9 × 16 mm mated inline pair. No connector part number has been verified. A conventional upright jumper may exceed this space. Confirm pin engagement on the actual HAT stack.
 2. Measure the insulated bundles. The assumed outside diameters are 3.7 mm for the trunk, 2.9 mm for the mic and 3.0 mm for the amp. Keep the mic solder row within 1.13 mm above the pads. Use the speaker test piece to check the insulated pair and the wire seal.
 3. With power removed, trial fit the complete harness and verify hatch removal, strain relief and service slack. Check the latch, actual crimps, solder joints, bend radii and wire movement. The static check excludes the display leads, fan wires, service loops and actual PCIe ribbon sweep. Ensure the fan spins freely and no lead is trapped. Test capture and playback together.
 

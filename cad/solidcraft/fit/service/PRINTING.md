@@ -1,6 +1,6 @@
 # Print Nodie Orb with minimal supports
 
-Start with the [MK3S+ PrusaSlicer projects and SD-card files](../../../../print/MK3S/README.md). Use the matching fascia, clamp, sleeve and [seam gasket](gaskets.svg) from this set. Align the four clamp tabs with the grooves in the sleeve.
+Start with the [MK3S+ PrusaSlicer projects and SD-card files](../../../../print/MK3S/README.md). Use the matching fascia, clamp and sleeve from this set. Align the four clamp tabs with the grooves in the sleeve.
 
 **Keep the orientation in the [supplied STLs](print).** Put the small rear rim of the sleeve on the bed with the wide display end facing up. Add a 3 mm brim around the rear rim. The 140 mm front fascia is slightly narrower than the curved sleeve, which reaches about 146 mm across. Check bed clearance in the slicer.
 

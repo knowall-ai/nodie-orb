@@ -11,6 +11,7 @@ from option_export import save
 HERE = Path(__file__).resolve().parent
 D = DUCT_Y
 DUCT_DEG, MIC_DEG = 3.5, 8.0
+LIP, PLAY = 0.40, 0.15  # vertical depth and nominal radial clearance
 GAP = 0.75  # installed vertical separation, nominal free foam thickness 1
 FLOOR, ROOF = -46.25, 48.4  # fixed faces at the bore centres
 
@@ -48,10 +49,13 @@ def washer(outer, inner, low, high):
 
 def modify(parts):
     # Keep the mouth at the grille and the entire transition below z=-48.5.
-    forward = slab(19, D - 18, D, duct, FLOOR - 0.25).cut(tube((0, D, -48), 16, 5, Z))
+    forward = slab(19, D - 19, D, duct, FLOOR - 1.30).cut(tube((0, D, -48), 16, 5, Z))
     sleeve = parts["Sleeve"].fuse(forward).cut(slab(19.1, D, D + 23, duct, -42))
+    # Build the pocket walls outside the seal. The original foam gap stays intact.
+    lip = washer(19, 18 + PLAY, lambda y: duct(y) - 0.1, lambda y: duct(y) + LIP)
+    sleeve = sleeve.fuse(lip)
     # Relieve the inlet and part of its original 60 degree lead-in.
-    parts["Sleeve"] = sleeve.cut(slab(4.3, D - 4, D + 15, mic, 45)).clean()
+    parts["Sleeve"] = sleeve.cut(slab(4.7, D - 4.7, D + 15, mic, 45)).clean()
 
     def shelf(y):
         return duct(y) + GAP
@@ -67,7 +71,15 @@ def modify(parts):
         return mic(y) - GAP
 
     # Adafruit PCB top near the port is z=45.90–45.92. Reserve ~0.1 for bond.
-    parts["Mic wedge"] = washer(3.7, 2.3, lambda y: 46.0, adapter)
+    wedge = washer(4.5, 2.3, lambda y: 46.0, adapter)
+    rim = washer(
+        4.5, 3.6 + PLAY, lambda y: adapter(y) - 0.1, lambda y: adapter(y) + LIP
+    )
+    for x in (-5.715, 5.715):
+        # Clear both M2 heads and stop the rim before it becomes a thin sliver.
+        wedge = wedge.cut(tube((x, D - 1.8385, 45.9), 2.22, 4, Z))
+        rim = rim.cut(tube((x, D - 1.8385, 45.9), 3.15, 4, Z))
+    parts["Mic wedge"] = wedge.fuse(rim).clean()
     parts["MEMS seal"] = washer(3.6, 2.5, adapter, mic)
     for name in ["Sleeve", "Audio hatch", "Duct seal", "Mic wedge", "MEMS seal"]:
         obj = parts[name]

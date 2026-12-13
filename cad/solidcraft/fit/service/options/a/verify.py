@@ -4,7 +4,7 @@ import json
 from math import cos, radians, sin
 
 import cadquery as cq
-from design import DUCT_DEG, GAP, HERE, MIC_DEG, D, duct, mic, washer
+from design import DUCT_DEG, GAP, HERE, LIP, MIC_DEG, PLAY, D, duct, mic, washer
 
 from check import common
 from enclosure import TILT, Z, block, pitch, ring, tube
@@ -60,6 +60,14 @@ def main():
     bearing(ceiling, mic, 1, 2.51, 3.59)
     bearing(wedge, lambda y: mic(y) - GAP, -1, 2.51, 3.59)
     print("Continuous bearing bands passed", flush=True)
+    clear(floor, p["Duct seal"])
+    clear(wedge, p["MEMS seal"])
+    bearing(floor, lambda y: duct(y) + LIP, -1, 18.16, 18.99)
+    for sign in (-1, 1):
+        for part, r, z in [(wedge, 4.1, lambda y: mic(y) - GAP), (floor, 18.55, duct)]:
+            y = D + sign * r
+            witness = tube((0, y, z(y) + 0.02), 0.08, LIP - 0.04, Z)
+            assert abs(common(part, witness) - witness.Volume()) < 1e-6
     clear(wedge, board)
     # Thin witness band just below the solder mask, between the two vias.
     band = ring((0, D, 45.900), Z, 3.3, 2.65, 0.001)
@@ -117,6 +125,9 @@ def main():
     report = {
         "source": "Nodie-A.step",
         "loaded_solids": len(p),
+        "pocket_vertical_depth_mm": LIP,
+        "pocket_radial_play_mm": PLAY,
+        "vertical_clearance_above_rim_mm": round(GAP - LIP, 3),
         "bearing_radial_bands_mm": {
             "duct": [17.01, 17.99],
             "mic": [2.51, 3.59],

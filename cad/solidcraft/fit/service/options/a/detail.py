@@ -39,8 +39,8 @@ def panel(rect, xlim, ylim):
 
 
 overview = panel([0.042, 0.105, 0.32, 0.645], (44, 114), (-60, 60))
-mic = panel([0.392, 0.535, 0.567, 0.25], (65, 86), (41, 52))
-duct = panel([0.392, 0.14, 0.567, 0.25], (48, 102), (-54, -32))
+mic = panel([0.392, 0.535, 0.567, 0.25], (68, 82), (44, 50))
+duct = panel([0.392, 0.14, 0.567, 0.25], (53, 64), (-48, -43.5))
 for name, color in [
     ("Sleeve", sleeve),
     ("Audio hatch", hatch),
@@ -80,7 +80,7 @@ caption(
 caption(
     0.04,
     0.88,
-    "The two sloping seats close on the foam as the hatch slides towards the screen.",
+    "The 0.40 mm rims locate each adhesive ring. The seated foam stands 0.35 mm above the rims.",
     12,
     color=muted,
 )
@@ -108,7 +108,7 @@ caption(
     11,
     color=muted,
 )
-caption(0.393, 0.415, "02     Speaker duct", 13, weight="bold")
+caption(0.393, 0.415, "02     Speaker duct    ·    front edge", 13, weight="bold")
 caption(
     0.393,
     0.09,

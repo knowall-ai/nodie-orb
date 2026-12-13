@@ -1,8 +1,6 @@
-"""The six flat gaskets share one colour in CAD, sections and product views."""
+"""The four acoustic gaskets share one colour in CAD, sections and product views."""
 
 GASKETS = (
-    "Face gasket",
-    "Edge seal",
     "MEMS seal",
     "Driver gasket",
     "Chamber gasket",

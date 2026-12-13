@@ -1,6 +1,9 @@
 {
   "source": "Nodie-A.step",
-  "loaded_solids": 91,
+  "loaded_solids": 89,
+  "pocket_vertical_depth_mm": 0.4,
+  "pocket_radial_play_mm": 0.15,
+  "vertical_clearance_above_rim_mm": 0.35,
   "bearing_radial_bands_mm": {
     "duct": [
       17.01,
