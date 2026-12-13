@@ -84,9 +84,16 @@ Dimensions in mm. Measure countersunk screws from the flat top of the head to th
 | 6 | [M2 × 6](https://www.amazon.co.uk/s?k=M2+6mm+low+profile+screws) | Two each for the amp, mic board and port cover. General M2 head ≤ Ø3.8 × 1.5. |
 | 2 | Black M3 × 6 countersunk, 90° · [DIN 965 dimensions](https://static.mercateo.com/a0/a9ebb46da4d94f64a151322fe6150be5/pdf/tds_din_965.pdf) · [UK search](https://www.amazon.co.uk/s?k=M3+6+DIN+965+countersunk+black) | Rear USB-C socket. Check the included M3 screws first. The model assumes a Ø5.6 × 1.65 mm cross-recessed head and 6 mm overall length. Pimoroni confirms the thread size only. |
 | 12 + 2 + 12 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
-| 1 set | [Closed-cell foam sheets · Amazon UK search](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Select stock for each compressed gap. The set includes all rings and the magnet pad. Use either the [standard A4 template](cad/solidcraft/fit/service/gaskets.svg) or the [three-ring trial](#three-ring-trial). |
+| 1 set | [Closed-cell foam sheets · Amazon UK search](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Select stock for each compressed gap. Use either the [standard A4 template](cad/solidcraft/fit/service/gaskets.svg) or the [three-ring trial](#three-ring-trial). Save an offcut for the pad below. |
+| 1 | [Speaker magnet pad](#speaker-magnet-pad) · 14 × 6 mm | Cut from soft foam. [The Pi Hut 103427](https://thepihut.com/products/double-sided-foam-tape-10m) is an optional fit-test material. Choose the 6 mm width. |
 | Small amount | [Electronics-grade neutral-cure silicone, ASI 388](https://www.amazon.co.uk/dp/B0063U2RT8) | Seal around both insulated wires at the chamber roof. Confirm compatibility before application. |
 | 11 parts | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) · [Amazon UK search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | [Individual STLs](cad/solidcraft/fit/service/print) including the four feet. Excludes three test pieces. |
+
+### Speaker magnet pad
+
+The pad sits between the speaker magnet and the chamber roof. Measure the gap with the speaker seated on its gasket. For the standard assembly, **installed thickness ≈ 27 mm minus rim-to-magnet depth**. The 25 mm STEP model leaves 2 mm. The [drawing on page 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) implies about 6 mm, and the [product page](https://www.adafruit.com/product/3968) lists a 20 mm height. Measure the actual speaker before choosing foam.
+
+Cut one **14 × 6 mm** piece of soft foam slightly thicker than the measured gap. For a trial, cut 14 mm lengths of The Pi Hut’s 1 mm thick tape and layer as needed. Leave the magnet-side liner on during fitting. The tape’s stiffness and long-term compression are unverified. On the [speaker test piece](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first), both chamber ears should seat without force, the rim should stay put and the cone should move freely.
 
 ### Speaker duct seal
 
