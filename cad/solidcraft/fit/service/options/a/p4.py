@@ -188,6 +188,12 @@ def main(path):
         )
     plug, jacket, jacket_boxes = power()
     wires = audio()
+    # The header shoulder may enter the acrylic window before reaching J8.
+    # Measure this separately from the much larger clamp-to-cover gap.
+    j8_recess = bounds(guard)[4] - bounds(solids[2])[4]
+    j8_clearance = wires["J8 breakout"].distance(guard)
+    assert abs(j8_recess - 0.80) < 0.001
+    assert j8_clearance > 0.049
     for name, obj in {
         "Plug": plug,
         "Jacket": jacket,
@@ -221,6 +227,8 @@ def main(path):
         "p4_step_sha256": DIGEST,
         "previous_overlap_mm3": round(previous, 2),
         "p4_guard_clearance_mm": round(guard.distance(clamp), 3),
+        "j8_recess_mm": round(j8_recess, 3),
+        "estimated_j8_body_to_guard_gap_mm": round(j8_clearance, 3),
         "estimated_plug_clearance_mm": round(plug.distance(clamp), 3),
         "estimated_jacket_clamp_gap_mm": round(jacket.distance(clamp), 3),
         "lead_assumptions_mm": {"diameter": 5, "free_length": 209.7, "min_radius": 14},
