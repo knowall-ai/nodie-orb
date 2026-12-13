@@ -15,6 +15,7 @@ parser.add_argument(
     "view", choices=["B"], default="B", nargs="?", help=argparse.SUPPRESS
 )
 parser.add_argument("--access", action="store_true", help=argparse.SUPPRESS)
+parser.add_argument("--review", action="store_true", help="Render the proposed audio mount")
 parser.add_argument("--width", type=int)
 parser.add_argument("--samples", type=int, default=18)
 parser.add_argument("--out", type=Path)
@@ -93,6 +94,12 @@ if args.hat:
         "Nodie-optional-HAT-cutaway" if args.cutaway else "Nodie-optional-HAT-exploded"
     )
 out = args.out or RENDERS / (name + ".png")
+if args.review:
+    from service.options.a import views as review
+    if not (args.section or (args.studio and args.exploded and args.hat) or args.underside):
+        parser.error("--review takes --section, --studio --exploded --hat or --underside")
+    args.snapshots = review.snapshots()
+    out = args.out or review.target(args)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -506,17 +513,19 @@ glare.inputs["Strength"].default_value = 0.56
 glare.inputs["Size"].default_value = 0.39
 tree.links.new(tree.nodes["Render Layers"].outputs[0], glare.inputs[0])
 image_output = glare.outputs[0]
-if args.section:
+if args.section and not args.review:
     from service.section_labels import layer
 
     image_output = layer(tree, image_output, width, height)
-if args.studio and args.exploded:
+if args.studio and args.exploded and not args.review:
     from service.exploded_audio import add_wiring
     from service.section_labels import exploded_layer
 
     join = add_wiring(args.hat, args.snapshots, obj, material)
     image_output = exploded_layer(tree, image_output, width, height, args.hat, join)
-if args.section or args.cutaway:
+if args.review:
+    image_output = review.labels(args, tree, image_output, width, height)
+elif args.section or args.cutaway:
     from service.section_labels import cutaway_key
 
     image_output = cutaway_key(tree, image_output, width, height, args.hat, args.section)
