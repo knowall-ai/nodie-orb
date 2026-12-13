@@ -4,7 +4,7 @@
 
 [Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
 
-Quantities cover one Nodie Orb. Both builds use the same [eleven printed parts](cad/solidcraft/fit/service/ACCESS.md#build-one-complete-set). For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
+Quantities cover one Nodie Orb. Both Pi configurations use the same printed set. Use the [12-part Option A projects](cad/solidcraft/fit/service/options/a/print/) or the baseline [eleven printed parts](cad/solidcraft/fit/service/ACCESS.md#build-one-complete-set). For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
 
 ## Where to buy in the UK
 
@@ -71,6 +71,8 @@ Each line has quantity one unless stated. **STEP** links identify the exact manu
 
 ### Fasteners and soft parts
 
+**[Option A fasteners](cad/solidcraft/fit/service/options/a/#heat-set-insert-access)** use two insert sizes. For the build, order **12 M2 × 3 mm** and **14 M3 × 5 mm**. For the build plus pilot, foot and [speaker sample](cad/solidcraft/fit/service/options/a/parts/Speaker-test.stl), allow **13 M2 and 18 M3**. The inserts are specified by thread and length. Leave the Ø3.8 mm pilot on the coupon empty. Use six M3 × 8 screws, including two for the speaker. Keep the M2.5 Pi screws and spacers.
+
 **All 36 screws engage metal threads.** Use machine screws with knurled brass heat-set inserts in every printed mounting boss. Eight screws use the display posts. Two use the panel socket’s metal threads. Keep the printed holes in mating parts clear so the screws can clamp the joint. Do not tap the prints or use self-tapping screws.
 
 Dimensions in mm. Measure countersunk screws from the flat top of the head to the tip. Measure the other screws from under the head. These are nominal CAD sizes. Match the supplier's head, insert and pilot drawings to the [test coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl) before buying a full set. Most hardware links are UK searches. The parts have simplified geometry in the assembly and no verified supplier STEP.
@@ -81,17 +83,17 @@ Dimensions in mm. Measure countersunk screws from the flat top of the head to th
 | 4 | [M2.5 × 18](https://www.amazon.co.uk/s?k=M2.5+x+18+low+profile+screws) | Pi without HAT to display, head ≤ Ø4.5 × 1.65. Check blind depth before tightening. |
 | 4 each, HAT only | [M2.5 × 35 mm machine screws](https://www.amazon.co.uk/s?k=M2.5+x+35+pan+head+machine+screws) and [16 mm plain M2.5 spacers](https://www.amazon.co.uk/s?k=16mm+M2.5+unthreaded+spacer) | Use these through-screws instead of the four 18 mm screws. Keep the 14 mm lower spacers. Allow heads up to Ø5 × 2 and upper spacers Ø5 with Ø2.7 bore. Check thread engagement and head clearance. Search links only. |
 | 4 | [14 mm unthreaded M2.5 spacers](https://www.amazon.co.uk/s?k=M2.5+14mm+unthreaded+spacer) | Both builds. Nominal Ø4.84 outside, Ø2.64 bore. Cut tube to length if needed. |
-| 8 + 4 | [M3 × 10 and M3 × 8](https://www.amazon.co.uk/s?k=M3+8mm+10mm+low+profile+screws) | Four side ears and four feet take M3 × 10. Four rear hatch screws take M3 × 8. These twelve heads must be ≤ Ø5.8 × 1.9. |
-| 2 | [M2.5 × 8](https://www.amazon.co.uk/s?k=M2.5+x+8+low+profile+screws) | Speaker chamber, head ≤ Ø4.8 × 1.8 |
+| 8 + 6 (baseline 8 + 4) | [M3 × 10 and M3 × 8](https://www.amazon.co.uk/s?k=M3+8mm+10mm+low+profile+screws) | Four side ears and four feet take M3 × 10. Four rear hatch screws take M3 × 8. Option A adds two M3 × 8 for the chamber. All these heads must be ≤ Ø5.8 × 1.9. |
+| 2, baseline only | [M2.5 × 8](https://www.amazon.co.uk/s?k=M2.5+x+8+low+profile+screws) | Speaker chamber, head ≤ Ø4.8 × 1.8 |
 | 6 | [M2 × 8](https://www.amazon.co.uk/s?k=M2+x+8+small+head+machine+screws) | 4 fascia, 2 mic. Use heads ≤ Ø3.4 × 1.5 on the fascia. Align the Ø4 clamp tabs with the sleeve slots. |
 | 6 | [M2 × 6](https://www.amazon.co.uk/s?k=M2+6mm+low+profile+screws) | Two each for the amp, mic board and port cover. General M2 head ≤ Ø3.8 × 1.5. |
 | 2 | Black M3 × 6 countersunk, 90° · [DIN 965 dimensions](https://static.mercateo.com/a0/a9ebb46da4d94f64a151322fe6150be5/pdf/tds_din_965.pdf) · [UK search](https://www.amazon.co.uk/s?k=M3+6+DIN+965+countersunk+black) | Rear USB-C socket. Check the included M3 screws first. The model assumes a Ø5.6 × 1.65 mm cross-recessed head and 6 mm overall length. Pimoroni confirms the thread size only. |
-| 12 + 2 + 12 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
+| 12 + 14 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2x3+M3x5+knurled+brass+heat+set+inserts) | Option A uses M2 length 3 and M3 length 5 with Ø3.2 and Ø4.2 pilots. The baseline replaces two M3 with M2.5 length 4, Ø3.8 pilot. Check the chosen inserts. |
 | 1 set | [Closed-cell foam sheets · Amazon UK search](https://www.amazon.co.uk/s?k=single+sided+self+adhesive+closed+cell+foam+sheet) | Use single-sided adhesive foam. Include the backing adhesive in the thickness. Use either the [standard A4 template](cad/solidcraft/fit/service/gaskets.svg) or the [three-ring trial](#three-ring-trial). Save an offcut for the pad below. |
 | 2 strips | Smooth 0.05 mm film offcuts | 38 and 8 mm wide, long enough to reach out through the front. Temporary [hatch fitting aids](cad/solidcraft/fit/service/README.md#sliding-seals). Remove both. |
 | 1 | [Speaker magnet pad](#speaker-magnet-pad) · 14 × 6 mm | Cut from soft foam. [The Pi Hut 103427](https://thepihut.com/products/double-sided-foam-tape-10m) is an optional fit-test material. Choose the 6 mm width. |
 | Small amount | [Electronics-grade neutral-cure silicone, ASI 388](https://www.amazon.co.uk/dp/B0063U2RT8) | Seal around both insulated wires at the chamber roof. Confirm compatibility before application. |
-| 11 parts | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) · [Amazon UK search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | [Individual STLs](cad/solidcraft/fit/service/print) including the four feet. Excludes three test pieces. |
+| 12 parts (baseline 11) | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) · [Amazon UK search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | [Option A projects](cad/solidcraft/fit/service/options/a/print/) or [baseline STLs](cad/solidcraft/fit/service/print). Includes four feet. Test pieces are separate. |
 
 ### Speaker magnet pad
 
@@ -135,7 +137,7 @@ Try the washer on the speaker test piece. Confirm that both cup ears seat, the d
 
 The four M4 posts carry the display. The fascia meets the sleeve directly. Leave the front lip and case seam free of foam. Check the 0.55 mm lip gap, 0.45 mm minimum screen clearance and even rim contact. Stop if the display moves or flexes. Never use screw tension to close an uneven joint.
 
-The [fastener check](cad/solidcraft/fit/service/fasteners.json) pairs **36 screws** with **26 inserts**, eight display posts and two assumed socket threads. See the [hardware inventory](cad/solidcraft/fit/service/hardware.json). Two M2 inserts go in the sleeve ledges behind the cover. Each foot uses one of the twelve M3 inserts. Check the chosen 5 mm long insert against the Ø4.2 mm pilot on the [fit coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl). For the three pilot holes, foot test and two speaker test posts, add one M2, three M2.5 and two M3 inserts. That brings the shopping totals to 13 M2, 5 M2.5 and 14 M3. The [Lightning Piggy M4 inserts](https://github.com/BenGWeeks/lightning-piggy-model/blob/main/BOM.md) are too large for these seats.
+**Baseline only.** The [fastener check](cad/solidcraft/fit/service/fasteners.json) pairs **36 screws** with **26 inserts**, eight display posts and two assumed socket threads. See the [hardware inventory](cad/solidcraft/fit/service/hardware.json). Two M2 inserts go in the sleeve ledges behind the cover. Each foot uses one of the twelve M3 inserts. Check the chosen 5 mm long insert against the Ø4.2 mm pilot on the [fit coupon](cad/solidcraft/fit/service/print/Pilot-coupon.stl). For the three pilot holes, foot test and two speaker test posts, add one M2, three M2.5 and two M3 inserts. That brings the shopping totals to 13 M2, 5 M2.5 and 14 M3. The [Lightning Piggy M4 inserts](https://github.com/BenGWeeks/lightning-piggy-model/blob/main/BOM.md) are too large for these seats.
 
 The [speaker chamber](cad/solidcraft/fit/service/print/Speaker-chamber.stl) bolts to two posts 51.8 mm apart on the [audio hatch](cad/solidcraft/fit/service/print/Audio-hatch.stl). See the [section view](renders/Nodie-B-speaker-section.png) and [assembly order](cad/solidcraft/fit/service/README.md#speaker-and-microphone).
 

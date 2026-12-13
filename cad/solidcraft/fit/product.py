@@ -503,6 +503,8 @@ if args.socket:
     camera.data.ortho_scale = 0.46 if args.slots else 0.71
     camera.location = target + Vector((0, -9, 1.3))
     point_to(camera, target)
+if args.review and args.exploded:
+    review.arrange_inserts(camera)
 scene.use_nodes = True
 tree = scene.node_tree
 glare = tree.nodes.new("CompositorNodeGlare")

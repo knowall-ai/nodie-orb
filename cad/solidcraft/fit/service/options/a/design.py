@@ -5,6 +5,7 @@ from pathlib import Path
 
 import cadquery as cq
 
+import enclosure
 from enclosure import DUCT_Y, REAR_SHIFT, TILT, Z, flat_cup, pitch, ring, tube
 from option_export import save
 
@@ -128,6 +129,14 @@ def template():
 def main():
     assembly = cq.Assembly.load("Nodie-B-access.step")
     parts = {n.split("/")[-1]: pitch(s.moved(loc), TILT) for s, n, loc, _ in assembly}
+    # Generate the matching hatch, cup and hardware as a set. The baseline
+    # STEP uses M2.5 chamber posts and retains its own print files.
+    enclosure.rear(chamber_thread=3)
+    for side in (-1, 1):
+        del parts[f"Screw bridge {side} M2.5x8"]
+    for name, body in enclosure.parts.items():
+        if name in ("Audio hatch", "Speaker chamber") or " bridge " in name:
+            parts[name] = body
     modify(parts)
     template()
     save(parts, "a")

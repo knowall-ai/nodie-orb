@@ -215,7 +215,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         caps = []
         if wired and name == "Sleeve":
             v, t, caps = cut_solid(name, v, t, 0, -1, window=True)
-        if wired and name in (
+        if wired and not args.review and name in (
             "Insert hatch 2",
             "Insert hatch 3",
             "Insert cover 0",

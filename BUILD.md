@@ -1,6 +1,6 @@
 # Build Nodie Orb
 
-**[Option A build and two-plate projects](cad/solidcraft/fit/service/options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](cad/solidcraft/fit/service/options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. The 11-part print set, SD archive and flat seals below belong to the baseline design.
+**[Option A build and two-plate projects](cad/solidcraft/fit/service/options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](cad/solidcraft/fit/service/options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. Use [M2 and M3 inserts](cad/solidcraft/fit/service/options/a/#heat-set-insert-access) and the matching M3 speaker sample. The 11-part print set, SD archive and flat seals below belong to the baseline design.
 
 [Illustrated assembly guide](cad/solidcraft/fit/service/README.md) · [Print files](print/MK3S/README.md) · [Wiring diagram](cad/solidcraft/fit/service/AUDIO.md)
 

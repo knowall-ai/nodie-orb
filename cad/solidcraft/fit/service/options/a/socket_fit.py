@@ -52,7 +52,11 @@ def check():
     result = {}
     for hat, layout in [(False, "standard"), (True, "hat")]:
         env, usb = assembly(layout)
-        # Replace baseline printed parts with the proposed angled-seat assembly.
+        # Remove the superseded screws too. Their thread is part of the STEP
+        # name, so updating by name alone would leave both pairs in the check.
+        for side in (-1, 1):
+            del env[f"Screw bridge {side} M2.5x8"]
+            assert f"Screw bridge {side} M3x8" in parts
         env.update(
             {
                 k: v

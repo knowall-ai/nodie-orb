@@ -23,8 +23,8 @@ def cylinders(shape):
         yield round(surface.Radius(), 4), origin + d * min(ends), origin + d * max(ends)
 
 
-def audit(edition, display):
-    model = cq.Assembly.load(f"Nodie-B-{edition}.step")
+def audit(edition, display, *, step=None):
+    model = cq.Assembly.load(str(step) if step else f"Nodie-B-{edition}.step")
     threads, screws = {}, {}
     # The supplier's STEP splits the inside of each standoff into two faces.
     for radius, a, b in cylinders(display):

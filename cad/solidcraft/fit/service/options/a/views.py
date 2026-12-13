@@ -42,8 +42,53 @@ def separate(name, x, y, z, layout):
     return x, y, z
 
 
+# Caption centre, CAD body families, count, thread and length in mm.
+INSERT_ROWS = (
+    (449, ("rim", "cover", "mic", "mems", "amp"), 12, "M2", 3),
+    (810, ("side", "hatch", "foot", "bridge"), 14, "M3", 5),
+)
+
+
+def arrange_inserts(camera):
+    """Move the 26 original STEP meshes into a magnified hardware key."""
+    import bpy
+    import numpy as np
+    from mathutils import Matrix, Vector
+
+    bpy.context.view_layer.update()
+    inserts = [ob for ob in bpy.context.scene.objects if ob.name.startswith("Insert ")]
+    assert len(inserts) == 26
+    unit = camera.data.ortho_scale / 1200
+    for centre, families, count, _, length in INSERT_ROWS:
+        group = [ob for ob in inserts if ob.name.split()[1] in families]
+        assert len(group) == count
+        for index, ob in enumerate(group):
+            points = np.array([tuple(v.co) for v in ob.data.vertices])
+            origin = Vector(points.mean(axis=0))
+            # The ring axis is normal to the two parallel annular end faces.
+            axis = Vector(np.linalg.eigh(np.cov(points.T))[1][:, -1])
+            assert abs(np.ptp(points @ np.array(axis)) * 100 - length) < 0.002
+            turn = (
+                axis.rotation_difference(Vector((0, 0.84, 0.54))).to_matrix().to_4x4()
+            )
+            x = centre + 24 * (index - (count - 1) / 2)
+            position = Vector(((x - 600) * unit, (279 - 475) * unit, -8.6))
+            ob.matrix_world = (
+                camera.matrix_world
+                @ Matrix.Translation(position)
+                @ turn
+                @ Matrix.Scale(3, 4)
+                @ Matrix.Translation(-origin)
+            )
+    bpy.context.view_layer.update()
+
+
 def labels(args, tree, source, width, height):
     if args.exploded:
+        sizes = "".join(
+            f'<text x="{x}" y="518" text-anchor="middle" font-size="16" fill="#ffffff">{count} × {thread} · {length} mm</text>'
+            for x, _, count, thread, length in INSERT_ROWS
+        )
         items = [
             f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
           viewBox="0 0 1200 558" font-family="Lato, sans-serif" font-weight="bold">
@@ -55,7 +100,12 @@ def labels(args, tree, source, width, height):
           <text x="440" y="145" font-size="15" fill="#e8f1ff">Optional AI HAT+ 2</text>
           <path d="M442 157 H580 V255" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
           <circle cx="580" cy="255" r="4" fill="#c4fa76" stroke="#152718"/>
-          <text x="1150" y="519" text-anchor="end" font-size="15" fill="#dae7f8">Mechanical assembly   /   Wiring omitted</text></svg>"""
+          <path d="M180 442 H1158" stroke="#d9e7f6" stroke-opacity=".45"/>
+          <text x="180" y="480" font-size="19" fill="#ffffff">Brass inserts</text>
+          <text x="180" y="508" font-size="14" fill="#ffffff">Shown at 3× size</text>
+          {sizes}
+          <text x="1150" y="480" text-anchor="end" font-size="15" fill="#ffffff">Thread · length</text>
+          <text x="1150" y="508" text-anchor="end" font-size="14" fill="#f1f5ff">Wiring omitted</text></svg>"""
         ]
     elif args.underside:
         items = [

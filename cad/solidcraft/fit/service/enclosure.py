@@ -410,14 +410,14 @@ def flat_cup(original, inset=0.0):
     )
 
 
-def rear():
+def rear(chamber_thread=2.5):
     before = set(parts)
-    _rear_local()
+    _rear_local(chamber_thread)
     for key in parts.keys() - before:
         parts[key] = parts[key].translate((0, REAR_SHIFT, 0))
 
 
-def _rear_local():
+def _rear_local(chamber_thread):
     # A single sliding access module carries all three audio devices.
     cap = tube((0, 90.5, 0), 51.4, 4)
     cap = cq.Workplane("XY").newObject([cap]).edges(">Y").fillet(0.7).val()
@@ -431,7 +431,7 @@ def _rear_local():
             tube((25, 89, z), 1.35, 7),
         )
     # Top mic and bottom speaker load from opposite ends of the panel.
-    cap = sound(cap)
+    cap = sound(cap, chamber_thread)
     cap = mic(cap)
     cap = power(cap)
     for i, x in enumerate((22.54, 35.24)):
@@ -441,7 +441,10 @@ def _rear_local():
     put("Audio hatch", cap, "rear")
 
 
-def sound(cap):
+def sound(cap, thread=2.5):
+    # The M3 pilot is 0.4 mm wider. Keep the same 1.3 mm radial wall
+    # and 60 degree rib lead-in. The hatch outline and screw axes stay fixed.
+    post_r, clearance = {2.5: (3.2, 1.4), 3: (3.4, 1.7)}[thread]
     # Seat and widened bosses stay inside the removable hatch silhouette.
     # Preserve the full 32 mm acoustic throat and both gasket lands. Two
     # 37 degree chords and a short bridge replace the top of the 34 mm arc.
@@ -470,10 +473,10 @@ def sound(cap):
     for side in (-1, 1):
         x = side * POST_X
         wing = block(21 if side > 0 else -29.1, POST_Y - 3.25, -45.5, 8.1, 6.5, 3.5)
-        post = tube((x, POST_Y, -43), 3.2, 29, Z)
+        post = tube((x, POST_Y, -43), post_r, 29, Z)
         # A narrow spine grows straight out of the inside face. Flare it
         # at 60 degrees into each insert post and into the baffle edge.
-        spread = POST_Y + 2 * SLOPE
+        spread = POST_Y + (post_r - 1.2) * SLOPE
         rib = (
             cq.Workplane("XY", origin=(x, 0, -42.5))
             .polyline(
@@ -481,8 +484,8 @@ def sound(cap):
                     (-1.2, 91),
                     (1.2, 91),
                     (1.2, spread),
-                    (3.2, POST_Y),
-                    (-3.2, POST_Y),
+                    (post_r, POST_Y),
+                    (-post_r, POST_Y),
                     (-1.2, spread),
                 ]
             )
@@ -505,13 +508,13 @@ def sound(cap):
             .val()
         )
         seat = seat.fuse(wing.fuse(post, rib, gusset).intersect(limit))
-        seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, 2.5, "rear", 6)
+        seat = socket(seat, "bridge " + str(side), (x, POST_Y, -14), NZ, thread, "rear", 6)
         lug = block(
             18 if side > 0 else -POST_X, POST_Y - 3.45, -14, POST_X - 18, 6.9, 3
         )
         lug = lug.fuse(tube((x, POST_Y, -14), 3.45, 3, Z))
-        cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), 1.4, 6, Z))
-        bolt("bridge " + str(side), (x, POST_Y, -11), NZ, 2.5, 8, "speaker")
+        cup = cup.fuse(lug).cut(tube((x, POST_Y, -15), clearance, 6, Z))
+        bolt("bridge " + str(side), (x, POST_Y, -11), NZ, thread, 8, "speaker")
     cup = cup.cut(tube((*WIRE_XY, -15), WIRE_R, 6, Z))
     put("Speaker chamber", flat_cup(cup), "speaker")
     # Installed closed-cell foam and cured sealant envelopes. Wire omitted.
