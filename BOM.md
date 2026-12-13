@@ -1,10 +1,10 @@
 # Nodie Orb parts list
 
-**[Option A build and two-plate projects](cad/solidcraft/fit/service/options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](cad/solidcraft/fit/service/options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. The 11-part print set, SD archive and flat seals below belong to the baseline design. Add thin electrically insulating transfer adhesive for the mic wedge, about 0.10 mm installed.
+[Wired assembly](cad/solidcraft/fit/service/options/a/exploded.png) · [Build guide](BUILD.md) · [Mechanical STEP](cad/solidcraft/fit/service/options/a/Nodie-A.step) · [Print files](cad/solidcraft/fit/service/options/a/#print-option-a) · [USB-C mount comparison](README.md#how-the-usb-c-power-lead-connects)
 
-[Wired Option A assembly](cad/solidcraft/fit/service/options/a/exploded.png) · [Baseline build sequence](cad/solidcraft/fit/service/README.md) · [Baseline exploded view](renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
+Quantities cover one 12-part Nodie Orb (Option A). Use the [angled duct and microphone rings](cad/solidcraft/fit/service/options/a/foam.svg) with the standard driver and chamber rings. Add thin electrically insulating transfer adhesive for the mic wedge, about 0.10 mm installed. The two print projects include the Pimoroni hatch. For the [optional Amazon extension](cad/solidcraft/fit/service/options/a/slotted/), allow two extra M3 × 5 mm inserts and replace the two M3 × 6 mm socket screws with M3 × 8 mm countersunk screws.
 
-Quantities cover one Nodie Orb. Both Pi configurations use the same printed set. Use the [12-part Option A projects](cad/solidcraft/fit/service/options/a/print/) or the baseline [eleven printed parts](cad/solidcraft/fit/service/ACCESS.md#build-one-complete-set). For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
+For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](BUILD.md#assembly-order) before printing the body.
 
 ## Where to buy in the UK
 
@@ -118,7 +118,7 @@ Keep these out of the reference order until checked.
 
 The pad sits between the speaker magnet and the chamber roof. Measure the gap with the speaker seated on its gasket. For the standard assembly, **installed thickness ≈ 27 mm minus rim-to-magnet depth**. The 25 mm STEP model leaves 2 mm. The [drawing on page 4](https://cdn-shop.adafruit.com/product-files/3968/H-23071740-02.pdf#page=4) implies about 6 mm, and the [product page](https://www.adafruit.com/product/3968) lists a 20 mm height. Measure the actual speaker before choosing foam.
 
-Cut one **14 × 6 mm** piece of soft foam slightly thicker than the measured gap. For a trial, cut 14 mm lengths of The Pi Hut’s 1 mm thick tape and layer as needed. Leave the magnet-side liner on during fitting. The tape’s stiffness and long-term compression are unverified. On the [speaker test piece](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first), both chamber ears should seat without force, the rim should stay put and the cone should move freely.
+Cut one **14 × 6 mm** piece of soft foam slightly thicker than the measured gap. For a trial, cut 14 mm lengths of The Pi Hut’s 1 mm thick tape and layer as needed. Leave the magnet-side liner on during fitting. The tape’s stiffness and long-term compression are unverified. On the [speaker test piece](cad/solidcraft/fit/service/options/a/parts/Speaker-test.stl), both chamber ears should seat without force, the rim should stay put and the cone should move freely.
 
 ### Speaker duct seal
 

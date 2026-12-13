@@ -2,6 +2,26 @@
 
 The gallery shows the Pi 5 and optional AI HAT+ 2 in the same enclosure. CadQuery exports the mechanical parts and SolidCraft imports the STEP. Blender Cycles renders the assembly with supplier geometry. The Pi mesh skips details under 1 mm. Only the portrait region of the [screen texture source](../cad/solidcraft/fit/assets/display-source.png) appears on the LCD. The internal views use a [drawing-based SC1148 model](../cad/solidcraft/fit/service/README.md#active-cooler-reference). Both cutaways weld coincident mesh vertices and trim closed solids. Light grey marks exposed plastic. The vents and bores remain open.
 
+## Current gallery
+
+The [README](../README.md) uses the [12-part assembly](../cad/solidcraft/fit/service/options/a/). The two bed views read the mesh and placement of each part from the corresponding 3MF. PrusaSlicer adds the brim, skirt and supports at slice time. The [slotted hatch](../cad/solidcraft/fit/service/options/a/slotted/#rebuild) uses its own STEP and render commands.
+
+Follow the [assembly and render steps](../cad/solidcraft/fit/service/options/a/#reproduce) for the snapshots, Pi cutaway and wired exploded view. From `cad/solidcraft/fit/service`, use the same Blender Python environment for these views.
+
+```sh
+src=/tmp/ndfit/option-a
+python ../product.py --snapshots "$src" --studio --width 1440 --samples 9 --out options/a/studio.png
+python ../product.py --snapshots "$src" --rear --width 960 --samples 6 --out options/a/rear.png
+python ../product.py --snapshots "$src" --socket --width 890 --samples 6 --out options/a/pimoroni.png
+python ../product.py --snapshots "$src" --cutaway --hat --width 1280 --samples 7 --out options/a/hat.png
+python ../product.py --snapshots "$src" --uncovered --width 890 --samples 6 --out options/a/uncovered.png
+python ../product.py --review --underside --width 890 --samples 6
+python ../product.py --review --plate A --width 1000 --samples 6
+python ../product.py --review --plate B --width 1000 --samples 6
+```
+
+## Earlier 11-part gallery and reference files
+
 | View | Details |
 |---|---|
 | [MK3S+ plate A](Nodie-plate-A.png) and [plate B](Nodie-plate-B.png) | The [two print projects](../print/MK3S/README.md#two-flat-plates) supply the meshes and positions. The grid shows the 250 × 210 mm print area. Only printed parts appear. PrusaSlicer generates the brim, skirt and supports when you slice. |
