@@ -60,7 +60,7 @@ One each unless stated. Choose one Pi and one memory card. Check the [display pa
 
 | Optional workshop tool | Amazon UK | The Pi Hut | Pimoroni | Adafruit | Selection and fit |
 |---|---|---|---|---|---|
-| 1 × open-barrel micro crimper | [Check ENGINEER PAD-11](https://www.amazon.co.uk/dp/B00IWD9XT6) | — | — | — | Choose the complete tool with size S dies. PAD-11S is the spare die set alone. |
+| 1 × open-barrel micro crimper | [Check ENGINEER PAD-11](https://www.amazon.co.uk/dp/B00IWD9XT6) **Prime** | — | — | — | Choose the complete tool with size S dies. PAD-11S is the spare die set alone. |
 
 [ENGINEER’s compatibility chart, page 5](https://www.engineertools-jp.com/_files/ugd/104650_6e17d0e74c9f4c8fa815527c997276de.pdf#page=5) lists the PAD-11 for Molex 50058 and 50125 reference terminals. Compatibility with Komodo’s contacts is unconfirmed. Test a spare plug and socket contact for retention, insulation grip and full seating before making the loom.
 
