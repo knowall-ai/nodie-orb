@@ -42,11 +42,11 @@
       3.0945
     ]
   ],
-  "tested": 343,
+  "tested": 324,
   "bought": {
     "screen": {
       "solids": 1,
-      "candidate_pairs": 17,
+      "candidate_pairs": 16,
       "sha256": "8fbd9fc049e70864248af4b87fa3432308a9c953ba23cd5f3444a4c4fbd26b7d"
     },
     "pi": {

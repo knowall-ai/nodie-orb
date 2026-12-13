@@ -29,12 +29,10 @@ if __name__ == "__main__":
     ]
     trial = [sizes[0]]
     for x, y, od, id_, t, title in (
-        (78, 78, 139.5, 135.6, 0.48, "Seam"),
-        (78, 78, 124.8, 120.4, 0.55, "Display"),
-        (38, 182, 39.9, 34, 1, "Speaker"),
-        (104, 182, 36, 32, 0.75, "Duct"),
-        (169, 182, 44.4, 41.2, 0.8, "Chamber"),
-        (104, 229, 6.4, 4.6, 1.87, "MEMS"),
+        (38, 50, 39.9, 34, 1, "Speaker"),
+        (104, 50, 36, 32, 0.75, "Duct"),
+        (169, 50, 44.4, 41.2, 0.8, "Chamber"),
+        (104, 105, 6.4, 4.6, 1.87, "MEMS"),
     ):
         row = [title, 1, od, id_, t, "Confirm uncompressed foam thickness"]
         sizes.append(row)
@@ -44,8 +42,8 @@ if __name__ == "__main__":
             svg.append(f'<circle cx="{x}" cy="{y}" r="{dia / 2}"/>')
         labels.append(
             (
-                151 if y == 78 else x - 17,
-                52 if title == "Seam" else 67 if y == 78 else y + od / 2 + 5,
+                x - 17,
+                y + od / 2 + 5,
                 f"{title} {t} mm",
             )
         )
@@ -74,18 +72,18 @@ if __name__ == "__main__":
             csv.writer(output, lineterminator="\n").writerows(rows)
     svg.extend(
         [
-            '<rect x="20" y="226" width="14" height="6"/>',
-            '<path d="M20 255v5m0 -2.5h100m0 -2.5v5"/></g>',
+            '<rect x="20" y="103" width="14" height="6"/>',
+            '<path d="M20 145v5m0 -2.5h100m0 -2.5v5"/></g>',
             '<g font-family="sans-serif" font-size="3.4">',
         ]
     )
     labels.extend(
         [
-            (18, 239, "Magnet pad 2 mm nominal"),
-            (20, 266, "Check 100 mm between ticks. Print A4 at 100%."),
+            (18, 116, "Magnet pad 2 mm nominal"),
+            (20, 156, "Check 100 mm between ticks. Print A4 at 100%."),
             (
                 20,
-                274,
+                164,
                 "Labels give installed thickness. Select compliant stock to suit the measured gap.",
             ),
         ]
@@ -134,7 +132,7 @@ if __name__ == "__main__":
             (
                 20,
                 168,
-                "Use the standard display ring if the screen moves, flexes or touches the fascia.",
+                "Use separate speaker and chamber rings if either rim leaks.",
             ),
             (
                 20,

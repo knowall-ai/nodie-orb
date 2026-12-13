@@ -93,15 +93,12 @@ def check(parts, hatch, sleeve):
         for r in [ri - 0.2, ro + 0.2]:
             covers(part, annulus(y, z, r - 0.1, r + 0.1, depth))
     assert common(sleeve, tube((0, DUCT_Y + 0.5, 46), 1.25, 2, Z)) < 1e-4
-    # The existing rings are replaced and the standard display and seam rings
-    # omitted. Test the modified solids in their installed positions.
+    # Test the replacement acoustic rings and modified solids in place.
     removed = {
         "Driver gasket",
         "Duct seal",
         "MEMS seal",
         "Chamber gasket",
-        "Face gasket",
-        "Edge seal",
         "Sleeve",
         "Audio hatch",
     }

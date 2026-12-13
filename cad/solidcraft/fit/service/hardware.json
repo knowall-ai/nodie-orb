@@ -1,6 +1,5 @@
 {
   "quantities": {
-    "Face gasket": 1,
     "M4x6": 4,
     "Insert": 26,
     "M2x8": 6,
@@ -9,7 +8,6 @@
     "Clamp": 1,
     "Riser": 4,
     "M2.5x18": 4,
-    "Edge seal": 1,
     "Foot FL": 1,
     "Foot FR": 1,
     "Foot RL": 1,
@@ -36,14 +34,6 @@
     "Audio hatch": 1
   },
   "nominal_bounds_mm": {
-    "Face gasket": [
-      -62.4,
-      0.45,
-      -62.4,
-      62.4,
-      1.0,
-      62.4
-    ],
     "Screw display 0 M4x6": [
       -41.4,
       11.3,
@@ -283,14 +273,6 @@
       25.25,
       29.326,
       23.75
-    ],
-    "Edge seal": [
-      -69.75,
-      12.0,
-      -69.75,
-      69.75,
-      12.48,
-      69.75
     ],
     "Insert hatch 0": [
       -39.09,
