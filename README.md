@@ -4,6 +4,16 @@
 
 # Nodie Orb
 
+## Audio mount review · Option C
+
+**[Independent audio mounts](cad/solidcraft/fit/service/options/c/)** · [Cutaway](cad/solidcraft/fit/service/options/c/cutaway.png) · [Exploded view](cad/solidcraft/fit/service/options/c/exploded.png) · [Seal detail](cad/solidcraft/fit/service/options/c/detail.png)
+
+This branch includes a separate CAD proposal. The build guide, gallery and printer files below describe the baseline enclosure.
+
+[![Option C cutaway](cad/solidcraft/fit/service/options/c/cutaway.png)](cad/solidcraft/fit/service/options/c/)
+
+## Baseline enclosure
+
 Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. The **[Nodie](https://github.com/knowall-ai/nodie)** web client brings her portrait and orange voice ring to the desk. The idle display and voice controls depend on your client version. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
 
 <p align="center">

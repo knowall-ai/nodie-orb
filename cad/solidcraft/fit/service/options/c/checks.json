@@ -1,0 +1,174 @@
+{
+  "tool_envelope_mm": {
+    "shaft": [
+      4,
+      75
+    ],
+    "grip": [
+      28,
+      90
+    ]
+  },
+  "joints": [
+    {
+      "name": "shelf -1",
+      "seat": [
+        -24.5,
+        65,
+        -45.5
+      ],
+      "tightening_axis": [
+        0,
+        0,
+        1
+      ],
+      "engagement_mm": 5,
+      "head_radial_play_mm": 0.4,
+      "driver_radial_clearance_mm": 1.3
+    },
+    {
+      "name": "mic -12.85",
+      "seat": [
+        -12.85,
+        75.5,
+        44
+      ],
+      "tightening_axis": [
+        0,
+        0,
+        -1
+      ],
+      "engagement_mm": 3,
+      "head_radial_play_mm": 0.5,
+      "driver_radial_clearance_mm": 0.4
+    },
+    {
+      "name": "shelf 1",
+      "seat": [
+        24.5,
+        65,
+        -45.5
+      ],
+      "tightening_axis": [
+        0,
+        0,
+        1
+      ],
+      "engagement_mm": 5,
+      "head_radial_play_mm": 0.4,
+      "driver_radial_clearance_mm": 1.3
+    },
+    {
+      "name": "mic 12.85",
+      "seat": [
+        12.85,
+        75.5,
+        44
+      ],
+      "tightening_axis": [
+        0,
+        0,
+        -1
+      ],
+      "engagement_mm": 3,
+      "head_radial_play_mm": 0.5,
+      "driver_radial_clearance_mm": 0.4
+    }
+  ],
+  "checked_screws": [
+    "Screw shelf -1 M3x10",
+    "Screw mic -12.85 M2x8",
+    "Screw mems -5.715 M2x6",
+    "Screw bridge -1 M2.5x8",
+    "Screw shelf 1 M3x10",
+    "Screw mic 12.85 M2x8",
+    "Screw mems 5.715 M2x6",
+    "Screw bridge 1 M2.5x8",
+    "Screw hatch 0 M3x8",
+    "Screw hatch 1 M3x8",
+    "Screw hatch 2 M3x8",
+    "Screw hatch 3 M3x8"
+  ],
+  "booleans": {
+    "tip clearance": 4,
+    "insert approach": 2,
+    "driver head": 12,
+    "driver shaft": 12,
+    "front loading": 6,
+    "installed": 87,
+    "new mic lead": 11,
+    "AI-HAT-2-overlay.step": 18,
+    "audio-pi.step": 14,
+    "audio-hat.step": 16
+  },
+  "interference_limit_mm3": 0.001,
+  "nominal_stroke_mm": 1,
+  "front_load_boxes_mm": [
+    [
+      "speaker wings",
+      [
+        -29.5,
+        -20,
+        -45.5,
+        59,
+        97.25,
+        37.3
+      ]
+    ],
+    [
+      "speaker base",
+      [
+        -22.6,
+        -20,
+        -45.5,
+        45.2,
+        117.5,
+        37.3
+      ]
+    ],
+    [
+      "duct seal free",
+      [
+        -18,
+        -20,
+        -45.6,
+        36,
+        113,
+        3.6
+      ]
+    ],
+    [
+      "mic arms",
+      [
+        -16.35,
+        -20,
+        32,
+        32.7,
+        99,
+        12
+      ]
+    ],
+    [
+      "mic centre",
+      [
+        -8.6,
+        -20,
+        32,
+        17.2,
+        104,
+        15.42
+      ]
+    ],
+    [
+      "mic seal free",
+      [
+        -3.2,
+        -20,
+        44.93,
+        6.4,
+        98.7,
+        2.87
+      ]
+    ]
+  ]
+}
