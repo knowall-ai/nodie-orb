@@ -111,7 +111,7 @@ Keep these out of the reference order until checked.
 
 - **Wire.** The [TUOFENG 26 AWG](https://www.amazon.co.uk/dp/B07G732HNX) and [30 AWG](https://www.amazon.co.uk/dp/B07G712DY4) kits showed Prime. The 26 AWG jacket is about Ø1.5 mm. Consider it only for the speaker after checking the wire seal. Verify the 30 AWG jacket before using it for signals.
 - **Speaker.** [Grobo](https://www.amazon.co.uk/dp/B0H2LXFCD6) and [another 40 mm pair](https://www.amazon.co.uk/dp/B0B3WK2DG9) list 4 Ω and 5 W. Neither establishes the Adafruit 3968 frame, depth or tab positions.
-- **Panel lead.** [YINGAYOU](https://www.amazon.co.uk/dp/B0GF6GF366) is 30 cm. Check the bend, extra length, flange, socket reach and [power requirements](#rear-usb-c-power). The [JSADZKJ listing](https://www.amazon.co.uk/dp/B0FQNPK1SQ) mentions Type-E as well as USB-C. Confirm both ends before considering it.
+- **Panel lead.** [YINGAYOU](https://www.amazon.co.uk/dp/B0GF6GF366) is 30 cm. Use the [slotted hatch sample](cad/solidcraft/fit/service/options/a/slotted/) to check this alternative. Allow two additional M3 × 5 mm brass inserts and substitute two 90° countersunk M3 × 8 screws for the M3 × 6 socket screws. Check the bend, extra length, flange, socket reach and [power requirements](#rear-usb-c-power). The [JSADZKJ listing](https://www.amazon.co.uk/dp/B0FQNPK1SQ) mentions Type-E as well as USB-C. Confirm both ends before considering it.
 - **Filament.** [ERYONE](https://www.amazon.co.uk/dp/B0D6G98F3K) and [TINMORRY](https://www.amazon.co.uk/dp/B0BYZC99QH) PETG-CF require their own profiles and a new slice.
 
 ### Speaker magnet pad
