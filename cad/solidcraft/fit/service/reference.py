@@ -16,8 +16,7 @@ if __name__ == "__main__":
     d = Path("local")
     d.mkdir(exist_ok=True)
     assembly = cq.Assembly(name="B-fit-reference")
-    housing = cq.importers.importStep("Nodie-B-access.step")
-    assembly.add(cq.Compound.makeCompound(housing.vals()), name="Mechanical")
+    assembly.add(cq.Assembly.load("Nodie-B-access.step"), name="Mechanical")
     for k in FILES:
         ref = placed(k)
         print(k, len(ref.Solids()), flush=True)

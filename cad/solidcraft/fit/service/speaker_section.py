@@ -10,6 +10,7 @@ from shapely.geometry import box
 from shapely.ops import polygonize, unary_union
 
 from enclosure import GRILLE_ANGLE, THROAT_Z
+from gasket_style import srgb
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -104,15 +105,16 @@ def section(k, color, side=False):
     patch(ax2 if side else ax, shape, color, ink)
 
 
+red = srgb()
 for k, c in [
     ("Sleeve", "#9caebe"),
     ("Audio hatch", "#bdcbd6"),
     ("3968", "#404e5d"),
-    ("Driver gasket", "#fa9c47"),
-    ("Duct seal", "#fa9c47"),
+    ("Driver gasket", red),
+    ("Duct seal", red),
     ("Magnet pad", "#fa9c47"),
     ("Speaker chamber", blue),
-    ("Chamber gasket", "#fa9c47"),
+    ("Chamber gasket", red),
 ]:
     section(k, c)
     section(k, c, side=True)

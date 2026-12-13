@@ -84,7 +84,8 @@ Dimensions in mm. Measure countersunk screws from the flat top of the head to th
 | 6 | [M2 × 6](https://www.amazon.co.uk/s?k=M2+6mm+low+profile+screws) | Two each for the amp, mic board and port cover. General M2 head ≤ Ø3.8 × 1.5. |
 | 2 | Black M3 × 6 countersunk, 90° · [DIN 965 dimensions](https://static.mercateo.com/a0/a9ebb46da4d94f64a151322fe6150be5/pdf/tds_din_965.pdf) · [UK search](https://www.amazon.co.uk/s?k=M3+6+DIN+965+countersunk+black) | Rear USB-C socket. Check the included M3 screws first. The model assumes a Ø5.6 × 1.65 mm cross-recessed head and 6 mm overall length. Pimoroni confirms the thread size only. |
 | 12 + 2 + 12 | [Knurled brass heat-set inserts](https://www.amazon.co.uk/s?k=M2+M2.5+M3+short+heat+set+inserts) | M2 length 3, M2.5 length 4, M3 length 5. Pilot diameters 3.2, 3.8, 4.2 respectively. Adjust for the chosen insert. |
-| 1 set | [Closed-cell foam sheets · Amazon UK search](https://www.amazon.co.uk/s?k=thin+closed+cell+foam+sheet+assorted+thickness) | Select stock for each compressed gap. Use either the [standard A4 template](cad/solidcraft/fit/service/gaskets.svg) or the [three-ring trial](#three-ring-trial). Save an offcut for the pad below. |
+| 1 set | [Closed-cell foam sheets · Amazon UK search](https://www.amazon.co.uk/s?k=single+sided+self+adhesive+closed+cell+foam+sheet) | Use single-sided adhesive foam. Include the backing adhesive in the thickness. Use either the [standard A4 template](cad/solidcraft/fit/service/gaskets.svg) or the [three-ring trial](#three-ring-trial). Save an offcut for the pad below. |
+| 2 strips | Smooth 0.05 mm film offcuts | 38 and 8 mm wide, long enough to reach out through the front. Temporary [hatch fitting aids](cad/solidcraft/fit/service/README.md#sliding-seals). Remove both. |
 | 1 | [Speaker magnet pad](#speaker-magnet-pad) · 14 × 6 mm | Cut from soft foam. [The Pi Hut 103427](https://thepihut.com/products/double-sided-foam-tape-10m) is an optional fit-test material. Choose the 6 mm width. |
 | Small amount | [Electronics-grade neutral-cure silicone, ASI 388](https://www.amazon.co.uk/dp/B0063U2RT8) | Seal around both insulated wires at the chamber roof. Confirm compatibility before application. |
 | 11 parts | [Prusament PETG Carbon Fiber](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) · [Amazon UK search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | [Individual STLs](cad/solidcraft/fit/service/print) including the four feet. Excludes three test pieces. |
@@ -97,7 +98,7 @@ Cut one **14 × 6 mm** piece of soft foam slightly thicker than the measured gap
 
 ### Speaker duct seal
 
-This thin ring seals the underside of the speaker shelf to the sound passage. Include it in the foam set above. The larger chamber gasket sits on the opposite face.
+Stick this thin ring to the flat sleeve floor around the sound passage. Its free face seals against the underside of the speaker shelf. Include it in the foam set above. The larger chamber gasket sits on top of the hatch shelf.
 
 Use the same foam assortment as the other seals. The flat duct ring measures **36 mm outside and 32 mm inside, with a 0.75 mm installed gap**. A 1 mm foam sample needs to compress by 25%. Check that the hatch seats without forcing it.
 

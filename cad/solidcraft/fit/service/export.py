@@ -3,11 +3,14 @@
 import json
 from collections import Counter
 from pathlib import Path
+
 import cadquery as cq
 import trimesh
-from check import build, reserves, parts, groups, pitch, cable
-from scene import mesh
+
+from check import build, cable, groups, parts, pitch, reserves
 from enclosure import REAR_RIM
+from gasket_style import GASKETS, srgb
+from scene import mesh
 from vendor import CACHE, bounds
 
 rigid = [
@@ -20,16 +23,7 @@ rigid = [
     "Speaker chamber",
 ]
 
-soft = [
-    "Edge seal",
-    "Face gasket",
-    "Driver gasket",
-    "Chamber gasket",
-    "Wire seal",
-    "Duct seal",
-    "Magnet pad",
-    "MEMS seal",
-]
+soft = [*GASKETS, "Wire seal", "Magnet pad"]
 
 
 def write_stl(name, s):
@@ -71,8 +65,9 @@ def write_stl(name, s):
 
 def make():
     build()
-    from mems import microphone
     import shutil
+
+    from mems import microphone
 
     folder = CACHE / "access"
     folder.mkdir(exist_ok=True)
@@ -81,9 +76,11 @@ def make():
     models = {}
     checks = {}
     Path("print").mkdir(exist_ok=True)
+    assert set(GASKETS) <= parts.keys()
+    red = cq.Color(*srgb())
     for k, s in parts.items():
         part = pitch(s)
-        assembly.add(part, name=k)
+        assembly.add(part, name=k, color=red if k in GASKETS else None)
         if k.startswith("Foot "):
             checks[k] = write_stl(k, part)
         if k in rigid:

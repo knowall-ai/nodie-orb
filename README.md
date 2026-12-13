@@ -20,9 +20,11 @@ A Raspberry Pi 5 sits behind the display. It runs the Nodie web client in kiosk 
 
 ### Exploded view
 
-[![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
+[![Exploded Nodie Orb showing the purple USB-C extension from the Pi to the rear socket, the optional AI HAT+ 2, six red foam gaskets and the separate microphone, amplifier and speaker leads](renders/Nodie-optional-HAT-exploded.png)](renders/Nodie-optional-HAT-exploded.png)
 
 The **purple USB-C lead** connects the rear socket directly to the Pi. The **green cable** connects the GPIO header to the removable rear hatch. From there, blue leads to the microphone and yellow to the amplifier. The orange pair connects the amplifier to the speaker.
+
+The **six red gaskets** seal the display, case seam, microphone, speaker rim, chamber and duct. The speaker rim and chamber rings sit side by side on the same shelf. [How to fit the seals as the hatch slides in](cad/solidcraft/fit/service/README.md#sliding-seals)
 
 The cables run inside the shell. The exploded view opens the side wall and stretches the cables so you can trace their paths. The [audio guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) shows how to route them during assembly.
 

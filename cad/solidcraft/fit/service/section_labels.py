@@ -51,7 +51,7 @@ def exploded_layer(tree, source, width, height, hat, join):
         <g font-weight="bold" fill="#f5f9ff">
         <text x="48" y="58" font-size="24">Nodie Orb</text>
         <text x="48" y="83" fill="#c5d2e3" font-size="13" letter-spacing="1.6">{variant}</text>
-        <text x="48" y="132" font-size="14" letter-spacing="1.3">POWER &amp; AUDIO</text>
+        <text x="48" y="113" font-size="14" letter-spacing="1.3">POWER, AUDIO &amp; SEALS</text>
         <path d="M{x - 10} {y} h20" stroke="#f5f9ff" stroke-width="1.6" stroke-dasharray="4 4"/>
         <path d="M{x} {y + 6} v22" stroke="#f5f9ff" stroke-width="1.3"/>
         <text x="{x}" y="{y + 46}" font-size="15" text-anchor="middle">Hatch disconnect</text>"""
@@ -63,9 +63,10 @@ def exploded_layer(tree, source, width, height, hat, join):
             ("Microphone", "#48cdff"),
             ("Amplifier input", "#ffce52"),
             ("Speaker pair", "#ff7543"),
+            ("Foam gaskets", "#ff354e"),
         ]
     ):
-        yy = 155 + 25 * i
+        yy = 134 + 23 * i
         items.append(
             f'<path stroke="{colour}" d="M50 {yy} h25" stroke-width="5" stroke-linecap="round"/><text x="88" y="{yy + 5}" font-size="16">{label}</text>'
         )

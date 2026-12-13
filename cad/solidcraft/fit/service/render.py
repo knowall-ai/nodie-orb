@@ -7,6 +7,7 @@ from pathlib import Path
 from mathutils import Matrix, Vector
 from pose import PIVOT, TILT
 
+from .gasket_style import GASKET_RGB, GASKETS
 from .preview_lead import SNAPSHOT
 
 
@@ -61,6 +62,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
     blue = material("I2S", (0.025, 0.16, 0.34), 0.33)
     green = material("Solder mask", (0.012, 0.21, 0.089), 0.37)
     grey = material("Nylon", (0.088, 0.099, 0.112), 0.49)
+    gasket = material("Red foam gasket", GASKET_RGB, 0.72)
     palette = {
         "screen": assign("Waveshare 4 DSI C"),
         "Board": green,
@@ -81,7 +83,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         "Audio hatch": shell,
         "Speaker chamber": grey,
         "Wire seal": rubber,
-        "Chamber gasket": rubber,
+        **dict.fromkeys(GASKETS, gasket),
         "Amp terminal": green,
     }
     data = a["objects"]
@@ -196,7 +198,9 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             args.uncovered and group == "cover"
         ):
             continue
-        if args.carrier and group not in ("rear", "cable", "amp", "mic", "speaker"):
+        if args.carrier and (
+            group not in ("rear", "cable", "amp", "mic", "speaker") or name == "Duct seal"
+        ):
             continue
         m = palette.get(name, assign(name))
         if name.startswith(("Insert", "Thread")):
@@ -217,7 +221,7 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             continue
         profile = args.section and (
             group in ("case", "cover", "lock")
-            or name in ("Audio hatch", "Speaker chamber", "Chamber gasket", "Duct seal")
+            or name in ("Audio hatch", "Speaker chamber", "Chamber gasket", "Duct seal", "Driver gasket", "Magnet pad")
             or name.startswith(("Insert bridge", "Screw bridge"))
         )
         if profile or (
@@ -254,15 +258,28 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         ob.rotation_euler.z = yaw
         if args.exploded:
             x, y, z = layout[group]
-            if name in (
-                "Speaker chamber",
-                "Wire seal",
-                "Magnet pad",
-                "Chamber gasket",
-            ) or name.startswith("Screw bridge"):
+            if name in ("Speaker chamber", "Wire seal") or name.startswith("Screw bridge"):
                 z += 48
                 if name.startswith("Screw bridge"):
                     z += 11
+            # Pull each seal off its mating parts. The two concentric
+            # speaker rings share one shelf and separate here for clarity.
+            if name == "Fascia":
+                x -= 25
+                z -= 10
+            elif name == "Face gasket":
+                x -= 4
+                z -= 22
+            elif name == "Edge seal":
+                x += 76
+            elif group == "front":
+                x += 58
+            if name == "MEMS seal":
+                z += 13
+            if name == "Magnet pad":
+                z += 9
+            if name in ("Chamber gasket", "Driver gasket", "Duct seal"):
+                z -= {"Chamber gasket": 12, "Driver gasket": 29, "Duct seal": 42}[name]
             if group == "cover":
                 distance = 0.94 if name.startswith("Screw") else 0.76
                 ob.location += rot @ Vector((distance, 0, -0.26))
