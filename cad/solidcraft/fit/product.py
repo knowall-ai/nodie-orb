@@ -519,14 +519,16 @@ if args.section and not args.review:
     from service.section_labels import layer
 
     image_output = layer(tree, image_output, width, height)
-if args.studio and args.exploded and not args.review:
+if args.studio and args.exploded:
     from service.exploded_audio import add_wiring
     from service.section_labels import exploded_layer
 
-    join = add_wiring(args.hat, args.snapshots, obj, material)
-    image_output = exploded_layer(tree, image_output, width, height, args.hat, join)
+    socket = review.socket_layout() if args.review else None
+    join = add_wiring(args.hat, args.snapshots, obj, material, socket)
+    if not args.review:
+        image_output = exploded_layer(tree, image_output, width, height, args.hat, join)
 if args.review:
-    image_output = review.labels(args, tree, image_output, width, height)
+    image_output = review.labels(args, tree, image_output, width, height, join if args.exploded else None)
 elif args.section or args.cutaway:
     from service.section_labels import cutaway_key
 

@@ -11,7 +11,7 @@ from mathutils.bvhtree import BVHTree
 from .preview_lead import SNAPSHOT
 
 
-def add_wiring(hat, snapshots, obj, material):
+def add_wiring(hat, snapshots, obj, material, socket=None):
     bpy.context.view_layer.update()
     scene = bpy.context.scene
     camera = scene.camera
@@ -62,6 +62,29 @@ def add_wiring(hat, snapshots, obj, material):
         line.materials.append(mat)
         leads.append(lead)
 
+    if socket:
+        # The HAT version has upward solder tails. Rescale only the two
+        # rectangular envelopes to the bounds checked by socket_fit.py.
+        assert hat
+        for key, zone in (
+            ("GPIO socket", "GPIO socket"),
+            ("GPIO fanout", "tails and insulation"),
+        ):
+            vertices, faces = data[key]
+            bb = socket[zone]["xyz_min_max_mm"]
+            lo = list(map(min, zip(*vertices)))
+            hi = list(map(max, zip(*vertices)))
+            data[key] = (
+                [
+                    [
+                        bb[i] + (v[i] - lo[i]) * (bb[i + 3] - bb[i]) / (hi[i] - lo[i])
+                        for i in range(3)
+                    ]
+                    for v in vertices
+                ],
+                faces,
+            )
+
     for name, mat, parent in [
         ("GPIO socket", plug, board),
         ("GPIO fanout", gpio, board),
@@ -95,8 +118,8 @@ def add_wiring(hat, snapshots, obj, material):
             pin("Sleeve", 0, 50, 15),
             pin("Sleeve", 0, 103, 12),
             guide(857 if hat else 822, 193, 12.98 if hat else 12.79),
-            guide(902 if hat else 866, 144, 13.2),
-            guide(964 if hat else 938, 141, 13.35),
+            guide(902 if hat else 866, 115 if socket else 144, 13.2),
+            guide(964 if hat else 938, 113 if socket else 141, 13.35),
             pin(housing, mid.x, lo.y - 10, mid.z),
             pin(housing, mid.x, lo.y, mid.z),
         ],
@@ -111,15 +134,23 @@ def add_wiring(hat, snapshots, obj, material):
             centre + Vector((side * 0.12, 0, 0))
         ) @ Matrix.Rotation(math.pi / 2, 4, "Y")
         part(name, plug, transform @ Matrix.Translation(-anchor))
-    start = pin(board, 19, 51.126 if hat else 37.146, -32.35)
+    if socket:
+        trunk = [
+            pin(board, 18, 55.5, -21),
+            pin(board, 19, 55.5, -13),
+            pin(board, 31, 55.5, -13),
+            pin(board, 33, 55.5, -34),
+        ]
+    else:
+        trunk = [pin(board, 19, 51.126 if hat else 37.146, -32.35)]
     left = centre - Vector((0.155, 0, 0))
     right = centre + Vector((0.155, 0, 0))
     cable(
         "Pi trunk",
         gpio,
-        1.85,
+        2.4 if socket else 1.85,
         [
-            start,
+            *trunk,
             guide(585 if hat else 455, 351 if hat else 379, 11.15),
             guide(x - 53, y - 8, 11.1),
             left - Vector((0.09, 0, 0)),
@@ -129,7 +160,7 @@ def add_wiring(hat, snapshots, obj, material):
     cable(
         "Mic branch",
         mic,
-        1.45,
+        2.05 if socket else 1.45,
         [
             right + Vector((0, 0, 0.025)),
             guide(x + 56, y - 44, 11.65),
@@ -138,14 +169,14 @@ def add_wiring(hat, snapshots, obj, material):
             pin("Sleeve", 2, 95, 0),
             guide(837 if hat else 804, 214, 12.44 if hat else 12.11),
             guide(851 if hat else 818, 152, 12.57),
-            pin("6049", -20, 77.5, 47),
-            pin("6049", -6.8, 77.5, 47),
+            pin("6049", -20, 85.5, 47),
+            pin("6049", -6.8, 85.5, 47),
         ],
     )
     cable(
         "Amplifier input",
         amp,
-        1.5,
+        2.05 if socket else 1.5,
         [
             right - Vector((0, 0, 0.025)),
             guide(x + 72, y - 30, 11.7),
@@ -153,28 +184,40 @@ def add_wiring(hat, snapshots, obj, material):
             pin("Sleeve", 7, 50, -19),
             pin("Sleeve", 7, 94, -18),
             pin("amp", 29, 63, -5.5),
-            pin("amp", 29, 76.7, -5.5),
+            pin("amp", 29, 84.7, -5.5),
         ],
     )
+    if socket:
+        # Keep the lead axial through the lifted cup, including its Ø4.2 bore.
+        speaker_route = [
+            guide(871, 177, 12.64),
+            guide(907, 148, 12.95),
+            *[pin("Speaker chamber", 14, 78, z) for z in (1, -7, -11, -14, -22, -42)],
+            pin("speaker", 16.9, 78, -25),
+        ]
+    else:
+        speaker_route = [
+            guide(873 if hat else 841, 204, 12.43),
+            guide(880 if hat else 849, 236, 12.61),
+            guide(910 if hat else 882, 254, 12.8),
+        ]
     cable(
         "Speaker pair",
         pair,
         1.4,
         [
-            pin("Amp terminal", 28.9, 74, 10.9),
-            pin("Amp terminal", 28.9, 74, 19),
-            guide(873 if hat else 841, 204, 12.43),
-            guide(880 if hat else 849, 236, 12.61),
-            guide(910 if hat else 882, 254, 12.8),
-            pin("speaker", 16.9, 70, -30),
-            pin("speaker", 14, 70, -33),
+            pin("Amp terminal", 28.9, 82, 10.9),
+            pin("Amp terminal", 28.9, 82, 19),
+            *speaker_route,
+            pin("speaker", 16.9, 78, -30),
+            pin("speaker", 14, 78, -33),
         ],
     )
-    check_exploded_paths(leads, snapshots)
+    check_exploded_paths(leads, snapshots, socket)
     return x, y
 
 
-def check_exploded_paths(leads, snapshots):
+def check_exploded_paths(leads, snapshots, socket):
     """Check rendered jackets against the *uncut* sleeve and one another."""
     bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
@@ -187,6 +230,27 @@ def check_exploded_paths(leads, snapshots):
             [transform @ (Vector(v) / 100) for v in vertices], faces, all_triangles=True
         )
     }
+    if socket:
+        for name in (
+            "Speaker chamber",
+            "Magnet pad",
+            "Mic wedge",
+            "Driver gasket",
+            "Chamber gasket",
+            "MEMS seal",
+            "Duct seal",
+            "Screw bridge 1 M3x8",
+            "Screw bridge -1 M3x8",
+            "HAT Fins",
+            "HAT PCB",
+            "Audio hatch",
+            "Port cover",
+        ):
+            ob = bpy.data.objects[name]
+            surfaces[name] = BVHTree.FromPolygons(
+                [ob.matrix_world @ vert.co for vert in ob.data.vertices],
+                [face.vertices[:] for face in ob.data.polygons],
+            )
     for lead in leads:
         ob = lead.evaluated_get(deps)
         mesh = ob.to_mesh()

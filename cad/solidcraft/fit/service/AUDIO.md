@@ -50,14 +50,29 @@ The [results](options/a/socket-fit.json) cover static rectangular spaces for the
 
 ## Connections and routing
 
-The [Pi 5 assembly](../../../../renders/Nodie-access-B-studio-exploded.png) and [optional HAT assembly](../../../../renders/Nodie-optional-HAT-exploded.png) show the same four bundles as the close-ups. The inline connector separates the audio wiring at the rear hatch. The purple USB-C extension stays attached to the hatch and plugs directly into the Pi. Switch off and unplug power before opening the hatch. Support the hatch, separate the audio connector by its housings and unplug the USB-C extension from the Pi before lifting the hatch away.
+The [Option A exploded assembly](options/a/exploded.png) shows the optional AI HAT+ 2 with the upward-facing solder tails. Follow the purple USB-C lead and the green, blue and yellow audio bundles through the sleeve. The orange speaker pair passes through the roof of the lifted chamber. Bundle widths and service loops are exaggerated for visibility. The display ribbon and power wires, fan lead and PCIe ribbon are omitted. Measure lengths on the actual assembly.
 
-The [exploded render script](exploded_audio.py) draws the USB-C, microphone and amplifier cables through the sleeve. Only the rendering removes a section of wall. Each render checks the cable meshes against the uncut sleeve and one another. Those checks cover the illustration. The assembled checks below use separate paths. The orange pair bypasses the lifted chamber in these views. In the assembled device, feed it through the chamber seal. Use the [assembled harness](audio_harness.py) for clearance checks and measure wire lengths during dry fitting.
+The **baseline** [Pi 5 assembly](../../../../renders/Nodie-access-B-studio-exploded.png) and [optional HAT assembly](../../../../renders/Nodie-optional-HAT-exploded.png) show the same four bundles as the close-ups. The inline connector separates the audio wiring at the rear hatch. The purple USB-C extension stays attached to the hatch and plugs directly into the Pi. Switch off and unplug power before opening the hatch. Support the hatch, separate the audio connector by its housings and unplug the USB-C extension from the Pi before lifting the hatch away.
+
+The [exploded render script](exploded_audio.py) draws the USB-C, microphone and amplifier cables through the sleeve. Only the rendering removes a section of wall. Each render checks the cable meshes against the uncut sleeve and one another. Those checks cover the illustration. The assembled checks below use separate paths. Only the baseline views route the orange pair around the lifted chamber. In the assembled device, feed it through the chamber seal. Use the [assembled harness](audio_harness.py) for clearance checks and measure wire lengths during dry fitting.
 
 - **Green** carries eight conductors from the GPIO header to the disconnect. Reserve separate take-offs for the display on pins 2 and 6. The inline join is on the port-cover side. Check that the latch is reachable through the opening before final assembly.
 - **Blue** routes the mic bundle around the outside of the cradle. Lay the individual wires flat at the rear edge of the mic PCB. Leave the acoustic port, seal and screw heads clear.
 - **Yellow** connects to the amplifier input row. Split BCLK and LRCLK on the hatch side of the disconnect. Keep the two data lines separate.
 - **Orange** represents the two insulated speaker leads. Route them through the Ø4.2 mm opening, then seal around them. The driver STEP omits solder tabs. The model ends in the space beside the driver where the tabs are expected. Verify tab angle, joint depth and insulation on the actual speaker.
+
+### Wire sizes and bundle clearance
+
+Five 1.4 mm wires occupy 7.70 mm² before allowing for gaps. They cannot fit in either the Ø2.9 mm mic or Ø3.0 mm amp route. For a trial, use the [two wire sizes in the BOM](../../../../BOM.md#electronics) and measure **over insulation**.
+
+| Run | Conductors | Maximum bundle diameter |
+|---|---|---|
+| Green trunk | Six Ø0.8 mm and two Ø1.4 mm | 3.7 mm |
+| Blue mic | Five Ø0.8 mm | 2.9 mm |
+| Yellow amp | Three Ø0.8 mm signals and two Ø1.4 mm supply wires | 3.0 mm |
+| Orange speaker | Two Ø1.4 mm leads | Ø4.2 mm hole with room for sealant |
+
+The mixed amplifier bundle leaves very little space. Check the finished bundle including any wrap, the 1.13 mm mic solder height, contact current ratings and crimp wire range. If the wires need more space, revise the route and repeat the fit checks. Size display power separately. The loom still needs a physical fit test.
 
 ## Original side-exit harness checks
 

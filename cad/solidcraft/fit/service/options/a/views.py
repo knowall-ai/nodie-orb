@@ -1,5 +1,6 @@
 """Render the proposed CAD, keeping the baseline gallery intact."""
 
+import json
 from pathlib import Path
 
 from ...section_labels import composite_key
@@ -25,6 +26,10 @@ def target(args):
 def configure(data, palette, layout, material, gasket):
     accent = material("Mount detail", (0.08, 0.40, 0.36), 0.48)
     for name in data:
+        # The source cache groups screws by the original M2.5 names. Keep
+        # the replacement M3 pair above their chamber ears during explosion.
+        if name.startswith("Screw bridge "):
+            data[name][0] = "speaker"
         if name.endswith((" seal", " gasket")) and name != "Wire seal":
             palette[name] = gasket
     palette["Mic wedge"] = accent
@@ -83,8 +88,26 @@ def arrange_inserts(camera):
     bpy.context.view_layer.update()
 
 
-def labels(args, tree, source, width, height):
+def socket_layout():
+    return json.loads((HERE / "socket-fit.json").read_text())["hat"]
+
+
+def labels(args, tree, source, width, height, join):
     if args.exploded:
+        jx, jy = join
+        key = ""
+        for i, (label, colour) in enumerate(
+            [
+                ("USB-C power", "#c29aff"),
+                ("GPIO loom", "#b9fa56"),
+                ("Microphone", "#48cdff"),
+                ("Amplifier input", "#ffce52"),
+                ("Speaker pair", "#ff7543"),
+                ("Foam gaskets", "#ff354e"),
+            ]
+        ):
+            y = 133 + 22 * i
+            key += f'<path stroke="{colour}" d="M44 {y} h24" stroke-width="5" stroke-linecap="round"/><text x="82" y="{y + 5}" font-size="16" fill="#fff">{label}</text>'
         sizes = "".join(
             f'<text x="{x}" y="518" text-anchor="middle" font-size="16" fill="#ffffff">{count} × {thread} · {length} mm</text>'
             for x, _, count, thread, length in INSERT_ROWS
@@ -94,18 +117,20 @@ def labels(args, tree, source, width, height):
           viewBox="0 0 1200 558" font-family="Lato, sans-serif" font-weight="bold">
           <text x="42" y="58" font-size="24" fill="#ffffff">Nodie Orb</text>
           <text x="42" y="89" fill="#befc65" font-size="15" letter-spacing="1.6">OPTION {OPTION.upper()}</text>
-          <text x="42" y="118" font-size="19" fill="#ffffff">{TITLE}</text>
-          <path stroke="#ff354e" d="M44 149 h25" stroke-width="5" stroke-linecap="round"/>
-          <text x="82" y="154" font-size="16" fill="#ffffff">Foam gaskets</text>
-          <text x="440" y="145" font-size="15" fill="#e8f1ff">Optional AI HAT+ 2</text>
-          <path d="M442 157 H580 V255" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
+          <text x="42" y="110" font-size="16" fill="#ffffff">{TITLE}</text>
+          {key}
+          <path d="M{jx - 10} {jy} h20" stroke="#f5f9ff" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <path d="M{jx} {jy + 6} v16" stroke="#f5f9ff" stroke-width="1.3"/>
+          <text x="{jx}" y="{jy + 40}" text-anchor="middle" font-size="15" fill="#fff">Audio disconnect</text>
+          <text x="420" y="117" font-size="16" fill="#e8f1ff">Optional AI HAT+ 2</text>
+          <path d="M422 129 H580 V187 M580 208 V255" stroke="#c4fa76" stroke-width="1.65" fill="none"/>
           <circle cx="580" cy="255" r="4" fill="#c4fa76" stroke="#152718"/>
-          <path d="M180 442 H1158" stroke="#d9e7f6" stroke-opacity=".45"/>
+          <path d="M328 442 H1158" stroke="#d9e7f6" stroke-opacity=".45"/>
           <text x="180" y="480" font-size="19" fill="#ffffff">Brass inserts</text>
           <text x="180" y="508" font-size="14" fill="#ffffff">Shown at 3× size</text>
           {sizes}
-          <text x="1150" y="480" text-anchor="end" font-size="15" fill="#ffffff">Thread · length</text>
-          <text x="1150" y="508" text-anchor="end" font-size="14" fill="#f1f5ff">Wiring omitted</text></svg>"""
+          <text x="1150" y="480" text-anchor="end" font-size="15" fill="#ffffff">Thread · insert length</text>
+          <text x="1150" y="508" text-anchor="end" font-size="14" fill="#f1f5ff">Cable paths illustrative</text></svg>"""
         ]
     elif args.underside:
         items = [

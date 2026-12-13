@@ -8,7 +8,9 @@ Both seats have a **0.40 mm deep recess** formed by a raised outer rim. Allow 0.
 
 ![Section through the two ramps](cutaway.png)
 
-![Hatch, sleeve and microphone wedge separated for assembly](exploded.png)
+[![Exploded assembly with the optional AI HAT+ 2, right-angle socket and wiring through the sleeve](exploded.png)](exploded.png)
+
+**Purple** connects the rear USB-C port to the Pi. **Green** runs from the GPIO socket to the inline audio connector. **Blue** goes to the microphone and **yellow** to the amplifier. Feed the **orange** speaker pair through the Ø4.2 mm chamber hole before sealing it. See the [wiring and bundle limits](../../AUDIO.md#connections-and-routing).
 
 ![Detail of the inclined sealing surfaces](detail.png)
 
@@ -65,7 +67,7 @@ Open each 3MF as a project in PrusaSlicer. Use the saved positions and print by 
 
 Only the sleeve uses supports. Keep the 3 mm brim and eight support blockers on Plate A. The sleeve widens above the clamp, so keep sequential printing off. Plate B prints without supports. The chamber rests on its flat roof. The 9 mm mic wedge sits between the saddle and the right front foot. It uses 0.10 mm layers after the 0.20 mm first layer. Check the wedge lips and screw reliefs, clear the acoustic passages and smooth any roughness on the ramps before fitting foam.
 
-If you already printed the earlier M2.5 angled-seat design, replace the [hatch](parts/Audio-hatch.stl) and [speaker chamber](parts/Speaker-chamber.stl) together. Keep Plate A. If starting from the baseline, replace the sleeve, hatch and chamber, add the mic wedge and use the [two inclined foam rings](foam.svg) with the standard driver and chamber rings.
+If you already printed the earlier M2.5 angled-seat design, replace the [hatch](parts/Audio-hatch.stl) and [speaker chamber](parts/Speaker-chamber.stl) together. Keep Plate A. When upgrading from the baseline, use the matching sleeve, hatch, chamber, mic wedge and [two inclined foam rings](foam.svg) with the standard driver and chamber rings. If your earlier build used six gaskets, print the matching fascia from Plate B as well. Its 12.48 mm lip closes the 0.48 mm gap left by the old 12 mm lip after removal of the front seals.
 
 The [checks](checks.json) cover both bearing bands, the mic board, inlet and duct, and local clearances at 19 hatch offsets from 0 to 50 mm. For withdrawal distance *d*, the nominal normal gap increases by *d* × sin(ramp angle). With 1 mm stock, the last 4.11 mm of tangential movement at the duct and 1.83 mm at the mic can rub. A 0.20 mm gap error changes squeeze by 20 percentage points. Measure actual gaps and adjust foam thickness. Check adhesion to the board, mic pickup, leakage and buzz after repeated removal. These are CAD checks. Foam deformation, cable movement, print quality and sound still need bench tests.
 
@@ -74,6 +76,7 @@ The [checks](checks.json) cover both bearing bands, the mic board, inlet and duc
 From the service directory with the [CAD environment and component cache](../../README.md) prepared, run these commands. The generator uses the tracked Nodie-B-access.step as its starting assembly.
 
 ```sh
+PYTHONPATH=. python audio_harness.py
 PYTHONPATH=. python options/a/design.py
 PYTHONPATH=. python options/a/verify.py
 PYTHONPATH=. python options/a/insert_access.py
@@ -86,7 +89,7 @@ PYTHONPATH=. python options/a/socket_view.py
 
 [STEP assembly](Nodie-A.step) · [SolidCraft import](Nodie-A.sc) · [Changed STLs](parts/) · [Geometry checks](checks.json)
 
-The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and omits the wiring. The diagram sections use the enclosure axes before applying the 5° tilt.
+The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and illustrates the power and audio routes with enlarged bundles. Measure cut lengths on the assembled parts. Display, PCIe and fan leads are omitted. The diagram sections use the enclosure axes before applying the 5° tilt.
 
 The four changed STLs and optional speaker sample were checked as closed volumes against the STEP. Both complete projects were sliced with their embedded settings. Inspect the preview for bridges and trapped supports before printing. Check the USB extension, driver depth and plug projection with real hardware.
 

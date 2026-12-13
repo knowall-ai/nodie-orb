@@ -14,6 +14,10 @@ The revised speaker chamber adds 1 mm of space for the right-angle GPIO wiring i
 
 [![Option A cutaway](cad/solidcraft/fit/service/options/a/cutaway.png)](cad/solidcraft/fit/service/options/a/)
 
+[![Exploded Option A with the optional AI HAT+ 2, USB-C lead, microphone, amplifier and speaker wiring](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
+
+The **purple** USB-C lead runs from the rear socket to the Pi. Follow **green** from the right-angle GPIO socket to the disconnect, **blue** to the microphone, **yellow** to the amplifier and **orange** to the speaker. The cables run through the sleeve. See the [wiring notes](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) and [supplier comparison](BOM.md#electronics).
+
 ## Baseline enclosure
 
 Nodie Orb is a 3D-printed desk clock that doubles as a voice assistant. The **[Nodie](https://github.com/knowall-ai/nodie)** web client brings her portrait and orange voice ring to the desk. The idle display and voice controls depend on your client version. The 4″ round touchscreen tilts back 5° so you can read it from your seat.
