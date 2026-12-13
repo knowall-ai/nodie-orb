@@ -12,6 +12,12 @@ Both seats have a **0.40 mm deep recess** formed by a raised outer rim. Allow 0.
 
 ![Detail of the inclined sealing surfaces](detail.png)
 
+## Compact GPIO loom
+
+The 104.3 mm enclosure and speaker chamber stay the same size. Choose the [socket orientation](../../AUDIO.md#individual-gpio-wires) before soldering the individual wires. On the optional AI HAT+ 2 the assumed insulated joints clear the chamber by only 0.324 mm. Measure the finished plug and trial-fit the hatch before powering up. The [static check](socket-fit.json) uses reference dimensions. The supplier socket still needs measuring.
+
+![GPIO socket and speaker chamber in both board configurations](socket.png)
+
 ## Fit and assembly
 
 | Joint | Ramp | Foam OD / ID projected onto XY | Seated gap normal to face | Squeeze | Last contact travel |
@@ -37,6 +43,8 @@ From the service directory with the [CAD environment and component cache](../../
 ```sh
 PYTHONPATH=. python options/a/design.py
 PYTHONPATH=. python options/a/verify.py
+PYTHONPATH=. python options/a/socket_fit.py
+PYTHONPATH=. python options/a/socket_view.py
 ```
 
 ## Review files

@@ -24,17 +24,29 @@ The [clearance check](hat-check.json) found 8.87 mm from the HAT board to the ch
 
 ## Individual GPIO wires
 
-For a **Pi 5 without the HAT**, try [pre-crimped female leads](https://thepihut.com/products/premium-female-female-raw-custom-jumper-wires-40-x-6-150mm) and the 2 × 20 shell from [Adafruit 3144](https://thepihut.com/products/large-dual-row-wire-housing-pack-for-diy-jumper-cables). Order both from The Pi Hut. Peel off only the individual leads you need. The female terminals are already crimped, so you can build one removable plug without a crimp tool or a separate circuit board.
+Use a **removable 90° female GPIO socket** with individually soldered wires. The [Pi Hut 102876](https://thepihut.com/products/0-1-2x20-pin-strip-right-angle-female-header) is a candidate. Its tails are intended for PCB soldering. Direct wiring needs insulation and strain relief. Leave the Pi and HAT headers unmodified.
 
-1. With power disconnected, identify pin 1 on the board and mark the matching corner of the housing. Map the [physical pin numbers](../../../../INSTALLATION.md#3-audio-bench-test) from the mating face. The wire-entry view is mirrored.
-2. Push each female terminal into the back of its own cavity until its catch engages. Tug each wire gently to check retention. Populate 1, 4, 9, 12, 14, 35, 38 and 40 for audio. Reserve 2 and 6 for the display if its power lead needs them. Leave unused cavities empty.
-3. Dry-fit before cutting. Keep enough slack to open the hatch. Label the far ends, trim and strip them, then solder to the matching board pads or use the detachable eight-way joint. Split the clock lines at the hatch. Secure the insulated bundle to a fixed support clear of the fan. Check continuity and shorts with power off. Grip the housing when unplugging. The terminal catches hold the wires in the shell, while friction holds the shell on the Pi.
+[![Socket exit directions and speaker chamber clearances](options/a/socket.png)](options/a/socket.png)
 
-**Clearance limits.** The [published Adafruit dimensions](https://www.adafruit.com/product/3144) give a 50.6 × 5.2 × 14.1 mm box. It clears the speaker chamber by 10.43 mm on the Pi alone. On the **AI HAT+ 2** the available projection at the flat is 13.224 mm. The housing overlaps the chamber by 0.876 mm before the wires turn. Do not use it in that layout. The green route in the illustrations assumes a shorter side exit. Verify pin engagement, electrical ratings, cooler clearance and wire bends before committing to a harness.
+**Choose the board stack before soldering.** The solder tails point in opposite directions. Rotating a wired socket swaps pin positions and can put 5 V on a signal pin. Build and label the loom for one layout. Remap and recheck every connection if changing layouts.
 
-For CAD comparison only, the Würth 613040243121 right-angle PCB socket has a [manufacturer STEP](https://github.com/WurthElektronik/KiCad-Library/blob/ea8de7369d85ea1246c6ec5c44a7288314493d86/3dmodels/Connector_THT_Wurth.3dshapes/J_Wurth_WR-PHD_613040243121.step). With the solder tails towards the grille it also intersects the chamber on the HAT. The [Pi Hut 102876](https://thepihut.com/products/0-1-2x20-pin-strip-right-angle-female-header) has no confirmed matching STEP. Neither PCB socket accepts snap-in wire terminals.
+| Build | Direction of solder tails | Route to the hatch disconnect |
+|---|---|---|
+| Pi 5 alone | Down towards the grille, away from the cooler | Run below the ports. Turn towards the hatch only after clearing the metal jack. |
+| Pi 5 with AI HAT+ 2 | Up towards the heatsink, away from the grille | Keep the joints on the board side of the tails. Pass above the heatsink clip, then down on the port side to enter the disconnect from below. Keep the air path clear. |
 
-Run [gpio_fit.py](gpio_fit.py) with the service CAD environment. Supply the downloaded Würth file via `--wurth path/to/file.step` for the second comparison. These tests cover the chamber only. They exclude a breakout PCB, solder, cable bends and manufacturing tolerances.
+1. Disconnect power. Dry-fit the socket fully and mark physical pin 1 on both the housing and the mating header. With the socket removed, use continuity to identify each solder tail from its mating contact. Check against the [physical pin table](../../../../INSTALLATION.md#3-audio-bench-test).
+2. Slide thin heat-shrink onto each wire first. Solder the eight individual audio wires to positions 1, 4, 9, 12, 14, 35, 38 and 40. Break out pins 2 and 6 separately for display power and ground. Check lead and contact ratings for the loads. Insulate each joint individually and prevent unused tails touching any metalwork.
+3. Test continuity end to end and check for shorts and reversed rows with the loom disconnected. Bundle and anchor the wires to a fixed support so the solder joints take no pull. Allow slack for hatch removal. Grip the plastic housing when unplugging.
+4. Fit the harness with power off. Check the fan, ribbon, wire bends and connector seating. Slide the hatch through its full travel by hand. Stop if the chamber rubs or loads the plug. Recheck pin 1 and both supply rails before applying power.
+
+### Compact fit check
+
+The [Option A check](options/a/socket_fit.py) uses dimensions taken from the [Würth 613040243121 STEP](https://github.com/WurthElektronik/KiCad-Library/blob/ea8de7369d85ea1246c6ec5c44a7288314493d86/3dmodels/Connector_THT_Wurth.3dshapes/J_Wurth_WR-PHD_613040243121.step) for comparison. **The Pi Hut socket has no confirmed matching drawing.** The model reserves a 51.4 × 5 mm body projecting 12.6 mm from the mating face, with tail rows at 9.86 and 12.40 mm. It allows 5 mm out from the body for tails and insulation. [Adafruit 1970 wire](https://www.adafruit.com/product/1970) has a nominal 1.4 mm outer diameter. Measure the actual joint after shrinking.
+
+The HAT has only **13.224 mm** from the assumed mating plane to the chamber flat. A 1.8 mm finished joint centred on the outer tail would project 13.30 mm and foul it. The check assumes the joint centre sits 0.40 mm towards the board, giving **12.90 mm total projection** and **0.324 mm nominal clearance**. Confirm this on a sample joint including any extra stand-off from incomplete seating. Print and assembly variation can consume the entire gap. The straight Adafruit 3144 housing alone projects 14.1 mm and will foul here.
+
+The [results](options/a/socket-fit.json) cover static rectangular spaces for the socket, insulated tails and turns to the disconnect. They exclude individual bend radii, display lead routing, cable movement, contact engagement and manufacturing variation. The green bundles in the original gallery and audio STEP overlays below illustrate the earlier 10 mm side-exit plug. Use the sections above for the soldered plug.
 
 ## Connections and routing
 
@@ -47,7 +59,7 @@ The [exploded render script](exploded_audio.py) draws the USB-C, microphone and 
 - **Yellow** connects to the amplifier input row. Split BCLK and LRCLK on the hatch side of the disconnect. Keep the two data lines separate.
 - **Orange** represents the two insulated speaker leads. Route them through the Ø4.2 mm opening, then seal around them. The driver STEP omits solder tabs. The model ends in the space beside the driver where the tabs are expected. Verify tab angle, joint depth and insulation on the actual speaker.
 
-## What the fit check covers
+## Original side-exit harness checks
 
 The [CadQuery check](audio_fit.py) compares each harness solid with the surrounding parts and the other harness solids. It allows intended contacts at the joints, pins, seal and board terminations. For the curved USB-C lead it subtracts the jacket radius and half the maximum sample spacing from the sampled distance. Reports show gaps below 5 mm. No unexpected intersections were found for these assumptions.
 
