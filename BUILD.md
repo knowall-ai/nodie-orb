@@ -2,7 +2,9 @@
 
 [Wired exploded view](cad/solidcraft/fit/service/options/a/exploded.png) · [Print projects](cad/solidcraft/fit/service/options/a/#print-option-a) · [Wiring guide](cad/solidcraft/fit/service/AUDIO.md) · [Mechanical STEP](cad/solidcraft/fit/service/options/a/Nodie-A.step)
 
-Print the same 12 parts for either configuration. Both use four 14 mm spacers between the display and the Pi 5.
+For the Raspberry Pi 5, print the same 12 parts for either configuration below. For the integrated display, follow the [ESP32-P4 build guide](cad/solidcraft/fit/service/options/a/P4.md) instead.
+
+Both Pi configurations use four 14 mm spacers between the display and the Pi 5.
 
 | Configuration | Board mounting hardware |
 |---|---|

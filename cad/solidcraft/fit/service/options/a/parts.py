@@ -8,15 +8,28 @@ import trimesh
 from enclosure import REAR_SHIFT, TILT, block, pitch
 
 folder = Path(__file__).resolve().parent
-rotations = {"Sleeve": -90, "Audio hatch": -90, "Mic wedge": 0, "Speaker chamber": 180}
+rotations = {
+    "Clamp": 90,
+    "Sleeve": -90,
+    "Audio hatch": -90,
+    "Mic wedge": 0,
+    "Speaker chamber": 180,
+}
 path = folder / "parts"
 path.mkdir(exist_ok=True)
 model = cq.Assembly.load(str(folder / "Nodie-A.step"))
 solids = {n.split("/")[-1]: pitch(s.moved(loc), TILT) for s, n, loc, c in model}
+p4 = cq.Assembly.load(str(folder / "Nodie-A-P4.step"))
+solids["P4 spacer"] = next(
+    pitch(s.moved(loc), TILT) for s, n, loc, _ in p4 if n.endswith("/P4 spacer 0")
+)
+rotations["P4 spacer"] = 90
 # Optional fit test, excluded from the two production plates.
-solids["Speaker test"] = solids["Audio hatch"].intersect(
-    block(-31, 44 + REAR_SHIFT, -46, 62, 51, 33)
-).clean()
+solids["Speaker test"] = (
+    solids["Audio hatch"]
+    .intersect(block(-31, 44 + REAR_SHIFT, -46, 62, 51, 33))
+    .clean()
+)
 rotations["Speaker test"] = -90
 for name, angle in rotations.items():
     shape = solids[name]

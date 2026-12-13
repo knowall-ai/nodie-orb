@@ -6,6 +6,8 @@ Configure the Raspberry Pi 5 to open Nodie full-screen at startup. Test the roun
 
 Insert the microSD before fitting the front assembly. The panel on the right exposes only USB-A and Ethernet. Set up SSH and networking in Raspberry Pi Imager before closing the case.
 
+The [ESP32-P4 alternative](cad/solidcraft/fit/service/options/a/P4.md) needs its own firmware. These Linux instructions apply only to the Pi.
+
 ## 1. Flash Raspberry Pi OS
 1. Install **Raspberry Pi OS Desktop (64-bit, Trixie or Bookworm)** with Raspberry Pi Imager.
 2. Set the hostname to `nodie-orb` in Imager. Configure your user, Wi-Fi and locale, then enable SSH.

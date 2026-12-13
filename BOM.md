@@ -2,9 +2,11 @@
 
 [Wired assembly](cad/solidcraft/fit/service/options/a/exploded.png) · [Build guide](BUILD.md) · [Mechanical STEP](cad/solidcraft/fit/service/options/a/Nodie-A.step) · [Print files](cad/solidcraft/fit/service/options/a/#print-option-a) · [USB-C mount comparison](README.md#how-the-usb-c-power-lead-connects)
 
-Quantities cover one 12-part Nodie Orb (Option A). Use the [angled duct and microphone rings](cad/solidcraft/fit/service/options/a/foam.svg) with the standard driver and chamber rings. Add thin electrically insulating transfer adhesive for the mic wedge, about 0.10 mm installed. The two print projects include the Pimoroni hatch. For the [optional Amazon extension](cad/solidcraft/fit/service/options/a/slotted/), allow two extra M3 × 5 mm inserts and replace the two M3 × 6 mm socket screws with M3 × 8 mm countersunk screws.
+Quantities cover one 12-part Raspberry Pi 5 build (Option A). Use the [angled duct and microphone rings](cad/solidcraft/fit/service/options/a/foam.svg) with the standard driver and chamber rings. Add thin electrically insulating transfer adhesive for the mic wedge, about 0.10 mm installed. The two print projects include the Pimoroni hatch. For the [optional Amazon extension](cad/solidcraft/fit/service/options/a/slotted/), allow two extra M3 × 5 mm inserts and replace the two M3 × 6 mm socket screws with M3 × 8 mm countersunk screws.
 
 For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](BUILD.md#assembly-order) before printing the body.
+
+For the integrated display version, see [ESP32-P4 substitutions](#esp32-p4-substitutions).
 
 ## Where to buy in the UK
 
@@ -103,7 +105,18 @@ Dimensions in mm. Measure countersunk screws from the flat top of the head to th
 |---|---|---|---|---|---|
 | Prusament PETG Carbon Fiber · 1.75 mm | [Search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | — | — | — | [Profile filament](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) |
 
-Use the [two Option A projects](cad/solidcraft/fit/service/options/a/print/) for 12 parts including all four feet. Print the samples separately.
+For a Pi 5, use [Plates A and B](README.md#print-nodie-orb) for 12 parts including all four feet. Print the samples separately.
+
+### ESP32-P4 substitutions
+
+For the [P4 build](cad/solidcraft/fit/service/options/a/P4.md), replace the Pi and DSI display with one **Waveshare 31522**. Omit the cooler, HAT, Pi mounting kit, display cables, OS card and right-angle Pi GPIO socket. Keep the external microphone, amplifier, speaker and disconnect. Check power and J8 wiring before assembly.
+
+| Item | Amazon UK | The Pi Hut | Pimoroni | Adafruit | Specification |
+|---|---|---|---|---|---|
+| 1 × ESP32-P4-WIFI6-Touch-LCD-4C | [Search](https://www.amazon.co.uk/s?k=Waveshare+31522+4C) | — | — | — | [Waveshare](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC) · [RobotShop UK](https://uk.robotshop.com/products/waveshare-esp32-p4-4-round-touch-display-development-board-720720-dual-microphones-wi-fi-6-bluetooth-5) |
+| 4 × M4 × 10 mm button heads | [Search](https://www.amazon.co.uk/s?k=M4+x+10+ISO+7380+button+head) | — | — | — | Replace M4 × 6. Check head Ø7.8 × 2.2 mm maximum and thread depth. |
+| 1 × straight 2 × 20 male header | [Search](https://www.amazon.co.uk/s?k=2x20+2.54mm+straight+male+pin+header) | — | — | — | 2.54 mm pitch. Check pin reach through the acrylic cover before soldering. |
+| 4 × printed spacers | — | — | — | — | [P4 Plate A](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A-P4.3mf) includes all four. |
 
 ### Possible substitutes
 
