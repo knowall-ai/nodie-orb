@@ -6,11 +6,11 @@ Quantities cover one Nodie Orb. Both builds use the same [eleven printed parts](
 
 ## Where to buy in the UK
 
-**Three shops cover the main electronics.** Start with the Waveshare display at The Pi Hut, the CAB0909 lead at Pimoroni and the 3968 speaker at Adafruit. Add the remaining electronics to those orders as shown below. Allow separately for fasteners, consumables and filament. Check the display power harness before ordering extras.
+**Consolidate orders with The Pi Hut, Pimoroni, Adafruit and Amazon UK.** Keep new parts within this supplier list. Flag any sourcing gaps for review. Start with the Waveshare display at The Pi Hut, the CAB0909 lead at Pimoroni and the 3968 speaker at Adafruit. Add the remaining electronics to those orders as shown below. Allow separately for fasteners, consumables and filament. Check the display power harness before ordering extras.
 
 | Shop | Parts | What to confirm |
 |---|---|---|
-| [The Pi Hut](https://thepihut.com/) | Display, Pi 5, Active Cooler, UK power supply and microSD | Verify display cable contents. The [payment FAQ](https://thepihut.com/pages/faqs) lists Bitcoin. |
+| [The Pi Hut](https://thepihut.com/) | Display, Pi 5, Active Cooler, UK power supply, microSD and individual GPIO leads with their housing | The Adafruit 3144 housing only clears the chamber without the AI HAT+ 2. Verify display cable contents. The [payment FAQ](https://thepihut.com/pages/faqs) lists Bitcoin. |
 | [Pimoroni](https://shop.pimoroni.com/products/right-angle-panel-mount-extension-cables-25cm?variant=32013609664595) | CAB0909 USB-C extension | Choose USB-C. Confirm spacing and socket depth before printing the hatch. |
 | [Adafruit](https://www.adafruit.com/) | 3968 speaker, 3006 amplifier, 6049 microphone, wire and optional 6036 display ribbon | The Pi Hut also lists the amp and mic. Pimoroni also carries the amp. |
 | [Amazon UK](https://www.amazon.co.uk/) | Alternative source for the Pi, cooler, PSU, microSD, wiring and sealant. Searches for hardware and foam. | [Check the evidence for each listing](#amazon-uk-alternatives) and compare dimensions before ordering. |
