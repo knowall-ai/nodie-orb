@@ -5,11 +5,12 @@ from pathlib import Path
 
 import cadquery as cq
 
-from enclosure import DUCT_Y, TILT, Z, pitch, ring, tube
+from enclosure import DUCT_Y, REAR_SHIFT, TILT, Z, flat_cup, pitch, ring, tube
 from option_export import save
 
 HERE = Path(__file__).resolve().parent
 D = DUCT_Y
+CUP_INSET = 1.0
 DUCT_DEG, MIC_DEG = 3.5, 8.0
 LIP, PLAY = 0.40, 0.15  # vertical depth and nominal radial clearance
 GAP = 0.75  # installed vertical separation, nominal free foam thickness 1
@@ -48,6 +49,10 @@ def washer(outer, inner, low, high):
 
 
 def modify(parts):
+    # Recut the flat in the hatch frame, leaving the acoustic axis and ears fixed.
+    cup = parts["Speaker chamber"].translate((0, -REAR_SHIFT, 0))
+    parts["Speaker chamber"] = flat_cup(cup, CUP_INSET).translate((0, REAR_SHIFT, 0))
+
     # Keep the mouth at the grille and the entire transition below z=-48.5.
     forward = slab(19, D - 19, D, duct, FLOOR - 1.30).cut(tube((0, D, -48), 16, 5, Z))
     sleeve = parts["Sleeve"].fuse(forward).cut(slab(19.1, D, D + 23, duct, -42))
@@ -81,7 +86,14 @@ def modify(parts):
         rim = rim.cut(tube((x, D - 1.8385, 45.9), 3.15, 4, Z))
     parts["Mic wedge"] = wedge.fuse(rim).clean()
     parts["MEMS seal"] = washer(3.6, 2.5, adapter, mic)
-    for name in ["Sleeve", "Audio hatch", "Duct seal", "Mic wedge", "MEMS seal"]:
+    for name in [
+        "Sleeve",
+        "Audio hatch",
+        "Speaker chamber",
+        "Duct seal",
+        "Mic wedge",
+        "MEMS seal",
+    ]:
         obj = parts[name]
         print(name, obj.isValid(), len(obj.Solids()), obj.Volume(), flush=True)
         assert obj.isValid() and len(obj.Solids()) == 1

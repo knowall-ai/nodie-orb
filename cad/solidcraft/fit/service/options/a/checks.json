@@ -1,5 +1,11 @@
 {
   "source": "Nodie-A.step",
+  "speaker_chamber": {
+    "flat_inset_mm": 1.0,
+    "flat_wall_mm": 1.6,
+    "driver_to_added_wall_mm": 1.311,
+    "driver_to_chamber_minimum_mm": 0.6
+  },
   "loaded_solids": 89,
   "pocket_vertical_depth_mm": 0.4,
   "pocket_radial_play_mm": 0.15,

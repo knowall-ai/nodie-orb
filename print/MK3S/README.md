@@ -1,5 +1,7 @@
 # Print Nodie Orb on the Prusa MK3S+
 
+**[Option A build and two-plate projects](../../cad/solidcraft/fit/service/options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](../../cad/solidcraft/fit/service/options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. The 11-part print set, SD archive and flat seals below belong to the baseline design.
+
 Print all eleven parts on **two plates** in Prusament PETG Carbon Fiber. The same parts fit the Pi 5 alone and the [optional AI HAT+ 2](../../cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2). The four numbered plates below include three fit samples for a first build.
 
 **Check the printer first.** These files assume an Original Prusa i3 MK3S+ with a **0.4 mm hardened nozzle** and 1.75 mm Prusament PETG Carbon Fiber. Check the fitted nozzle and use a textured or satin sheet as described in [Prusa’s material guide](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/). If your setup differs, open the 3MF as a project and slice it with your own settings.

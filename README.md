@@ -8,7 +8,9 @@
 
 **[Opposed ramps](cad/solidcraft/fit/service/options/a/)** · [Cutaway](cad/solidcraft/fit/service/options/a/cutaway.png) · [Exploded view](cad/solidcraft/fit/service/options/a/exploded.png) · [Seal detail](cad/solidcraft/fit/service/options/a/detail.png)
 
-This branch includes a separate CAD proposal. The build guide, gallery and printer files below describe the baseline enclosure.
+**[Print Option A on two plates](cad/solidcraft/fit/service/options/a/#print-option-a)** · [GPIO clearance diagram](cad/solidcraft/fit/service/options/a/socket.png)
+
+The revised speaker chamber adds 1 mm of space for the right-angle GPIO wiring inside the same shell. Use the 12-part Option A projects above. The gallery and printer files below describe the 11-part baseline.
 
 [![Option A cutaway](cad/solidcraft/fit/service/options/a/cutaway.png)](cad/solidcraft/fit/service/options/a/)
 

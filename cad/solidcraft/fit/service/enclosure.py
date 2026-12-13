@@ -381,7 +381,7 @@ def stepped_seat(s, x, z, seat, head, bore):
     return s.cut(recess, slot, square, tube((x, 90, z), bore, 6)).clean()
 
 
-def flat_cup(original):
+def flat_cup(original, inset=0.0):
     # Replace part of the wall. Keep the gasket and full bottom rim.
     def trim(flat, offset):
         return (
@@ -401,7 +401,13 @@ def flat_cup(original):
         )
 
     inside = tube((0, 67, -41.2), 20.6, 27.2, Z)
-    return original.fuse(inside.intersect(trim(52.1, 83.3))).cut(trim(50.5, 81)).clean()
+    # Move both faces equally. Fixed 45 degree planes keep the lower rim intact.
+    outer = 50.5 + inset
+    return (
+        original.fuse(inside.intersect(trim(outer + 1.6, 83.3)))
+        .cut(trim(outer, 81))
+        .clean()
+    )
 
 
 def rear():

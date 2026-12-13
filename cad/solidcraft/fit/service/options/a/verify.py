@@ -4,11 +4,38 @@ import json
 from math import cos, radians, sin
 
 import cadquery as cq
-from design import DUCT_DEG, GAP, HERE, LIP, MIC_DEG, PLAY, D, duct, mic, washer
+from design import (
+    CUP_INSET,
+    DUCT_DEG,
+    GAP,
+    HERE,
+    LIP,
+    MIC_DEG,
+    PLAY,
+    D,
+    duct,
+    mic,
+    washer,
+)
 
+from acoustic_check import covers
+from audio_harness import harness
 from check import common
-from enclosure import TILT, Z, block, pitch, ring, tube
+from enclosure import (
+    CUP_INNER,
+    CUP_OUTER,
+    NZ,
+    REAR_SHIFT,
+    TILT,
+    Z,
+    block,
+    flat_cup,
+    pitch,
+    ring,
+    tube,
+)
 from mems import microphone
+from vendor import placed
 
 
 def clear(a, b):
@@ -39,6 +66,44 @@ def preload(deg):
         "squeeze_pct_for_plus_minus_0.20_mm_gap": [
             round(100 * (1 - (gap + delta) / free), 2) for delta in (0.2, -0.2)
         ],
+    }
+
+
+def check_cup(parts):
+    cup = parts["Speaker chamber"]
+    # Check the complete wall and roof after sealing the speaker wires.
+    shell = tube((0, D - REAR_SHIFT, -11), CUP_OUTER, 30.2, NZ).cut(
+        tube((0, D - REAR_SHIFT, -14), CUP_INNER, 28, NZ)
+    )
+    covers(
+        cup.fuse(parts["Wire seal"]),
+        flat_cup(shell, CUP_INSET).translate((0, REAR_SHIFT, 0)),
+    )
+    covers(cup, ring((0, D, -41.2), Z, CUP_OUTER - 0.01, CUP_INNER + 0.01, 0.2))
+    covers(cup, block(-8, D - 15.5, -28, 16, 1.6, 12))
+    clear(cup, parts["Chamber gasket"])
+    clear(cup, parts["Audio hatch"])
+    clear(cup, harness(True)["Speaker pair"])
+    driver = placed("speaker")
+    clear(cup, driver)
+    original = next(
+        pitch(s.moved(loc), TILT)
+        for s, name, loc, _ in cq.Assembly.load(
+            str(HERE.parents[1] / "Nodie-B-access.step")
+        )
+        if name.split("/")[-1] == "Speaker chamber"
+    )
+    added = cup.cut(original)
+    assert added.Volume() > 0
+    gap = driver.distance(added)
+    assert gap > 1.0, gap
+    nearest = driver.distance(cup)
+    assert nearest >= driver.distance(original) - 0.001
+    return {
+        "flat_inset_mm": CUP_INSET,
+        "flat_wall_mm": 1.6,
+        "driver_to_added_wall_mm": round(gap, 3),
+        "driver_to_chamber_minimum_mm": round(nearest, 3),
     }
 
 
@@ -124,6 +189,7 @@ def main():
 
     report = {
         "source": "Nodie-A.step",
+        "speaker_chamber": check_cup(p),
         "loaded_solids": len(p),
         "pocket_vertical_depth_mm": LIP,
         "pocket_radial_play_mm": PLAY,

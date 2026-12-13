@@ -1,5 +1,7 @@
 # Nodie Orb assembly and service
 
+**[Option A build and two-plate projects](options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. The 11-part print set, SD archive and flat seals below belong to the baseline design.
+
 [Port cover and fit samples](ACCESS.md) · [MK3S+ PrusaSlicer files](../../../../print/MK3S/README.md)
 
 [Parts and suppliers](../../../../BOM.md) · [Mechanical STEP](Nodie-B-access.step) · [SolidCraft](Nodie-B-access.sc) · [Individual STLs](print) · [Gasket patterns](gaskets.svg) · [Interactive parts guide](exploded.html)

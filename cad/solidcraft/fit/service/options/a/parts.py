@@ -8,7 +8,7 @@ import trimesh
 from enclosure import TILT, pitch
 
 folder = Path(__file__).resolve().parent
-rotations = {"Sleeve": -90, "Audio hatch": -90, "Mic wedge": 0}
+rotations = {"Sleeve": -90, "Audio hatch": -90, "Mic wedge": 0, "Speaker chamber": 180}
 path = folder / "parts"
 path.mkdir(exist_ok=True)
 model = cq.Assembly.load(str(folder / "Nodie-A.step"))

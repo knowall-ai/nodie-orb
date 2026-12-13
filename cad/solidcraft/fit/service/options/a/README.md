@@ -14,7 +14,9 @@ Both seats have a **0.40 mm deep recess** formed by a raised outer rim. Allow 0.
 
 ## Compact GPIO loom
 
-The 104.3 mm enclosure and speaker chamber stay the same size. Choose the [socket orientation](../../AUDIO.md#individual-gpio-wires) before soldering the individual wires. On the optional AI HAT+ 2 the assumed insulated joints clear the chamber by only 0.324 mm. Measure the finished plug and trial-fit the hatch before powering up. The [static check](socket-fit.json) uses reference dimensions. The supplier socket still needs measuring.
+The flat wall of the [speaker chamber](parts/Speaker-chamber.stl) moves 1 mm towards the magnet. The wall stays 1.6 mm thick. The circular rim, mounting ears, grille, speaker position and 104.3 mm case depth stay fixed. The [driver check](checks.json) gives 1.31 mm to the added material. The minimum clearance at the driver flange remains 0.60 mm.
+
+Choose the [socket orientation](../../AUDIO.md#individual-gpio-wires) before soldering. With the AI HAT+ 2, the [static check](socket-fit.json) gives 1.32 mm from the insulated joints to the flat wall and 0.795 mm from the socket body to the sloped transition. The model uses a reference socket. Check the finished plug, lead bends and hatch travel with the actual parts.
 
 ![GPIO socket and speaker chamber in both board configurations](socket.png)
 
@@ -25,14 +27,23 @@ The 104.3 mm enclosure and speaker chamber stay the same size. Choose the [socke
 | Speaker duct | 3.5° | 36 / 32 mm | 0.749 mm | 25.1% | 4.12 mm |
 | Mic inlet | 8° | 7.2 / 5 mm | 0.743 mm | 25.7% | 1.85 mm |
 
-1. Use the revised sleeve and audio hatch together. Follow the [rear assembly instructions](../../README.md#assemble-the-rear) for the electronics, speaker, cup and screws. Replace the two sliding seals with the rings above. Cut both from soft, single-sided adhesive foam measuring 1 mm including adhesive. The [A4 template](foam.svg) accounts for the slopes.
+1. Use the revised sleeve, audio hatch, speaker chamber and mic wedge together. Follow the [rear assembly instructions](../../README.md#assemble-the-rear) for the electronics, speaker, cup and screws. Replace the two sliding seals with the rings above. Cut both from soft, single-sided adhesive foam measuring 1 mm including adhesive. The [A4 template](foam.svg) accounts for the slopes.
 2. Centre the duct ring inside the sleeve recess, adhesive down. Keep the full bore open. The shelf overlaps only the outer 1 mm of this ring all the way around.
 3. Attach the wedge's flat base to the mic PCB with a continuous ring of thin, electrically insulating transfer adhesive. Allow roughly 0.10 mm for this bond. The wedge centre is **0.5 mm towards the display** from the PCB sound port, aligned with the sleeve bore. Point the thick edge towards the rear plate. Stick the smaller foam ring between the raised edges of the inclined face. Keep adhesive out of the port. Allow both bonds to set.
 4. Trial-fit by hand with the front open and power disconnected. Move the hatch straight towards the display. Stop if it catches. Withdraw it to check for wrinkles, lost adhesion, shifted rings and even contact. Once it seats by hand, secure the four original M3 × 8 screws evenly in their brass inserts. Never draw the plate home with the screws.
 
-## What to verify on a print
+## Print Option A
 
-Start with the sleeve rear annulus down and the hatch flat exterior down, following the [print notes](../../PRINTING.md). Print the wedge flat base down with fine layers. It is only 9 mm across. Check the small lips and both screw reliefs. Check the bore and smooth the ramps before measuring. Slice these parts afresh. The existing printer files are for the original parts.
+Open each 3MF as a project in PrusaSlicer. Use the saved positions and print by layer on the MK3S+ with a 0.4 mm hardened nozzle and Prusament PETG Carbon Fiber. Both projects together make all 12 parts. The SD archive under the repository’s main print directory is for the baseline enclosure.
+
+| Project | Contents | Sliced time | Material |
+|---|---|---:|---:|
+| [Plate A](print/Nodie-A-plate-A.3mf) | Sleeve and clamp | 14 h 03 min | 192.76 g |
+| [Plate B](print/Nodie-A-plate-B.3mf) | Fascia, hatch, revised chamber, port cover, mic saddle, mic wedge and four feet | 9 h 20 min | 125.60 g |
+
+Only the sleeve uses supports. Keep the 3 mm brim and eight support blockers on Plate A. The sleeve widens above the clamp, so keep sequential printing off. Plate B prints without supports. The chamber rests on its flat roof. The 9 mm mic wedge sits between the saddle and the right front foot. It uses 0.10 mm layers after the 0.20 mm first layer. Check the wedge lips and screw reliefs, clear the acoustic passages and smooth any roughness on the ramps before fitting foam.
+
+If you already printed the previous angled-seat parts, replace only the [speaker chamber](parts/Speaker-chamber.stl). If starting from the baseline, replace the sleeve, hatch and chamber, add the mic wedge and use the [two inclined foam rings](foam.svg) with the standard driver and chamber rings.
 
 The [checks](checks.json) cover both bearing bands, the mic board, inlet and duct, and local clearances at 19 hatch offsets from 0 to 50 mm. For withdrawal distance *d*, the nominal normal gap increases by *d* × sin(ramp angle). With 1 mm stock, the last 4.11 mm of tangential movement at the duct and 1.83 mm at the mic can rub. A 0.20 mm gap error changes squeeze by 20 percentage points. Measure actual gaps and adjust foam thickness. Check adhesion to the board, mic pickup, leakage and buzz after repeated removal. These are CAD checks. Foam deformation, cable movement, print quality and sound still need bench tests.
 
@@ -53,12 +64,13 @@ PYTHONPATH=. python options/a/socket_view.py
 
 The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and omits the wiring. The diagram sections use the enclosure axes before applying the 5° tilt.
 
-Each changed STL was checked as a closed volume and sliced individually in PrusaSlicer using the MK3S profile for Prusament PETG Carbon Fiber, a 0.4 mm nozzle and 0.20 mm layers for the sleeve and hatch. The mic wedge used 0.10 mm layers. The sleeve trial used [snug supports](../../supports.ini) and a 3 mm brim, without the original project’s support blockers. The other trial slices used no supports. Check the preview for bridges, trapped support and fine details before printing. The baseline 3MF and printer files remain unchanged.
+The four changed STLs were checked as closed volumes against the STEP. Both complete projects were sliced with their embedded settings. Inspect the preview for bridges and trapped supports before printing. Check the USB extension, driver depth and plug projection with real hardware.
 
 After generating the assembly above, run the following in the service directory using the project’s CAD environment, SolidCraft CLI and [Blender Python environment](../../../../../../renders/README.md) for their respective steps.
 
 ```sh
 PYTHONPATH=. python options/a/parts.py
+PYTHONPATH=. python options/a/plates.py
 PYTHONPATH=. python options/a/detail.py
 python gasket_style.py | solidcraft-cli run - --in options/a/Nodie-A.step --save options/a/Nodie-A.sc --param-check strict
 python ../product.py --review --section --width 1600 --samples 7

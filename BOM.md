@@ -1,5 +1,7 @@
 # Nodie Orb parts list
 
+**[Option A build and two-plate projects](cad/solidcraft/fit/service/options/a/#print-option-a)** use 12 printed parts. Use the revised sleeve, hatch and speaker chamber plus the mic wedge. Fit the [1 mm duct and mic rings](cad/solidcraft/fit/service/options/a/foam.svg) with the mic ring on the wedge. Keep the standard driver and chamber rings. The 11-part print set, SD archive and flat seals below belong to the baseline design. Add thin electrically insulating transfer adhesive for the mic wedge, about 0.10 mm installed.
+
 [Build sequence](cad/solidcraft/fit/service/README.md) · [Exploded view](renders/Nodie-access-B-studio-exploded.png) · [Mechanical STEP](cad/solidcraft/fit/service/Nodie-B-access.step) · [Print files](cad/solidcraft/fit/service/print)
 
 Quantities cover one Nodie Orb. Both builds use the same [eleven printed parts](cad/solidcraft/fit/service/ACCESS.md#build-one-complete-set). For the optional AI HAT+ 2, add the board and 16 mm spacers and choose the longer [mounting screws](#fasteners-and-soft-parts). Check the [I²S wiring](INSTALLATION.md#3-audio-bench-test) and [fit samples](cad/solidcraft/fit/service/ACCESS.md#print-small-parts-first) before printing the body.
