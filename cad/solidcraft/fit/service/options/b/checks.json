@@ -1,0 +1,25 @@
+{
+  "overlap_pairs_checked": 148,
+  "clashes_mm3": [],
+  "checks_mm": {
+    "GPIO socket to plenum axial gap": 0.974,
+    "clamp to plenum axial gap": 0.45,
+    "cup to USB vertical gap": 1.05,
+    "Duct seal gap": 0.75,
+    "MEMS seal gap": 1.87
+  },
+  "swept_envelopes_clear": [
+    "cup",
+    "duct",
+    "mic board",
+    "mic seal",
+    "ear-1",
+    "ear screw-1",
+    "mic screw-1",
+    "ear1",
+    "ear screw1",
+    "mic screw1"
+  ],
+  "clear_grille_bores": 61,
+  "mic_substrate_support_fraction": 0.999718
+}
