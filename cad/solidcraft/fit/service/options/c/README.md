@@ -44,7 +44,7 @@ This is a CAD review. A print and dry fit still need to establish foam force, se
 
 [STEP assembly](Nodie-C.step) · [SolidCraft import](Nodie-C.sc) · [Changed STLs](parts/) · [Geometry checks](checks.json)
 
-The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the six foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and omits the wiring. The diagram sections use the enclosure axes before applying the 5° tilt.
+The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and omits the wiring. The diagram sections use the enclosure axes before applying the 5° tilt.
 
 Each changed STL was checked as a closed volume and sliced individually in PrusaSlicer using the MK3S profile for Prusament PETG Carbon Fiber, a 0.4 mm nozzle and 0.20 mm layers. The sleeve trial used [snug supports](../../supports.ini) and a 3 mm brim, without the original project’s support blockers. The other trial slices used no supports. Check the preview for bridges, trapped support and fine details before printing. The baseline 3MF and printer files remain unchanged.
 

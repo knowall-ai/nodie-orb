@@ -274,11 +274,6 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
             if name == "Fascia":
                 x -= 25
                 z -= 10
-            elif name == "Face gasket":
-                x -= 4
-                z -= 22
-            elif name == "Edge seal":
-                x += 76
             elif group == "front":
                 x += 58
             if name == "MEMS seal":

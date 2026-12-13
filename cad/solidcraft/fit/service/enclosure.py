@@ -83,6 +83,7 @@ def socket(s, tag, p, d, m, group, hole=0):
     )
 
 
+FRONT_JOINT = 12.48  # The fascia and sleeve meet directly at this plane.
 RIM_RADIUS = 66.4
 RIM_TAB = 2.0
 RIM_SLOT = 2.35
@@ -91,21 +92,20 @@ SLOPE = math.tan(math.radians(60))
 
 
 def front():
-    # Shoulder pilots the sleeve. A soft annulus bears on the metal rim.
+    # The shoulder pilots the sleeve. The display seats on its four M4 posts.
     lip = spin(
         [
             (59, -1.8),
             (67, -1.8),
             (69.12, -0.92, 70, 1.2),
-            (70, 12),
-            (66.7, 12),
+            (70, FRONT_JOINT),
+            (66.7, FRONT_JOINT),
             (66.7, 14.3),
             (63.45, 14.3),
             (63.45, 0.45),
             (59, 0.45),
         ]
     )
-    put("Face gasket", ring((0, 0.45, 0), Y, 62.4, 60.2, 0.55), "front")
     lock = ring((0, 14.3, 0), Y, 66.65, 47, 3)
     lock = lock.cut(block(-48, 14, -24, 20, 4, 36))
     for i, (x, z) in enumerate([(x, z) for x in (-37.5, 37.5) for z in (-37.5, 37.5)]):
@@ -300,14 +300,14 @@ def shell():
     # Two tangent arcs all the way round. The rear arc is centred on the axis.
     join = 41 + REAR_SHIFT
     radial = math.sqrt(DOME_R**2 - (join - DOME_Y) ** 2)
-    dx, dy = 70 - radial, 12.48 - join
+    dx, dy = 70 - radial, FRONT_JOINT - join
     r = -(dx**2 + dy**2) * DOME_R / (2 * (dx * radial + dy * (join - DOME_Y)))
     cx, cy = radial * (1 - r / DOME_R), join - r * (join - DOME_Y) / DOME_R
     shoulder = (cx + math.sqrt(r**2 - (26 - cy) ** 2), 26, radial, join)
     dome = (DOME_R, DOME_Y, 54, REAR_RIM)
-    exterior = spin([(0, 12.48), (70, 12.48), shoulder, dome, (0, REAR_RIM)])
+    exterior = spin([(0, FRONT_JOINT), (70, FRONT_JOINT), shoulder, dome, (0, REAR_RIM)])
     wall = spin(
-        [(70, 12.48), shoulder, dome, (51.9, REAR_RIM), (51.9, 90 + REAR_SHIFT), (66.5, 52.64 + REAR_SHIFT, 67, 12.48)]
+        [(70, FRONT_JOINT), shoulder, dome, (51.9, REAR_RIM), (51.9, 90 + REAR_SHIFT), (66.5, 52.64 + REAR_SHIFT, 67, FRONT_JOINT)]
     )
     # Short open channels admit the four clamp tabs without thinning the
     # full circumference. The tab and screw withdraw through the same slot.
@@ -607,7 +607,6 @@ def power(cap):
 
 def build():
     front()
-    put("Edge seal", ring((0, 12, 0), Y, 69.75, 67.8, 0.48), "front")
     shell()
     rear()
 
