@@ -1,13 +1,15 @@
 """Rear hatch with opposed inclined acoustic joints. Millimetres, untilted frame."""
 
+import sys
 from math import cos, radians, tan
 from pathlib import Path
 
 import cadquery as cq
+from shared_mount import p4_parts, shared_clamp
 
 import enclosure
 from enclosure import DUCT_Y, REAR_SHIFT, TILT, Z, flat_cup, pitch, ring, tube
-from option_export import save
+from option_export import mechanical, save
 
 HERE = Path(__file__).resolve().parent
 D = DUCT_Y
@@ -138,8 +140,13 @@ def main():
         if name in ("Audio hatch", "Speaker chamber") or " bridge " in name:
             parts[name] = body
     modify(parts)
+    parts["Clamp"] = shared_clamp(parts["Clamp"])
     template()
-    save(parts, "a")
+    if "--mechanical-only" in sys.argv:
+        mechanical(parts, HERE / "Nodie-A.step", "Nodie_option_A")
+    else:
+        save(parts, "a")
+    mechanical(p4_parts(parts), HERE / "Nodie-A-P4.step", "Nodie_P4")
 
 
 if __name__ == "__main__":

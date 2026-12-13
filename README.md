@@ -4,7 +4,7 @@
 
 # Nodie Orb
 
-Nodie Orb is a 3D-printed desk clock and voice assistant. The 4″ round touchscreen tilts back 5° on four keyed feet. A Raspberry Pi 5 runs the [Nodie](https://github.com/knowall-ai/nodie) web client in kiosk mode and connects to a separate host for speech recognition and synthesis.
+Nodie Orb is a 3D-printed desk clock and voice assistant. The 4″ round touchscreen tilts back 5° on four keyed feet. In the standard build, a **Raspberry Pi 5** runs the [Nodie](https://github.com/knowall-ai/nodie) web client in kiosk mode and connects to a separate host for speech recognition and synthesis.
 
 <p align="center">
   <a href="cad/solidcraft/fit/service/options/a/studio.png"><img src="cad/solidcraft/fit/service/options/a/studio.png" width="620" alt="Nodie Orb with the orange voice ring and curved port cover fitted"></a>
@@ -12,9 +12,11 @@ Nodie Orb is a 3D-printed desk clock and voice assistant. The 4″ round touchsc
 
 [Parts and suppliers](BOM.md) · [Print files](#print-nodie-orb) · [Build guide](BUILD.md) · [Software setup](INSTALLATION.md) · [STEP](cad/solidcraft/fit/service/options/a/Nodie-A.step) · [SolidCraft](cad/solidcraft/fit/service/options/a/Nodie-A.sc)
 
+We recommend the Pi 5 for running Nodie. The same enclosure also accepts a [Waveshare ESP32-P4 display module](#esp32-p4-alternative) for firmware development.
+
 ## Inside Nodie Orb
 
-**One enclosure fits the Pi 5 with or without the optional AI HAT+ 2.** Both builds use the same [12 printed parts](cad/solidcraft/fit/service/options/a/#print-option-a) with angled audio seals (Option A). The 720 × 720 display sits in a 140 mm face. The shell measures about 146 mm at its widest point and 104.3 mm deep, excluding the USB-C socket.
+**One enclosure fits the Pi 5 with or without the optional AI HAT+ 2.** Both Pi configurations use the same [12 printed parts](cad/solidcraft/fit/service/options/a/#print-option-a) with angled audio seals (Option A). The 720 × 720 display sits in a 140 mm face. The shell measures about 146 mm at its widest point and 104.3 mm deep, excluding the USB-C socket.
 
 [![Exploded assembly with the optional AI HAT+ 2, wiring, four red foam seals and both sizes of brass insert](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
 
@@ -63,13 +65,23 @@ Open each 3MF as a project in PrusaSlicer. The two plates use **Prusament PETG C
 |---|---|
 | [![Sleeve and clamp on the bed](cad/solidcraft/fit/service/options/a/plate-A.png)](cad/solidcraft/fit/service/options/a/plate-A.png) | [![Fascia, hatch, chamber, cover, saddle, wedge and four feet laid flat](cad/solidcraft/fit/service/options/a/plate-B.png)](cad/solidcraft/fit/service/options/a/plate-B.png) |
 | Sleeve and display clamp | Fascia, Pimoroni hatch, speaker chamber, port cover, mic saddle, mic wedge and four feet |
-| 14 h 03 min · 192.76 g | 9 h 20 min · 125.71 g |
+| 14 h 03 min · 192.39 g | 9 h 20 min · 125.71 g |
 
-**PrusaSlicer estimate for all 12 parts — 23 h 23 min and 318.47 g.** This excludes fit samples and the optional USB-C hatch. The previews show the project meshes and positions before slicing. [Print settings](cad/solidcraft/fit/service/options/a/#print-option-a) · [Fit samples](BUILD.md#assembly-order)
+**PrusaSlicer estimate for all 12 parts — 23 h 23 min and 318.10 g.** This excludes fit samples and the optional USB-C hatch. The previews show the project meshes and positions before slicing. [Print settings](cad/solidcraft/fit/service/options/a/#print-option-a) · [Fit samples](BUILD.md#assembly-order)
 
 Fit [12 M2 × 3 mm and 14 M3 × 5 mm brass inserts](cad/solidcraft/fit/service/options/a/#heat-set-insert-access) before installing electronics. Check [iron access](cad/solidcraft/fit/service/options/a/insert-access.png) with the tool cold. Verify the hardware fit, seal compression, cooling and audio on the physical build.
 
 [CAD sources and checks](cad/README.md) · [How the views were made](renders/README.md) · [Audio check](scripts/audio_check.py)
+
+## ESP32-P4 alternative
+
+The [Waveshare ESP32-P4-WIFI6-Touch-LCD-4C](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC) combines the processor and 4″ round touchscreen. It replaces the Pi and its DSI display. The shell, front bezel, display clamp and rear audio assembly stay the same.
+
+Print [Plate A with four spacers](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A-P4.3mf) **instead of** the standard Plate A, then print [Plate B](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-B.3mf) as usual. The spacers sit between the display posts and the clamp. Use M4 × 10 mm screws for this module.
+
+**The P4 option covers mechanical fit.** It needs a different audio lead and native firmware. Choose the Pi 5 for kiosk mode or the optional AI HAT+ 2. Physical fit and operation still need testing.
+
+[P4 parts and assembly](cad/solidcraft/fit/service/options/a/P4.md) · [Mounting diagram](cad/solidcraft/fit/service/options/a/mount.png) · [P4 STEP](cad/solidcraft/fit/service/options/a/Nodie-A-P4.step) · [P4 SolidCraft](cad/solidcraft/fit/service/options/a/Nodie-A-P4.sc)
 
 ## Contributing and security
 

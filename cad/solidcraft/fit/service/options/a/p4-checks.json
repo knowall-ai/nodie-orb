@@ -1,0 +1,25 @@
+{
+  "screen_mm": 126,
+  "pi_display_fasteners": "4 x M4x6",
+  "p4_display_fasteners": "4 x M4x10",
+  "p4_spacer_mm": 3.3,
+  "shared_bodies": 77,
+  "p4_step_sha256": "98a3fd7a717a7105867043e5bb60191e647332f0dd4f1e7c332dcbfef2b2cfc9",
+  "previous_overlap_mm3": 143.85,
+  "p4_guard_clearance_mm": 0.6,
+  "j8_recess_mm": 0.8,
+  "estimated_j8_body_to_guard_gap_mm": 0.05,
+  "estimated_plug_clearance_mm": 1.8,
+  "estimated_jacket_clamp_gap_mm": 0.67,
+  "lead_assumptions_mm": {
+    "diameter": 5,
+    "free_length": 209.7,
+    "min_radius": 14
+  },
+  "unverified": [
+    "connector moulding and bends",
+    "J8 pin depth and termination",
+    "actual post threads",
+    "electrical, firmware and acoustic operation"
+  ]
+}

@@ -4,7 +4,7 @@ The gallery shows the Pi 5 and optional AI HAT+ 2 in the same enclosure. CadQuer
 
 ## Current gallery
 
-The [README](../README.md) uses the [12-part assembly](../cad/solidcraft/fit/service/options/a/). The two bed views read the mesh and placement of each part from the corresponding 3MF. PrusaSlicer adds the brim, skirt and supports at slice time. The [slotted hatch](../cad/solidcraft/fit/service/options/a/slotted/#rebuild) uses its own STEP and render commands.
+The [README](../README.md) uses the [12-part assembly](../cad/solidcraft/fit/service/options/a/). The [P4 mounting diagram](../cad/solidcraft/fit/service/options/a/mount.png) uses sections through both mechanical assemblies and Waveshare display models. See the [P4 reproduction steps](../cad/solidcraft/fit/service/options/a/P4.md#reproduce-the-fit-check). The bed views read the mesh and placement of each part from the corresponding 3MF. PrusaSlicer adds the brim, skirt and supports at slice time. The [slotted hatch](../cad/solidcraft/fit/service/options/a/slotted/#rebuild) uses its own STEP and render commands.
 
 Follow the [assembly and render steps](../cad/solidcraft/fit/service/options/a/#reproduce) for the snapshots, Pi cutaway and wired exploded view. From `cad/solidcraft/fit/service`, use the same Blender Python environment for these views.
 
@@ -17,6 +17,7 @@ python ../product.py --snapshots "$src" --cutaway --hat --width 1280 --samples 7
 python ../product.py --snapshots "$src" --uncovered --width 890 --samples 6 --out options/a/uncovered.png
 python ../product.py --review --underside --width 890 --samples 6
 python ../product.py --review --plate A --width 1000 --samples 6
+python ../product.py --review --plate A-P4 --width 1000 --samples 6
 python ../product.py --review --plate B --width 1000 --samples 6
 ```
 

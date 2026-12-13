@@ -1,4 +1,4 @@
-"""Build the 12-part Option A projects from the saved two-plate MK3S+ layouts."""
+"""Build the Pi and P4 prints from the saved two-plate MK3S+ layouts."""
 
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -67,7 +67,8 @@ def install(obj, config, name, lift):
     obj.set("name", name)
 
 
-def build(plate):
+def build(plate, p4=False):
+    assert not p4 or plate == "A"
     with ZipFile(SOURCE / f"Nodie-Two-Plates-{plate}.3mf") as template:
         files = {k: template.read(k) for k in template.namelist()}
     model = ET.fromstring(files[MODEL])
@@ -76,6 +77,40 @@ def build(plate):
     meta = ET.fromstring(files[META])
     resources = model.find(NS + "resources")
     layout = model.find(NS + "build")
+    if p4:
+        model.find(NS + "metadata[@name='Title']").text += " + P4 spacers"
+        # Four individual spacers inside the open centre of the clamp.
+        # 0.20 first layer + 31 x 0.10 gives an exact 3.30 mm nominal height.
+        for i, (x, y) in enumerate(((53, 136), (67, 136), (53, 150), (67, 150)), 3):
+            obj = ET.SubElement(
+                resources, NS + "object", id=str(i), type="model", name="P4-spacer"
+            )
+            mesh = ET.SubElement(obj, NS + "mesh")
+            ET.SubElement(mesh, NS + "vertices")
+            ET.SubElement(mesh, NS + "triangles")
+            ET.SubElement(
+                layout,
+                NS + "item",
+                objectid=str(i),
+                printable="1",
+                transform=f"1 0 0 0 1 0 0 0 1 {x} {y} 1.65",
+            )
+            config = ET.SubElement(meta, "object", id=str(i), instances_count="1")
+            for key, value in [
+                ("perimeters", "3"),
+                ("support_material", "0"),
+                ("layer_height", "0.1"),
+                ("brim_width", "0"),
+                ("name", f"P4 spacer {i - 2}"),
+            ]:
+                ET.SubElement(config, "metadata", type="object", key=key, value=value)
+            volume = ET.SubElement(config, "volume", firstid="0", lastid="-1")
+            ET.SubElement(
+                volume, "metadata", type="volume", key="volume_type", value="ModelPart"
+            )
+            ET.SubElement(
+                volume, "metadata", type="volume", key="name", value="P4-spacer.stl"
+            )
     if plate == "B":
         # Blank area between the saddle and the front right foot.
         wedge = ET.SubElement(
@@ -109,7 +144,14 @@ def build(plate):
         )
     for obj in resources:
         name = obj.get("name")
-        if name not in ("Sleeve-access", "Audio-hatch", "Speaker-chamber", "Mic-wedge"):
+        if name not in (
+            "Clamp",
+            "P4-spacer",
+            "Sleeve-access",
+            "Audio-hatch",
+            "Speaker-chamber",
+            "Mic-wedge",
+        ):
             continue
         key = obj.get("id")
         item = layout.find(NS + f"item[@objectid='{key}']")
@@ -119,10 +161,10 @@ def build(plate):
             name.removesuffix("-access"),
             float(item.get("transform").split()[-1]),
         )
-    assert len(layout) == (2 if plate == "A" else 10)
+    assert len(layout) == (6 if p4 else 2 if plate == "A" else 10)
     files[MODEL] = ET.tostring(model, encoding="utf-8", xml_declaration=True)
     files[META] = ET.tostring(meta, encoding="utf-8", xml_declaration=True)
-    out = HERE / "print" / f"Nodie-A-plate-{plate}.3mf"
+    out = HERE / "print" / f"Nodie-A-plate-{plate}{'-P4' if p4 else ''}.3mf"
     out.parent.mkdir(exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_DEFLATED) as z:
         for key, content in files.items():
@@ -133,3 +175,4 @@ def build(plate):
 if __name__ == "__main__":
     for letter in "AB":
         build(letter)
+    build("A", p4=True)
