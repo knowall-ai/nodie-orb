@@ -18,16 +18,29 @@ We recommend the Pi 5 for running Nodie. The same enclosure also accepts a [Wave
 
 **One enclosure fits the Pi 5 with or without the optional AI HAT+ 2.** Both Pi configurations use the same [12 printed parts](cad/solidcraft/fit/service/options/a/#print-option-a) with angled audio seals (Option A). The 720 × 720 display sits in a 140 mm face. The shell measures about 146 mm at its widest point and 104.3 mm deep, excluding the USB-C socket.
 
-[![Exploded assembly with the optional AI HAT+ 2, wiring, four red foam seals and both sizes of brass insert](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
+[![Exploded assembly with the optional AI HAT+ 2, display ribbon, power and audio wiring, four red foam seals and both sizes of brass insert](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
 
-Follow **purple** from the rear USB-C socket to the Pi and **green** from the right-angle GPIO socket to the audio disconnect. **Blue** runs to the microphone, **yellow** to the amplifier and **orange** to the speaker. The diagram omits the [22-pin DSI ribbon and display power lead](BOM.md#electronics), PCIe ribbon and fan lead. Use the [wiring guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) for connections and measure the wires in the assembled case.
+Follow **purple** from the rear USB-C socket to the Pi and **green** from the right-angle GPIO socket to the audio disconnect. **Blue** runs to the microphone, **yellow** to the amplifier and **orange** to the speaker. The **turquoise ribbon** and **red and white pair** connect the display. The exploded view stretches the leads for clarity and omits the PCIe ribbon and fan lead. [Audio wiring guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing)
 
 | Raspberry Pi 5 | Pi 5 with optional AI HAT+ 2 |
 |---|---|
 | [![Section through the speaker shelf and microphone wedge](cad/solidcraft/fit/service/options/a/cutaway.png)](cad/solidcraft/fit/service/options/a/cutaway.png) | [![Section through the HAT, Active Cooler and Pi with the internal power lead highlighted](cad/solidcraft/fit/service/options/a/hat.png)](cad/solidcraft/fit/service/options/a/hat.png) |
 | The audio socket plugs directly into the Pi’s GPIO header. | The [HAT mounts above the Active Cooler](cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) on 16 mm spacers. |
 
-The cutaways highlight the internal power lead in orange. The pale edges show where the section cuts through solid plastic. [Check the GPIO socket clearance](cad/solidcraft/fit/service/options/a/socket.png).
+The cutaways highlight the USB-C extension in orange. The pale edges show where the section cuts through solid plastic. [Check the GPIO socket clearance](cad/solidcraft/fit/service/options/a/socket.png).
+
+### How the Pi powers the screen
+
+<p align="center">
+  <a href="cad/solidcraft/fit/service/options/a/display.png"><img src="cad/solidcraft/fit/service/options/a/display.png" width="530" alt="Rear of the Pi 5 display assembly with the shell removed. The turquoise ribbon loops round the board above the red and white GPIO power pair."></a>
+</p>
+
+One external USB-C supply powers the Pi. The display has [two internal connections](BOM.md#electronics).
+
+- **Data** travels over the turquoise 22-pin DSI ribbon between the screen and the Pi’s CAM/DISP 1 socket.
+- **Display power** comes from the GPIO socket. The drawing uses red for 5 V and white for ground. Check pin numbers and polarity on the actual harness.
+
+The [ESP32-P4 alternative](#esp32-p4-alternative) integrates the screen and processor and skips both Pi leads. [Display cable CAD and fit checks](cad/solidcraft/fit/service/options/a/#pi-display-leads) · [Display setup](INSTALLATION.md#2-waveshare-4-dsi-touch-c-on-pi-5)
 
 ## Ports and power
 

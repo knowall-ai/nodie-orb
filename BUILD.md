@@ -11,7 +11,7 @@ Both Pi configurations use four separate 14 mm spacers between the display and t
 | Raspberry Pi 5 | Four M2.5 × 18 mm screws |
 | Pi 5 with [AI HAT+ 2](cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2) | Four M2.5 × 35 mm screws and four additional 16 mm plain spacers between the boards |
 
-The [Pi display](BOM.md#electronics) connects to CAM/DISP 1 with a 22-pin opposite-contact ribbon. The rear USB-C input powers the Pi. A short internal lead carries 5 V and ground from the Pi to the display. The ESP32-P4 module powers its own panel. Both builds take one external power cable. Follow the [display setup guide](INSTALLATION.md#2-waveshare-4-dsi-touch-c-on-pi-5) with the Pi unplugged. Neither lead is routed in the mechanical model or shown in the exploded view. Dry-fit the ribbon through the clamp relief and check the fold before closing the case.
+The [Pi display](BOM.md#electronics) connects to CAM/DISP 1 with a 22-pin opposite-contact ribbon. The rear USB-C input powers the Pi. A short internal lead carries 5 V and ground from the Pi to the display. The ESP32-P4 module powers its own panel. Both builds take one external power cable. Follow the [display setup guide](INSTALLATION.md#2-waveshare-4-dsi-touch-c-on-pi-5) with the Pi unplugged. See the [assembled display leads](cad/solidcraft/fit/service/options/a/display.png) and [cable overlays](cad/solidcraft/fit/service/options/a/#pi-display-leads). Fit the screen ends before mounting the Pi. Dry-fit the ribbon through the clamp relief and check the fold, socket latches and fan clearance before closing the case. The [exploded drawing](cad/solidcraft/fit/service/options/a/exploded.png) stretches the leads to separate the parts.
 
 ## Tools
 

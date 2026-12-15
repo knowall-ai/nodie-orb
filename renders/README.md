@@ -6,7 +6,7 @@ The gallery shows the Pi 5 and optional AI HAT+ 2 in the same enclosure. CadQuer
 
 The [README](../README.md) uses the [12-part assembly](../cad/solidcraft/fit/service/options/a/). The [P4 mounting diagram](../cad/solidcraft/fit/service/options/a/mount.png) uses sections through both mechanical assemblies and Waveshare display models. See the [P4 reproduction steps](../cad/solidcraft/fit/service/options/a/P4.md#reproduce-the-fit-check). The bed views read the mesh and placement of each part from the corresponding 3MF. PrusaSlicer adds the brim, skirt and supports at slice time. The [slotted hatch](../cad/solidcraft/fit/service/options/a/slotted/#rebuild) uses its own STEP and render commands.
 
-Follow the [assembly and render steps](../cad/solidcraft/fit/service/options/a/#reproduce) for the snapshots, Pi cutaway and wired exploded view. From `cad/solidcraft/fit/service`, use the same Blender Python environment for these views.
+Follow the [assembly and render steps](../cad/solidcraft/fit/service/options/a/#reproduce) for the snapshots, Pi cutaway and wired exploded view. Generate the [display overlays](../cad/solidcraft/fit/service/options/a/display_leads.py) in the CAD environment before rendering the two cutaways and the open display. From `cad/solidcraft/fit/service`, use the same Blender Python environment for these views.
 
 ```sh
 src=/tmp/ndfit/option-a
@@ -45,7 +45,7 @@ The STEP assembly, SolidCraft appearance script and both exploded views use red 
 
 ## Cable assumptions
 
-The [exploded wiring script](../cad/solidcraft/fit/service/exploded_audio.py) places the right-angle plug on the Pi 5 and draws the purple cable to the exposed end of the socket housing. The socket is centred on both builds. The USB-C, microphone and amplifier runs pass through the sleeve in the exploded illustrations. The renderer removes part of the side wall and checks the wire meshes against the uncut sleeve and each other. Both illustrations stretch the leads to separate the components. The display, fan and PCIe cables are omitted. Use the standard cutaway to plan the internal loop.
+The [exploded wiring script](../cad/solidcraft/fit/service/exploded_audio.py) places the right-angle plug on the Pi 5 and draws the purple cable to the exposed end of the socket housing. The socket is centred on both builds. The USB-C, microphone and amplifier runs pass through the sleeve in the exploded illustrations. The renderer removes part of the side wall and checks the wire meshes against the uncut sleeve and each other. Both illustrations stretch the leads to separate the components. The current gallery adds the [Pi display wiring](../cad/solidcraft/fit/service/options/a/#pi-display-leads). The older gallery omits both screen leads. Both galleries omit the fan and PCIe cables. Use the standard cutaway to plan the internal loop.
 
 Both cutaways and the power diagram use the [same illustrative right-angle lead](../cad/solidcraft/fit/service/preview_lead.py). The illustrated 249 mm path approximates the nominal 250 mm extension. It includes 17.3 mm at the Pi end, 209.7 mm of flexible Ø5 mm cable and 22 mm at the rear socket. The plug exits towards the centre of the board. The three bends have centreline radii of 15, 14 and 14 mm.
 

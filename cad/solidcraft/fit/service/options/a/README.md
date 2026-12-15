@@ -14,6 +14,17 @@ Both seats have a **0.40 mm deep recess** formed by a raised outer rim. Allow 0.
 
 ![Detail of the inclined sealing surfaces](detail.png)
 
+## Pi display leads
+
+[Open front assembly](display.png) · [Pi 5 cable STEP](display-pi.step) · [Pi 5 with AI HAT+ 2 cable STEP](display-hat.step)
+
+Import one cable overlay at the origin alongside [Nodie-A.step](Nodie-A.step). Each contains three non-printing solids at the same 5° desk angle. The mechanical STEP and SolidCraft enclosure stay independent of the electronics.
+
+- **Turquoise** shows the [Waveshare 22-pin, opposite-contact ribbon](https://www.waveshare.com/wiki/4-DSI-TOUCH-C). The drawing reserves an 11.5 × 0.30 mm strip with a nominal 200 mm centreline. The return loop sits between the display and Pi. It passes around the microSD edge of the board and over the cooler or optional HAT to the Pi.
+- **Red and white** show two Ø1.3 mm wire envelopes from the display power socket to the [right-angle GPIO breakout](../../AUDIO.md#connections-and-routing). Physical pins 2 and 6 carry 5 V and ground. The solder tails point down on the Pi and up on the HAT. Check continuity with power disconnected. Never infer polarity from wire colours.
+
+The [surface check](display_check.py) found no crossings between the three leads or against the uncut mechanical and component meshes in either layout. It also checks the sampled path of the standard USB-C extension. The ribbon and wire sizes are estimates. The models stop at the socket mouths and insulated tails. They omit plug bodies on the display lead, insertion depth, the PCIe ribbon, the fan lead and the individual audio wires. They do not establish a safe bend radius or prove that a flat ribbon can take the illustrated turns. Test with the actual leads before fastening the boards. Keep the fan intake clear and check for pinching when closing the shell.
+
 ## Heat-set insert access
 
 Use **12 M2 × 3 mm** and **14 M3 × 5 mm** knurled brass inserts. The second number is the insert length. The exploded view groups the 26 simplified inserts at 3× scale. Fit them flush in the five loose printed parts before adding the electronics, seals or feet.
@@ -85,13 +96,14 @@ PYTHONPATH=. python options/a/insert_access.py
 PYTHONPATH=. python options/a/insert_view.py
 PYTHONPATH=. python options/a/socket_fit.py
 PYTHONPATH=. python options/a/socket_view.py
+PYTHONPATH=. python options/a/display_leads.py
 ```
 
 ## Review files
 
 [STEP assembly](Nodie-A.step) · [SolidCraft import](Nodie-A.sc) · [Changed STLs](parts/) · [Geometry checks](checks.json)
 
-The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and illustrates the power and audio routes with enlarged bundles. Measure cut lengths on the assembled parts. Display, PCIe and fan leads are omitted. The diagram sections use the enclosure axes before applying the 5° tilt.
+The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and illustrates the power and audio routes with enlarged bundles. Measure cut lengths on the assembled parts. The fan lead and PCIe ribbon are omitted. The diagram sections use the enclosure axes before applying the 5° tilt.
 
 The changed STLs and optional speaker sample were checked as closed volumes against the STEP. Both projects were sliced with their embedded settings. Inspect the preview for bridges and trapped supports before printing. Check the USB extension, driver depth and plug projection with real hardware.
 
@@ -102,6 +114,8 @@ PYTHONPATH=. python options/a/parts.py
 PYTHONPATH=. python options/a/plates.py
 PYTHONPATH=. python options/a/detail.py
 python gasket_style.py | solidcraft-cli run - --in options/a/Nodie-A.step --save options/a/Nodie-A.sc --param-check strict
+python options/a/display_check.py
+python ../product.py --display --width 1100 --samples 7
 python ../product.py --review --section --width 1600 --samples 7
 python ../product.py --review --studio --exploded --hat --width 2600 --samples 9
 ```

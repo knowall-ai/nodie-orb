@@ -117,7 +117,9 @@ def cutaway_key(tree, source, width, height, hat, section):
         for name, x, y, right, label_y, ink in (
             ("USB-C power", 361, 281, False, 308, "#ff782d"),
             ("AI HAT+ 2", 440, 311, True, 213, "#b6fa51"),
-            ("Raspberry Pi 5", 512, 337, True, 319, "#b6fa51"),
+            ("Raspberry Pi 5", 506, 322, True, 278, "#b6fa51"),
+            ("DSI ribbon", 490, 362, True, 353, "#38ede2"),
+            ("Display power", 515, 451, True, 514, "#ff6385"),
             ("Active Cooler", 476, 428, True, 438, "#f4f8ff"),
         ):
             elbow, end, tx = (647, 666, 676) if right else (161, 145, 135)

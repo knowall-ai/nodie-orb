@@ -156,6 +156,10 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
     if args.cutaway or args.section:
         import bpy
 
+        if folder.name == "option-a":
+            from .options.a.display_view import add_display
+
+            add_display(folder, args.hat, data, palette, material, inside)
         # Use the same estimated extension as the power diagram.
         lead = a
         if "Screw entry 1 M3x6" in data:
@@ -178,7 +182,14 @@ def setup(args, obj, assign, material, shell, inside, metal, lip, rubber):
         palette["USB power plug"] = orange
         palette["USB socket housing"] = orange
 
+    if args.display:
+        from .options.a.display_view import add_display
+
+        add_display(folder, False, data, palette, material, inside)
+
     for name, (group, v, t) in data.items():
+        if args.display and group not in ("front", "lock", "spacer", "pi", "cooler", "display"):
+            continue
         if args.hat:
             if name.startswith("Screw board"):
                 continue

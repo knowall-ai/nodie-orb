@@ -50,7 +50,7 @@ The [results](options/a/socket-fit.json) cover static rectangular spaces for the
 
 ## Connections and routing
 
-The [Option A exploded assembly](options/a/exploded.png) shows the optional AI HAT+ 2 with the upward-facing solder tails. Follow the purple USB-C lead and the green, blue and yellow audio bundles through the sleeve. The orange speaker pair passes through the roof of the lifted chamber. Bundle widths and service loops are exaggerated for visibility. The display ribbon and power wires, fan lead and PCIe ribbon are omitted. Measure lengths on the actual assembly.
+The [Option A exploded assembly](options/a/exploded.png) shows the optional AI HAT+ 2 with the upward-facing solder tails. Follow the purple USB-C lead and the green, blue and yellow audio bundles through the sleeve. The orange speaker pair passes through the roof of the lifted chamber. Bundle widths and service loops are exaggerated for visibility. The [display leads](options/a/#pi-display-leads) stay on the front assembly. Turquoise marks DSI and red and white mark display power. The fan lead and PCIe ribbon are omitted. Measure lengths on the actual assembly.
 
 The **baseline** [Pi 5 assembly](../../../../renders/Nodie-access-B-studio-exploded.png) and [optional HAT assembly](../../../../renders/Nodie-optional-HAT-exploded.png) show the same four bundles as the close-ups. The inline connector separates the audio wiring at the rear hatch. The purple USB-C extension stays attached to the hatch and plugs directly into the Pi. Switch off and unplug power before opening the hatch. Support the hatch, separate the audio connector by its housings and unplug the USB-C extension from the Pi before lifting the hatch away.
 

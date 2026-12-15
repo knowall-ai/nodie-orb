@@ -213,6 +213,10 @@ def add_wiring(hat, snapshots, obj, material, socket=None):
             pin("speaker", 14, 78, -33),
         ],
     )
+    if socket:
+        from .options.a.display_view import exploded
+
+        exploded(pin, obj, cable, material, leads)
     check_exploded_paths(leads, snapshots, socket)
     return x, y
 
@@ -261,6 +265,13 @@ def check_exploded_paths(leads, snapshots, socket):
             )
         finally:
             ob.to_mesh_clear()
+        if lead.name in ("Display 5 V", "Display GND", "Display ribbon"):
+            for name in ("Clamp", "Board", "Heatsink"):
+                ob = bpy.data.objects[name]
+                surfaces[name] = BVHTree.FromPolygons(
+                    [ob.matrix_world @ v.co for v in ob.data.vertices],
+                    [face.vertices[:] for face in ob.data.polygons],
+                )
         for name, surface in surfaces.items():
             if tree.overlap(surface):
                 raise ValueError(f"{lead.name} intersects {name} in the exploded view")

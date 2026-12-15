@@ -31,6 +31,7 @@ parser.add_argument(
 )
 views = parser.add_mutually_exclusive_group()
 options = [
+    ("display", "Pi 5 display leads with the enclosure open"),
     ("rear", "Rear hatch"),
     ("underside", "Grille and feet"),
     ("section", "Labelled side cutaway"),
@@ -61,6 +62,7 @@ if args.studio and mode == "front":
     mode = "studio"
 # Public filenames remain stable when the rendering code changes.
 name, yaw, aspect = {
+    "display": ("Nodie-display", 144, 0.91),
     "front": ("Nodie-access-B", -66, 0.91),
     "studio": ("Nodie-access-B-studio", -23, 0.91),
     "exploded": (
@@ -94,6 +96,11 @@ if args.hat:
         "Nodie-optional-HAT-cutaway" if args.cutaway else "Nodie-optional-HAT-exploded"
     )
 out = args.out or RENDERS / (name + ".png")
+if args.display:
+    from service.options.a import views as review
+
+    args.snapshots = review.snapshots()
+    out = args.out or review.HERE / "display.png"
 if args.review and args.plate:
     out = args.out or HERE / "service/options/a" / f"plate-{args.plate}.png"
 elif args.review:
@@ -348,7 +355,7 @@ elif args.ramps:
     bpy.context.view_layer.update()
     sleeve = bpy.data.objects["Sleeve"]
     floor_z = min((sleeve.matrix_world @ v.co).z for v in sleeve.data.vertices) - 0.00005
-elif not (args.exploded or args.carrier or args.underside or args.cooler):
+elif not (args.exploded or args.carrier or args.underside or args.cooler or args.display):
     foot = bpy.data.objects["Foot FL"]
     bpy.context.view_layer.update()
     floor_z = min((foot.matrix_world @ v.co).z for v in foot.data.vertices) - 0.00005
@@ -508,6 +515,11 @@ if args.socket:
     camera.data.ortho_scale = 0.46 if args.slots else 0.71
     camera.location = target + Vector((0, -9, 1.3))
     point_to(camera, target)
+if args.display:
+    camera.location = (0, -9, 1.2)
+    camera.data.ortho_scale = 1.84
+    point_to(camera, (0.055, 0, 0.015))
+    softbox("Lead fill", (1.1, -2.2, -0.3), (0, 0, 0), (1.8, 1.0), 49, (1, 0.97, 0.92))
 if args.review and args.exploded:
     review.arrange_inserts(camera)
 scene.use_nodes = True

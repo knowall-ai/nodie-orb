@@ -119,6 +119,11 @@ def labels(args, tree, source, width, height, join):
           <text x="42" y="89" fill="#befc65" font-size="15" letter-spacing="1.6">OPTION {OPTION.upper()}</text>
           <text x="42" y="110" font-size="16" fill="#ffffff">{TITLE}</text>
           {key}
+          <path stroke="#38ede2" d="M229 133 h24" stroke-width="9"/>
+          <path stroke="#ff6385" d="M229 152 h24" stroke-width="3"/>
+          <path stroke="#ecf3ff" d="M229 158 h24" stroke-width="3"/>
+          <text x="265" y="138" font-size="16" fill="#fff">DSI ribbon</text>
+          <text x="265" y="160" font-size="16" fill="#fff">Display power</text>
           <path d="M{jx - 10} {jy} h20" stroke="#f5f9ff" stroke-width="1.6" stroke-dasharray="4 4"/>
           <path d="M{jx} {jy + 6} v16" stroke="#f5f9ff" stroke-width="1.3"/>
           <text x="{jx}" y="{jy + 40}" text-anchor="middle" font-size="15" fill="#fff">Audio disconnect</text>
