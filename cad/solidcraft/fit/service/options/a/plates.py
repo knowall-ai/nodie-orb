@@ -73,12 +73,12 @@ def build(plate, p4=False):
         files = {k: template.read(k) for k in template.namelist()}
     model = ET.fromstring(files[MODEL])
     model.set("xmlns:slic3rpe", "http://schemas.slic3r.org/3mf/2017/06")
-    model.find(NS + "metadata[@name='Title']").text = f"Nodie Option A plate {plate}"
+    stem = f"Nodie-Orb-Plate-{plate}" + ("-ESP32" if p4 else "")
+    model.find(NS + "metadata[@name='Title']").text = stem.replace("-", " ")
     meta = ET.fromstring(files[META])
     resources = model.find(NS + "resources")
     layout = model.find(NS + "build")
     if p4:
-        model.find(NS + "metadata[@name='Title']").text += " + P4 spacers"
         # Four individual spacers inside the open centre of the clamp.
         # 0.20 first layer + 31 x 0.10 gives an exact 3.30 mm nominal height.
         for i, (x, y) in enumerate(((53, 136), (67, 136), (53, 150), (67, 150)), 3):
@@ -164,7 +164,7 @@ def build(plate, p4=False):
     assert len(layout) == (6 if p4 else 2 if plate == "A" else 10)
     files[MODEL] = ET.tostring(model, encoding="utf-8", xml_declaration=True)
     files[META] = ET.tostring(meta, encoding="utf-8", xml_declaration=True)
-    out = HERE / "print" / f"Nodie-A-plate-{plate}{'-P4' if p4 else ''}.3mf"
+    out = HERE / "print" / f"{stem}.3mf"
     out.parent.mkdir(exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_DEFLATED) as z:
         for key, content in files.items():

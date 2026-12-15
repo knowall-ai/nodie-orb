@@ -1,8 +1,8 @@
 # Print Nodie Orb on the Prusa MK3S+
 
-**[Print the 12-part build](../../cad/solidcraft/fit/service/options/a/#print-option-a)** with a 0.4 mm hardened steel nozzle and Prusament PETG Carbon Fiber. Download [Plate A](../../cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A.3mf) and [Plate B](../../cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-B.3mf). Open both as separate projects and print by layer. Allow 23 h 23 min and 318.10 g for the standard hatch. [See the plate layouts](../../README.md#print-nodie-orb).
+**[Print the 12-part build](../../cad/solidcraft/fit/service/options/a/#print-option-a)** with a 0.4 mm hardened steel nozzle and Prusament PETG Carbon Fiber. Download [Plate A](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) and [Plate B](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf). Open both as separate projects and print by layer. Allow 23 h 23 min and 318.10 g for the standard hatch. [See the plate layouts](../../README.md#print-nodie-orb).
 
-For the [ESP32-P4 alternative](../../cad/solidcraft/fit/service/options/a/P4.md), substitute [Plate A with spacers](../../cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A-P4.3mf) and keep Plate B. The 16 parts take an estimated 23 h 31 min and 318.49 g.
+For the [ESP32-P4 alternative](../../cad/solidcraft/fit/service/options/a/P4.md), substitute [Plate A with spacers](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A-ESP32.3mf) and keep Plate B. The 16 parts take an estimated 23 h 31 min and 318.49 g.
 
 ## Earlier 11-part build
 

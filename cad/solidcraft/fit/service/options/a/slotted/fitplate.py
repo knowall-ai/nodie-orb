@@ -8,7 +8,7 @@ model = "3D/3dmodel.model"
 meta = "Metadata/Slic3r_PE_model.config"
 ns = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 ET.register_namespace("", ns[1:-1])
-with ZipFile("options/a/print/Nodie-A-plate-B.3mf") as z:
+with ZipFile("options/a/print/Nodie-Orb-Plate-B.3mf") as z:
     files = {k: z.read(k) for k in z.namelist()}
 xml = ET.fromstring(files[model])
 xml.set("xmlns:slic3rpe", "http://schemas.slic3r.org/3mf/2017/06")

@@ -334,7 +334,8 @@ elif args.plate:
     from service.plate_view import add_plate
 
     if args.review:
-        project = HERE / "service/options/a/print" / f"Nodie-A-plate-{args.plate}.3mf"
+        plate = "A-ESP32" if args.plate == "A-P4" else args.plate
+        project = HERE / "service/options/a/print" / f"Nodie-Orb-Plate-{plate}.3mf"
     else:
         project = HERE.parents[2] / "print/MK3S/compact" / f"Nodie-Two-Plates-{args.plate}.3mf"
     add_plate(project, obj, shell, material, grain)

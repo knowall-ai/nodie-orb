@@ -61,7 +61,7 @@ The audio assembly uses **four foam seals**. Two seal the driver and chamber. Th
 
 Open each 3MF as a project in PrusaSlicer. The two plates use **Prusament PETG Carbon Fiber** on an **Original Prusa i3 MK3S+ with a 0.4 mm hardened steel nozzle**. Keep the saved positions and print by layer. Only the sleeve needs supports.
 
-| [Plate A · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A.3mf) | [Plate B · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-B.3mf) |
+| [Plate A · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) | [Plate B · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf) |
 |---|---|
 | [![Sleeve and clamp on the bed](cad/solidcraft/fit/service/options/a/plate-A.png)](cad/solidcraft/fit/service/options/a/plate-A.png) | [![Fascia, hatch, chamber, cover, saddle, wedge and four feet laid flat](cad/solidcraft/fit/service/options/a/plate-B.png)](cad/solidcraft/fit/service/options/a/plate-B.png) |
 | Sleeve and display clamp | Fascia, Pimoroni hatch, speaker chamber, port cover, mic saddle, mic wedge and four feet |
@@ -77,7 +77,7 @@ Fit [12 M2 × 3 mm and 14 M3 × 5 mm brass inserts](cad/solidcraft/fit/service/o
 
 The [Waveshare ESP32-P4-WIFI6-Touch-LCD-4C](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC) combines the processor and 4″ round touchscreen. It replaces the Pi and its DSI display. The shell, front bezel, display clamp and rear audio assembly stay the same.
 
-Print [Plate A with four spacers](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-A-P4.3mf) **instead of** the standard Plate A, then print [Plate B](cad/solidcraft/fit/service/options/a/print/Nodie-A-plate-B.3mf) as usual. The spacers sit between the display posts and the clamp. Use M4 × 10 mm screws for this module.
+Print [Plate A with four spacers](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A-ESP32.3mf) **instead of** the standard Plate A, then print [Plate B](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf) as usual. The spacers sit between the display posts and the clamp. Use M4 × 10 mm screws for this module.
 
 **The P4 option covers mechanical fit.** It needs a different audio lead and native firmware. Choose the Pi 5 for kiosk mode or the optional AI HAT+ 2. Physical fit and operation still need testing.
 
