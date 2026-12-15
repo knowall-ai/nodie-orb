@@ -20,7 +20,7 @@ We recommend the Pi 5 for running Nodie. The same enclosure also accepts a [Wave
 
 [![Exploded assembly with the optional AI HAT+ 2, wiring, four red foam seals and both sizes of brass insert](cad/solidcraft/fit/service/options/a/exploded.png)](cad/solidcraft/fit/service/options/a/exploded.png)
 
-Follow **purple** from the rear USB-C socket to the Pi and **green** from the right-angle GPIO socket to the audio disconnect. **Blue** runs to the microphone, **yellow** to the amplifier and **orange** to the speaker. The diagram omits the display, PCIe and fan leads. Use the [wiring guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) for connections and measure the wires in the assembled case.
+Follow **purple** from the rear USB-C socket to the Pi and **green** from the right-angle GPIO socket to the audio disconnect. **Blue** runs to the microphone, **yellow** to the amplifier and **orange** to the speaker. The diagram omits the [22-pin DSI ribbon and display power lead](BOM.md#electronics), PCIe ribbon and fan lead. Use the [wiring guide](cad/solidcraft/fit/service/AUDIO.md#connections-and-routing) for connections and measure the wires in the assembled case.
 
 | Raspberry Pi 5 | Pi 5 with optional AI HAT+ 2 |
 |---|---|
@@ -63,11 +63,11 @@ Open each 3MF as a project in PrusaSlicer. The two plates use **Prusament PETG C
 
 | [Plate A · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) | [Plate B · Download 3MF](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf) |
 |---|---|
-| [![Sleeve and clamp on the bed](cad/solidcraft/fit/service/options/a/plate-A.png)](cad/solidcraft/fit/service/options/a/plate-A.png) | [![Fascia, hatch, chamber, cover, saddle, wedge and four feet laid flat](cad/solidcraft/fit/service/options/a/plate-B.png)](cad/solidcraft/fit/service/options/a/plate-B.png) |
-| Sleeve and display clamp | Fascia, Pimoroni hatch, speaker chamber, port cover, mic saddle, mic wedge and four feet |
-| 14 h 03 min · 192.39 g | 9 h 20 min · 125.71 g |
+| [![Sleeve, clamp and four spacers on the bed](cad/solidcraft/fit/service/options/a/plate-A.png)](cad/solidcraft/fit/service/options/a/plate-A.png) | [![Fascia, hatch, chamber, cover, saddle, wedge and four feet laid flat](cad/solidcraft/fit/service/options/a/plate-B.png)](cad/solidcraft/fit/service/options/a/plate-B.png) |
+| Sleeve, display clamp and four ESP32-P4 spacers | Fascia, Pimoroni hatch, speaker chamber, port cover, mic saddle, mic wedge and four feet |
+| 14 h 10 min · 192.78 g | 9 h 20 min · 125.71 g |
 
-**PrusaSlicer estimate for all 12 parts — 23 h 23 min and 318.10 g.** This excludes fit samples and the optional USB-C hatch. The previews show the project meshes and positions before slicing. [Print settings](cad/solidcraft/fit/service/options/a/#print-option-a) · [Fit samples](BUILD.md#assembly-order)
+**Both plates together take an estimated 23 h 31 min and 318.49 g.** The same two projects serve both builds. For the Pi 5, set aside the four 3.30 mm spacers printed inside the clamp. This excludes fit samples and the optional USB-C hatch. The previews show the project meshes and positions before slicing. [Print settings](cad/solidcraft/fit/service/options/a/#print-option-a) · [Fit samples](BUILD.md#assembly-order)
 
 Fit [12 M2 × 3 mm and 14 M3 × 5 mm brass inserts](cad/solidcraft/fit/service/options/a/#heat-set-insert-access) before installing electronics. Check [iron access](cad/solidcraft/fit/service/options/a/insert-access.png) with the tool cold. Verify the hardware fit, seal compression, cooling and audio on the physical build.
 
@@ -77,7 +77,7 @@ Fit [12 M2 × 3 mm and 14 M3 × 5 mm brass inserts](cad/solidcraft/fit/service/o
 
 The [Waveshare ESP32-P4-WIFI6-Touch-LCD-4C](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC) combines the processor and 4″ round touchscreen. It replaces the Pi and its DSI display. The shell, front bezel, display clamp and rear audio assembly stay the same.
 
-Print [Plate A with four spacers](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A-ESP32.3mf) **instead of** the standard Plate A, then print [Plate B](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf) as usual. The spacers sit between the display posts and the clamp. Use M4 × 10 mm screws for this module.
+Use the same [two print plates](#print-nodie-orb). Fit the four 3.30 mm spacers between the P4 display posts and the clamp with M4 × 10 mm screws. The module includes its own LCD connection.
 
 **The P4 option covers mechanical fit.** It needs a different audio lead and native firmware. Choose the Pi 5 for kiosk mode or the optional AI HAT+ 2. Physical fit and operation still need testing.
 

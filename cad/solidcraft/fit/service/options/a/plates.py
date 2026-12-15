@@ -67,18 +67,18 @@ def install(obj, config, name, lift):
     obj.set("name", name)
 
 
-def build(plate, p4=False):
-    assert not p4 or plate == "A"
+def build(plate):
+    assert plate in ("A", "B")
     with ZipFile(SOURCE / f"Nodie-Two-Plates-{plate}.3mf") as template:
         files = {k: template.read(k) for k in template.namelist()}
     model = ET.fromstring(files[MODEL])
     model.set("xmlns:slic3rpe", "http://schemas.slic3r.org/3mf/2017/06")
-    stem = f"Nodie-Orb-Plate-{plate}" + ("-ESP32" if p4 else "")
+    stem = f"Nodie-Orb-Plate-{plate}"
     model.find(NS + "metadata[@name='Title']").text = stem.replace("-", " ")
     meta = ET.fromstring(files[META])
     resources = model.find(NS + "resources")
     layout = model.find(NS + "build")
-    if p4:
+    if plate == "A":
         # Four individual spacers inside the open centre of the clamp.
         # 0.20 first layer + 31 x 0.10 gives an exact 3.30 mm nominal height.
         for i, (x, y) in enumerate(((53, 136), (67, 136), (53, 150), (67, 150)), 3):
@@ -111,7 +111,7 @@ def build(plate, p4=False):
             ET.SubElement(
                 volume, "metadata", type="volume", key="name", value="P4-spacer.stl"
             )
-    if plate == "B":
+    else:
         # Blank area between the saddle and the front right foot.
         wedge = ET.SubElement(
             resources, NS + "object", id="10", type="model", name="Mic-wedge"
@@ -161,7 +161,7 @@ def build(plate, p4=False):
             name.removesuffix("-access"),
             float(item.get("transform").split()[-1]),
         )
-    assert len(layout) == (6 if p4 else 2 if plate == "A" else 10)
+    assert len(layout) == (6 if plate == "A" else 10)
     files[MODEL] = ET.tostring(model, encoding="utf-8", xml_declaration=True)
     files[META] = ET.tostring(meta, encoding="utf-8", xml_declaration=True)
     out = HERE / "print" / f"{stem}.3mf"
@@ -175,4 +175,3 @@ def build(plate, p4=False):
 if __name__ == "__main__":
     for letter in "AB":
         build(letter)
-    build("A", p4=True)

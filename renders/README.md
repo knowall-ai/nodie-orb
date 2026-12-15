@@ -17,7 +17,6 @@ python ../product.py --snapshots "$src" --cutaway --hat --width 1280 --samples 7
 python ../product.py --snapshots "$src" --uncovered --width 890 --samples 6 --out options/a/uncovered.png
 python ../product.py --review --underside --width 890 --samples 6
 python ../product.py --review --plate A --width 1000 --samples 6
-python ../product.py --review --plate A-P4 --width 1000 --samples 6
 python ../product.py --review --plate B --width 1000 --samples 6
 ```
 

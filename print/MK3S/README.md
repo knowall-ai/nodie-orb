@@ -1,12 +1,12 @@
 # Print Nodie Orb on the Prusa MK3S+
 
-**[Print the 12-part build](../../cad/solidcraft/fit/service/options/a/#print-option-a)** with a 0.4 mm hardened steel nozzle and Prusament PETG Carbon Fiber. Download [Plate A](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) and [Plate B](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf). Open both as separate projects and print by layer. Allow 23 h 23 min and 318.10 g for the standard hatch. [See the plate layouts](../../README.md#print-nodie-orb).
+**[Print the two shared plates](../../cad/solidcraft/fit/service/options/a/#print-option-a)** with a 0.4 mm hardened steel nozzle and Prusament PETG Carbon Fiber. Download [Plate A](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) and [Plate B](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-B.3mf). Open both as separate projects and print by layer. Allow 23 h 31 min and 318.49 g for the standard hatch. [See the plate layouts](../../README.md#print-nodie-orb).
 
-For the [ESP32-P4 alternative](../../cad/solidcraft/fit/service/options/a/P4.md), substitute [Plate A with spacers](../../cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A-ESP32.3mf) and keep Plate B. The 16 parts take an estimated 23 h 31 min and 318.49 g.
+Plate A includes four 3.30 mm spacers for the [ESP32-P4](../../cad/solidcraft/fit/service/options/a/P4.md). The Pi 5 uses the other 12 printed pieces and its own 14 mm board spacers.
 
 ## Earlier 11-part build
 
-The SD archive and projects below use the older flat seals. Keep these files separate from the 12-part build.
+The SD archive and projects below use the older flat seals. Keep these files separate from the current build.
 
 Print all eleven parts on **two plates** in Prusament PETG Carbon Fiber. The same parts fit the Pi 5 alone and the [optional AI HAT+ 2](../../cad/solidcraft/fit/service/AUDIO.md#optional-ai-hat-2). The four numbered plates below include three fit samples for a first build.
 

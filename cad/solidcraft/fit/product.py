@@ -46,11 +46,9 @@ options = [
 ]
 for flag, description in options:
     views.add_argument("--" + flag, action="store_true", help=description)
-views.add_argument("--plate", choices=["A", "A-P4", "B"], help="Flat MK3S+ project from the print guide")
+views.add_argument("--plate", choices=["A", "B"], help="Flat MK3S+ project from the print guide")
 args = parser.parse_args()
 mode = next((key for key, _ in options if getattr(args, key)), "front")
-if args.plate == "A-P4" and not args.review:
-    parser.error("Use --review for the P4 plate")
 if args.plate and (args.studio or args.angle is not None):
     parser.error("The two plate views use the same fixed camera and lighting")
 if args.hat and not ((args.exploded and args.studio) or args.cutaway):
@@ -334,8 +332,7 @@ elif args.plate:
     from service.plate_view import add_plate
 
     if args.review:
-        plate = "A-ESP32" if args.plate == "A-P4" else args.plate
-        project = HERE / "service/options/a/print" / f"Nodie-Orb-Plate-{plate}.3mf"
+        project = HERE / "service/options/a/print" / f"Nodie-Orb-Plate-{args.plate}.3mf"
     else:
         project = HERE.parents[2] / "print/MK3S/compact" / f"Nodie-Two-Plates-{args.plate}.3mf"
     add_plate(project, obj, shell, material, grain)

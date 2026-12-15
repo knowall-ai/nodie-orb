@@ -60,12 +60,11 @@ Choose the [socket orientation](../../AUDIO.md#individual-gpio-wires) before sol
 
 For the 30 cm YINGAYOU extension, see the [separate slotted hatch and test print](slotted/). The projects below retain the Pimoroni mount.
 
-Open each 3MF as a project in PrusaSlicer. Use the saved positions and print by layer on the MK3S+ with a 0.4 mm hardened nozzle and Prusament PETG Carbon Fiber. Plates A and B together make all 12 parts for the Pi 5. For the [ESP32-P4](P4.md), choose Plate A-ESP32 and Plate B instead. The SD archive under the repository’s main print directory is for the baseline enclosure.
+Open each 3MF as a project in PrusaSlicer. Use the saved positions and print by layer on the MK3S+ with a 0.4 mm hardened nozzle and Prusament PETG Carbon Fiber. The same two plates make all 12 shared parts plus four 3.30 mm spacers for the [ESP32-P4](P4.md). Set those four spacers aside when assembling the Pi 5. The SD archive under the repository’s main print directory is for the baseline enclosure.
 
 | Project | Contents | Sliced time | Material |
 |---|---|---:|---:|
-| [Plate A](print/Nodie-Orb-Plate-A.3mf) | Sleeve and clamp | 14 h 03 min | 192.39 g |
-| [Plate A-ESP32](print/Nodie-Orb-Plate-A-ESP32.3mf) | Same sleeve and clamp plus four P4 spacers | 14 h 10 min | 192.78 g |
+| [Plate A](print/Nodie-Orb-Plate-A.3mf) | Sleeve, clamp and four P4 spacers | 14 h 10 min | 192.78 g |
 | [Plate B](print/Nodie-Orb-Plate-B.3mf) | Fascia, hatch, revised chamber, port cover, mic saddle, mic wedge and four feet | 9 h 20 min | 125.71 g |
 
 Only the sleeve uses supports. Keep the 3 mm brim and eight support blockers on Plate A. The sleeve widens above the clamp, so keep sequential printing off. Plate B prints without supports. The chamber rests on its flat roof. The 9 mm mic wedge sits between the saddle and the right front foot. It uses 0.10 mm layers after the 0.20 mm first layer. Check the wedge lips and screw reliefs, clear the acoustic passages and smooth any roughness on the ramps before fitting foam.
@@ -94,7 +93,7 @@ PYTHONPATH=. python options/a/socket_view.py
 
 The STEP contains the mechanical parts. The SolidCraft file embeds that STEP with the four foam parts coloured red. The assembled and exploded views use the generated geometry in Blender Cycles with the [component references](../../../../../../renders/README.md). The cutaway highlights the illustrative USB-C path in orange. The exploded view shows the optional AI HAT+ 2 and illustrates the power and audio routes with enlarged bundles. Measure cut lengths on the assembled parts. Display, PCIe and fan leads are omitted. The diagram sections use the enclosure axes before applying the 5° tilt.
 
-The changed STLs and optional speaker sample were checked as closed volumes against the STEP. All three projects were sliced with their embedded settings. Inspect the preview for bridges and trapped supports before printing. Check the USB extension, driver depth and plug projection with real hardware.
+The changed STLs and optional speaker sample were checked as closed volumes against the STEP. Both projects were sliced with their embedded settings. Inspect the preview for bridges and trapped supports before printing. Check the USB extension, driver depth and plug projection with real hardware.
 
 After generating the assembly above, run the following in the service directory using the project’s CAD environment, SolidCraft CLI and [Blender Python environment](../../../../../../renders/README.md) for their respective steps.
 

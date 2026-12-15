@@ -105,7 +105,7 @@ Dimensions in mm. Measure countersunk screws from the flat top of the head to th
 |---|---|---|---|---|---|
 | Prusament PETG Carbon Fiber · 1.75 mm | [Search](https://www.amazon.co.uk/s?k=Prusament+PETG+Carbon+Fiber+1.75) | — | — | — | [Profile filament](https://www.prusa3d.com/product/prusament-petg-carbon-fiber-filament/) |
 
-For a Pi 5, use [Plates A and B](README.md#print-nodie-orb) for 12 parts including all four feet. Print the samples separately.
+Use [Plates A and B](README.md#print-nodie-orb) for 12 shared parts plus four ESP32-P4 spacers. Set those printed spacers aside for a Pi 5 build. Print the samples separately.
 
 ### ESP32-P4 substitutions
 
@@ -116,7 +116,7 @@ For the [P4 build](cad/solidcraft/fit/service/options/a/P4.md), replace the Pi a
 | 1 × ESP32-P4-WIFI6-Touch-LCD-4C | [Search](https://www.amazon.co.uk/s?k=Waveshare+31522+4C) | — | — | — | [Waveshare](https://docs.waveshare.com/ESP32-P4-WIFI6-Touch-LCD-XC) · [RobotShop UK](https://uk.robotshop.com/products/waveshare-esp32-p4-4-round-touch-display-development-board-720720-dual-microphones-wi-fi-6-bluetooth-5) |
 | 4 × M4 × 10 mm button heads | [Search](https://www.amazon.co.uk/s?k=M4+x+10+ISO+7380+button+head) | — | — | — | Replace M4 × 6. Check head Ø7.8 × 2.2 mm maximum and thread depth. |
 | 1 × straight 2 × 20 male header | [Search](https://www.amazon.co.uk/s?k=2x20+2.54mm+straight+male+pin+header) | — | — | — | 2.54 mm pitch. For a body inside the window, use ≤50.8 × 5.1 mm. If the shoulder sits above the cover, allow ≥0.80 mm extra pin reach. [Check J8 fit](cad/solidcraft/fit/service/options/a/P4.md#p4-audio-lead) before soldering. |
-| 4 × printed spacers | — | — | — | — | [P4 Plate A](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A-ESP32.3mf) includes all four. |
+| 4 × printed spacers | — | — | — | — | [Plate A](cad/solidcraft/fit/service/options/a/print/Nodie-Orb-Plate-A.3mf) includes all four. |
 
 ### Possible substitutes
 
